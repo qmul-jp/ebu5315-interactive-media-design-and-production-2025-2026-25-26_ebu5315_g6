@@ -13,5 +13,5 @@ LAN FeiRan, 2024213541, 241118164,3302795642@qq.com
 
 Allocation of Tasks:
 XU Quankai: Homepage
-YANG KaiNan: Game
-LAN FeiRan: Quiz
+YANG KaiNan: Quiz 
+LAN FeiRan: Game
