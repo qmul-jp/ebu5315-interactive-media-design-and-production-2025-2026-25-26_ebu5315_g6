@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz</title>
+  <style>
+    nav {
+      background: #1a1a2e;
+      text-align: center;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      padding: 14px 36px;
+      display: inline-block;
+    }
+
+    nav a.active {
+      color: #e94560;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .quiz-title {
+      font-size: 48px;
+      font-weight: bold;
+      letter-spacing: 10px;
+      margin-bottom: 30px;
+      color: #e94560;
+    }
+
+    .content {
+      display: flex;
+      gap: 24px;
+    }
+
+    .col-left { flex: 1; }
+    .col-right { flex: 1; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .radio-group label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .btn-start {
+      margin-top: 30px;
+      width: 60%;
+      padding: 14px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      background: #e94560;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Game</a>
+    <a href="#" class="active">Quiz</a>
+  </nav>
+
+  <div class="container">
+
+    <h1 class="quiz-title">Quiz</h1>
+
+    <div class="content">
+
+      <!-- Difficulty -->
+      <div class="col-left">
+        <div class="card">
+          <h2>Difficulty</h2>
+          <div class="radio-group">
+            <label><input type="radio" name="difficulty" value="level1" checked /> Level 1</label>
+            <label><input type="radio" name="difficulty" value="level2" /> Level 2</label>
+            <label><input type="radio" name="difficulty" value="level3" /> Level 3</label>
+            <label><input type="radio" name="difficulty" value="level4" /> Level 4</label>
+            <label><input type="radio" name="difficulty" value="level5" /> Level 5</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Number of Questions & Model -->
+      <div class="col-right">
+        <div class="card">
+          <h2>Number of Questions</h2>
+          <div class="radio-group">
+            <label><input type="radio" name="num_questions" value="5" checked /> 5</label>
+            <label><input type="radio" name="num_questions" value="10" /> 10</label>
+            <label><input type="radio" name="num_questions" value="15" /> 15</label>
+            <label><input type="radio" name="num_questions" value="20" /> 20</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Mode</h2>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="practice" checked /> Practice</label>
+            <label><input type="radio" name="mode" value="test" /> Test</label>
+            <label><input type="radio" name="mode" value="ai_adaptive" /> AI Adaptive</label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn-start" type="button" onclick="location.href='quiz-play.html'">Start Quiz</button>
+
+  </div>
+
+</body>
+</html>
