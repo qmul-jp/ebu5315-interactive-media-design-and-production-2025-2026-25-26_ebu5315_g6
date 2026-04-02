@@ -387,6 +387,35 @@ body {
         0 12px 24px rgba(10, 132, 255, 0.08);
 }
 
+[data-theme="light"] .lab-back-btn,
+[data-theme="light"] .lab-mini-btn.btn--ghost,
+[data-theme="light"] .control-btn.btn--ghost {
+    background: rgba(16, 38, 66, 0.08);
+    border: 1px solid rgba(16, 38, 66, 0.16);
+    color: #16324f;
+    box-shadow: 0 8px 18px rgba(16, 38, 66, 0.08);
+}
+
+[data-theme="light"] .lab-back-btn:hover,
+[data-theme="light"] .lab-mini-btn.btn--ghost:hover,
+[data-theme="light"] .control-btn.btn--ghost:hover {
+    background: rgba(10, 132, 255, 0.14);
+    border-color: rgba(10, 132, 255, 0.28);
+    color: #0b4f95;
+}
+
+[data-theme="light"] .hud.card,
+[data-theme="light"] .visual-panel.card,
+[data-theme="light"] .control-panel.card,
+[data-theme="light"] .instructions.card,
+[data-theme="light"] .settings-container.card,
+[data-theme="light"] .leaderboard-container.card,
+[data-theme="light"] .game-over-card.card,
+[data-theme="light"] .confirm-card.card {
+    border-color: rgba(16, 38, 66, 0.12);
+    box-shadow: 0 12px 28px rgba(16, 38, 66, 0.08);
+}
+
 #game-canvas {
     width: 100%;
     height: 100%;

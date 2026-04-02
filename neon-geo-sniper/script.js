@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "crumb-home": "Home",
             "crumb-game": "Game",
             "topbar-back": "Main Menu",
-            "hero-eyebrow": "CircleHub Visual Challenge",
+            "hero-eyebrow": "Arcade Atlas Visual Challenge",
             "hero-title": "Angle Lab",
             "hero-subtitle": "Read the central angle on the diagram, then set the matching inscribed angle before time runs out.",
             "brief-title": "CHALLENGE GUIDE",
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "crumb-home": "首页",
             "crumb-game": "游戏",
             "topbar-back": "返回主菜单",
-            "hero-eyebrow": "CircleHub 视觉挑战",
+            "hero-eyebrow": "Arcade Atlas 视觉挑战",
             "hero-title": "角度实验室",
             "hero-subtitle": "读取图中的圆心角，然后在倒计时结束前调出对应的圆周角。",
             "brief-title": "挑战说明",
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.setAttribute("data-theme", currentSettings.theme);
         document.documentElement.classList.remove("text-size-sm", "text-size-md", "text-size-lg");
         document.documentElement.classList.add(`text-size-${currentSettings.size}`);
-        document.title = currentSettings.lang === "zh" ? "CircleHub | 角度实验室" : "CircleHub | Angle Lab";
+        document.title = currentSettings.lang === "zh" ? "Arcade Atlas | 角度实验室" : "Arcade Atlas | Angle Lab";
 
         elements.selLang.value = currentSettings.lang;
         elements.selTheme.value = currentSettings.theme;

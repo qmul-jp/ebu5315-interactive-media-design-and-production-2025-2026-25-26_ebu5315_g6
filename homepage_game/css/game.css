@@ -1,0 +1,144 @@
+/* ============================================
+   CircleHub — Game Hub Styles
+   ============================================ */
+
+.game-header .heading-1 {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.game-header__copy {
+  max-width: 700px;
+  margin: var(--space-3) auto 0;
+}
+
+.game-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+.game-hub__grid > * {
+  min-width: 0;
+}
+
+.game-card {
+  position: relative;
+  padding: var(--space-8, 2rem);
+  border: 1px solid var(--border-glass);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(450px, 35vw, 540px);
+  overflow: hidden;
+}
+
+.game-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -60% -20%;
+  height: 180px;
+  background: radial-gradient(circle at center, rgba(41, 151, 255, 0.24), transparent 70%);
+  pointer-events: none;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(41, 151, 255, 0.5);
+  box-shadow: var(--shadow-lg);
+}
+
+.game-card--sniper::after {
+  background: radial-gradient(circle at center, rgba(191, 90, 242, 0.24), transparent 72%);
+}
+
+.game-card__tag {
+  margin: 0 0 var(--space-2);
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  line-height: 1.5;
+  padding-bottom: 2px;
+  padding-left: 4px;
+}
+
+.game-card .heading-2 {
+  margin-bottom: var(--space-3);
+  padding-left: 4px;
+}
+
+.game-card .text-body {
+  margin-bottom: var(--space-4);
+  overflow-wrap: anywhere;
+  padding-left: 4px;
+}
+
+.game-card__meta {
+  margin: 0 0 var(--space-6);
+  padding-left: calc(1.2rem + 4px);
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.game-card .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.game-hub__panel {
+  margin-top: var(--space-8);
+  padding: var(--space-8, 2rem);
+  border: 1px solid var(--border-glass);
+  background: linear-gradient(180deg, rgba(41, 151, 255, 0.08), rgba(191, 90, 242, 0.06));
+  position: relative;
+  z-index: 2;
+  min-height: clamp(210px, 18vw, 280px);
+}
+
+.game-hub__panel .heading-3 {
+  margin-bottom: var(--space-3);
+}
+
+.game-hub__actions {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .game-hub__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .game-hub {
+    padding-left: var(--content-padding);
+    padding-right: var(--content-padding);
+    overflow-x: clip;
+  }
+
+  .game-card {
+    padding: var(--space-5);
+    min-height: 0;
+  }
+
+  .game-hub__panel {
+    padding: var(--space-5);
+  }
+
+  .game-hub__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
