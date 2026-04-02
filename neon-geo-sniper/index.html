@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CircleHub Angle Lab - a fast visual challenge for central and inscribed angles.">
+    <title>CircleHub | Angle Lab</title>
+    <link rel="stylesheet" href="../homepage/css/global.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#app" class="skip-link">Skip to main content</a>
+
+    <div class="lab-bg" aria-hidden="true"></div>
+
+    <main id="app" class="lab-app">
+        <div class="lab-shell">
+            <header class="lab-topbar">
+                <div class="lab-brand">
+                    <a href="../homepage/index.html" class="nav__logo lab-brand__link" aria-label="Back to CircleHub home">
+                        <span class="nav__logo-icon">&#9675;</span>
+                        CircleHub
+                    </a>
+                    <div class="lab-breadcrumb" aria-label="Breadcrumb">
+                        <a href="../homepage/index.html" data-i18n="crumb-home">Home</a>
+                        <span>/</span>
+                        <a href="../homepage/game.html" data-i18n="crumb-game">Game</a>
+                        <span>/</span>
+                        <span data-i18n="hero-title">Angle Lab</span>
+                    </div>
+                </div>
+                <a href="../homepage/index.html" class="btn btn--ghost lab-back-btn" data-i18n="topbar-back">Main Menu</a>
+            </header>
+
+            <div id="start-screen" class="screen active">
+                <section class="panel panel--hero">
+                    <p class="panel__eyebrow" data-i18n="hero-eyebrow">CircleHub Visual Challenge</p>
+                    <h1 class="panel__title" data-i18n="hero-title">Angle Lab</h1>
+                    <p class="panel__subtitle" data-i18n="hero-subtitle">Read the central angle on the diagram, then set the matching inscribed angle before time runs out.</p>
+
+                    <div class="instructions card">
+                        <h2 data-i18n="brief-title">CHALLENGE GUIDE</h2>
+                        <p data-i18n="brief-p1">Each round shows a central angle that intercepts an arc on the circle.</p>
+                        <p data-i18n="brief-p2">Use the slider to set the inscribed angle that meets the same arc.</p>
+                        <p class="highlight" data-i18n="brief-p3">Remember: an inscribed angle is half of the central angle over the same arc.</p>
+                    </div>
+
+                    <div class="menu-buttons">
+                        <button id="btn-start" class="btn btn--gradient btn--lg control-btn" data-i18n="btn-start">START CHALLENGE</button>
+                        <button id="btn-leaderboard" class="btn btn--secondary btn--lg control-btn" data-i18n="btn-leaderboard">BEST SCORES</button>
+                        <button id="btn-settings" class="btn btn--ghost btn--lg control-btn" data-i18n="btn-options">SETTINGS</button>
+                    </div>
+                </section>
+            </div>
+
+            <div id="settings-screen" class="screen">
+                <section class="panel panel--summary">
+                    <p class="panel__eyebrow" data-i18n="options-eyebrow">Accessibility and Preferences</p>
+                    <h2 class="panel__section-title" data-i18n="opt-title">SETTINGS</h2>
+                    <div class="settings-container card">
+                        <div class="setting-row">
+                            <label for="sel-lang" data-i18n="opt-lang">Language / Chinese</label>
+                            <select id="sel-lang" class="lab-select">
+                                <option value="en" data-i18n="lang-en">English</option>
+                                <option value="zh" data-i18n="lang-zh">Simplified Chinese</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="sel-theme" data-i18n="opt-theme">Theme</label>
+                            <select id="sel-theme" class="lab-select">
+                                <option value="dark" data-i18n="theme-dark">Dark</option>
+                                <option value="light" data-i18n="theme-light">Light</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="sel-size" data-i18n="opt-size">Text Size</label>
+                            <select id="sel-size" class="lab-select">
+                                <option value="sm" data-i18n="opt-size-sm">Small</option>
+                                <option value="md" data-i18n="opt-size-md">Normal</option>
+                                <option value="lg" data-i18n="opt-size-lg">Large</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="sel-sound" data-i18n="opt-sound">Sound</label>
+                            <select id="sel-sound" class="lab-select">
+                                <option value="on" data-i18n="sound-on">On</option>
+                                <option value="off" data-i18n="sound-off">Off</option>
+                            </select>
+                        </div>
+                        <button id="btn-clear-records" class="btn btn--ghost control-btn btn-clear-records" data-i18n="btn-clear">CLEAR LOCAL RECORDS</button>
+                    </div>
+                    <button id="btn-settings-back" class="btn btn--gradient btn--lg control-btn" data-i18n="btn-return">BACK TO MENU</button>
+                </section>
+            </div>
+
+            <div id="leaderboard-screen" class="screen">
+                <section class="panel panel--summary">
+                    <p class="panel__eyebrow" data-i18n="leaderboard-eyebrow">Progress Tracker</p>
+                    <h2 class="panel__section-title" data-i18n="lb-title">TOP SCORES</h2>
+                    <div class="leaderboard-container card">
+                        <ul id="leaderboard-list"></ul>
+                    </div>
+                    <button id="btn-leaderboard-back" class="btn btn--gradient btn--lg control-btn" data-i18n="btn-return">BACK TO MENU</button>
+                </section>
+            </div>
+
+            <div id="game-screen" class="screen">
+                <section class="panel panel--game">
+                    <div class="hud card">
+                        <div class="hud__item">
+                            <span class="hud__label" data-i18n="hud-score">SCORE</span>
+                            <span class="hud__value" id="score-display">000</span>
+                        </div>
+                        <div class="hud__item">
+                            <span class="hud__label" data-i18n="hud-time">TIME</span>
+                            <span class="hud__value hud__value--timer"><span id="time-display">30</span><span class="hud__unit" data-i18n="hud-sec">s</span></span>
+                        </div>
+                        <div class="hud__item">
+                            <span class="hud__label" data-i18n="hud-target">CENTRAL ANGLE</span>
+                            <span class="hud__value" id="central-angle-display">--</span>
+                        </div>
+                        <div class="hud__actions">
+                            <button id="btn-game-menu" class="btn btn--ghost lab-mini-btn" data-i18n="btn-menu-short">Menu</button>
+                            <button id="btn-game-settings" class="btn btn--ghost lab-mini-btn" data-i18n="btn-settings-short">Settings</button>
+                        </div>
+                    </div>
+
+                    <div class="game-grid">
+                        <div class="visual-panel card">
+                            <div class="visual-copy">
+                                <p class="visual-eyebrow" data-i18n="visual-eyebrow">Inscribed Angle Trainer</p>
+                                <h2 class="visual-title" data-i18n="visual-title">Match the Same Arc</h2>
+                                <p class="visual-note" data-i18n="visual-note">Use the central angle shown on the circle to estimate the matching inscribed angle.</p>
+                            </div>
+                            <div class="radar-panel" id="radar-container">
+                                <canvas id="game-canvas" width="900" height="600" aria-label="Angle diagram"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="control-panel card">
+                            <p class="control-label" data-i18n="control-label">Inscribed Angle</p>
+                            <div class="answer-display">
+                                <span id="slider-value">90</span><span>&deg;</span>
+                            </div>
+                            <p class="control-copy" data-i18n="control-copy">Move the slider until the purple angle matches the same intercepted arc.</p>
+                            <div class="slider-container">
+                                <input type="range" id="angle-slider" min="10" max="170" value="90" step="1">
+                            </div>
+                            <button id="btn-fire" class="btn btn--gradient btn--lg control-btn" data-i18n="btn-fire">CHECK ANGLE</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="game-over-screen" class="overlay-screen" aria-hidden="true">
+        <div class="game-over-card card">
+            <p class="panel__eyebrow" data-i18n="summary-eyebrow">Round Complete</p>
+            <div class="game-over-title" data-i18n="game-over-title">TIME UP</div>
+            <p class="game-over-score">
+                <span data-i18n="res-final">FINAL SCORE</span>
+                <span id="final-score" class="score-value">0</span>
+            </p>
+            <p class="game-over-best">
+                <span data-i18n="res-high">BEST SCORE</span>
+                <span id="best-score">0</span>
+            </p>
+            <div class="game-over-actions">
+                <button id="btn-restart" class="btn btn--gradient btn--lg control-btn" data-i18n="retry-mission">PLAY AGAIN</button>
+                <button id="btn-result-menu" class="btn btn--ghost btn--lg control-btn" data-i18n="btn-return">BACK TO MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="overlay-screen" aria-hidden="true">
+        <div class="confirm-card card">
+            <h2 class="confirm-title" data-i18n="modal-warn">Clear Local Records?</h2>
+            <p class="confirm-copy" data-i18n="modal-desc">This will remove saved scores and preferences on this device.</p>
+            <div class="confirm-actions">
+                <button id="btn-modal-cancel" class="btn btn--ghost" data-i18n="btn-cancel">Cancel</button>
+                <button id="btn-modal-confirm" class="btn btn--gradient" data-i18n="btn-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
