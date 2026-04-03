@@ -15,3 +15,5 @@ Allocation of Tasks:
 XU Quankai: Homepage
 YANG KaiNan: Quiz 
 LAN FeiRan: Game
+
+Version 1 released.
