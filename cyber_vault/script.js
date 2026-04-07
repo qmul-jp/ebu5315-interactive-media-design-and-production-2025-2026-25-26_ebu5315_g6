@@ -1,10 +1,10 @@
-﻿const i18n = {
+const i18n = {
     en: {
         hero_eyebrow: "GEOMETRY BREACH SIMULATION",
         hero_subtitle: "Decrypt the vault by mastering cyclic quadrilateral angles before the system locks you out.",
         start_decryption: "START DECRYPTION",
         settings: "SETTINGS",
-        leaderboard: "LEADERBOARD",
+        leaderboard: "BEST SCORES",
         language: "Language",
         lang_en: "English",
         lang_zh: "Chinese",
@@ -21,8 +21,9 @@
         cancel: "CANCEL",
         confirm: "CONFIRM",
         alert_cleared: "Saved data has been cleared.",
-        breadcrumb_home: "HOME",
-        breadcrumb_game: "GAME",
+        breadcrumb_home: "Home",
+        breadcrumb_game: "Game",
+        breadcrumb_current: "Cyber Vault",
         rules_title: "MISSION BRIEF",
         rules_copy: "Find the missing opposite angle in the cyclic quadrilateral. Opposite angles add up to 180 degrees.",
         keyboard_hint: "Keyboard: use 0-9, Backspace, Enter.",
@@ -44,48 +45,49 @@
         no_records: "NO RECORDS YET. BREAK THE VAULT!"
     },
     zh: {
-        hero_eyebrow: "几何破解模拟",
-        hero_subtitle: "在系统锁死前，掌握圆内接四边形角度关系完成解密。",
-        start_decryption: "开始解密",
-        settings: "设置",
-        leaderboard: "排行榜",
-        language: "语言",
+        hero_eyebrow: "\u51e0\u4f55\u7834\u89e3\u6a21\u62df",
+        hero_subtitle: "\u5728\u7cfb\u7edf\u9501\u6b7b\u524d\uff0c\u638c\u63e1\u5706\u5185\u63a5\u56db\u8fb9\u5f62\u89d2\u5ea6\u5173\u7cfb\u5b8c\u6210\u89e3\u5bc6\u3002",
+        start_decryption: "\u5f00\u59cb\u6311\u6218",
+        settings: "\u8bbe\u7f6e",
+        leaderboard: "\u6700\u4f73\u6210\u7ee9",
+        language: "\u8bed\u8a00",
         lang_en: "English",
-        lang_zh: "中文",
-        text_size: "文字大小",
-        sound: "音效",
-        sound_on: "开启",
-        sound_off: "关闭",
-        theme: "主题",
-        theme_dark: "深色",
-        theme_light: "浅色",
-        clear_saved_data: "清空本地数据",
-        modal_warn: "清空本地数据？",
-        modal_desc: "这会删除本设备上 Cyber Vault 的本地成绩和设置。",
-        cancel: "取消",
-        confirm: "确认",
-        alert_cleared: "本地数据已清除。",
-        breadcrumb_home: "主页",
-        breadcrumb_game: "游戏",
-        rules_title: "任务说明",
-        rules_copy: "找出圆内接四边形中缺失的对角。圆内接四边形的对角和为 180°。",
-        keyboard_hint: "键盘支持：0-9 输入，Backspace 删除，Enter 提交。",
-        controls_eyebrow: "圆内接四边形训练",
-        controls_title: "输入解密",
-        controls_text: "输入缺失的对角，解锁下一组金库图形。",
-        size_sm: "小",
-        size_md: "中",
-        size_lg: "大",
-        back: "返回",
-        score: "分数",
-        vault_timer: "倒计时",
-        clear: "清除",
-        decrypt: "解密",
-        game_over_title: "系统锁定",
-        final_score: "最终得分",
-        retry_mission: "重新开始",
-        return_to_menu: "返回菜单",
-        no_records: "暂无记录，快去破解金库！"
+        lang_zh: "\u4e2d\u6587",
+        text_size: "\u6587\u5b57\u5927\u5c0f",
+        sound: "\u97f3\u6548",
+        sound_on: "\u5f00\u542f",
+        sound_off: "\u5173\u95ed",
+        theme: "\u4e3b\u9898",
+        theme_dark: "\u6df1\u8272",
+        theme_light: "\u6d45\u8272",
+        clear_saved_data: "\u6e05\u7a7a\u672c\u5730\u6570\u636e",
+        modal_warn: "\u6e05\u7a7a\u672c\u5730\u6570\u636e\uff1f",
+        modal_desc: "\u8fd9\u4f1a\u5220\u9664\u672c\u8bbe\u5907\u4e0a Cyber Vault \u7684\u672c\u5730\u6210\u7ee9\u548c\u8bbe\u7f6e\u3002",
+        cancel: "\u53d6\u6d88",
+        confirm: "\u786e\u8ba4",
+        alert_cleared: "\u672c\u5730\u6570\u636e\u5df2\u6e05\u9664\u3002",
+        breadcrumb_home: "\u9996\u9875",
+        breadcrumb_game: "\u6e38\u620f",
+        breadcrumb_current: "\u5bc6\u7801\u91d1\u5e93",
+        rules_title: "\u4efb\u52a1\u8bf4\u660e",
+        rules_copy: "\u627e\u51fa\u5706\u5185\u63a5\u56db\u8fb9\u5f62\u4e2d\u7f3a\u5931\u7684\u5bf9\u89d2\u3002\u5706\u5185\u63a5\u56db\u8fb9\u5f62\u7684\u5bf9\u89d2\u548c\u4e3a 180\u00b0\u3002",
+        keyboard_hint: "\u952e\u76d8\u652f\u6301\uff1a0-9 \u8f93\u5165\uff0cBackspace \u5220\u9664\uff0cEnter \u63d0\u4ea4\u3002",
+        controls_eyebrow: "\u5706\u5185\u63a5\u56db\u8fb9\u5f62\u8bad\u7ec3",
+        controls_title: "\u8f93\u5165\u89e3\u5bc6",
+        controls_text: "\u8f93\u5165\u7f3a\u5931\u7684\u5bf9\u89d2\uff0c\u89e3\u9501\u4e0b\u4e00\u7ec4\u91d1\u5e93\u56fe\u5f62\u3002",
+        size_sm: "\u5c0f",
+        size_md: "\u4e2d",
+        size_lg: "\u5927",
+        back: "\u8fd4\u56de",
+        score: "\u5206\u6570",
+        vault_timer: "\u5012\u8ba1\u65f6",
+        clear: "\u6e05\u9664",
+        decrypt: "\u89e3\u5bc6",
+        game_over_title: "\u7cfb\u7edf\u9501\u5b9a",
+        final_score: "\u6700\u7ec8\u5f97\u5206",
+        retry_mission: "\u91cd\u65b0\u5f00\u59cb",
+        return_to_menu: "\u8fd4\u56de\u83dc\u5355",
+        no_records: "\u6682\u65e0\u8bb0\u5f55\uff0c\u5feb\u53bb\u7834\u89e3\u91d1\u5e93\uff01"
     }
 };
 
@@ -565,7 +567,7 @@ function generateLevel() {
 
     const knownLabel = document.createElement("div");
     knownLabel.className = "angle-label";
-    knownLabel.innerText = `${knownValue}°`;
+    knownLabel.innerText = `${knownValue}\u00B0`;
     knownLabel.style.left = `${knownPoint.x}px`;
     knownLabel.style.top = `${knownPoint.y - 20}px`;
     labelsLayer.appendChild(knownLabel);
@@ -713,3 +715,5 @@ function handleFailure() {
 }
 
 window.onload = initMenu;
+
+

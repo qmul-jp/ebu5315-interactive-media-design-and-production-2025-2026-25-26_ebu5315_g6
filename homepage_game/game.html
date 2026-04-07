@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arcade Atlas is a standalone geometry game hall with two focused circle challenges designed for quick, accessible play.">
+  <title>Arcade Atlas - Geometry Game Hall</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="#main-content" class="nav__logo" aria-label="Arcade Atlas game hall">
+        <span class="nav__logo-icon">&#9675;</span>Arcade Atlas
+      </a>
+      <ul class="nav__links">
+        <li><a href="game.html" class="nav__link nav__link--active" id="nav-game">Game</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="nav__btn" id="sound-toggle" aria-label="Toggle sound"></button>
+        <button class="nav__btn" id="theme-toggle" aria-label="Toggle theme"></button>
+        <button class="nav__btn" id="a11y-toggle" aria-label="Accessibility settings" aria-expanded="false"></button>
+        <div class="nav__hamburger" id="nav-hamburger" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav__mobile" id="nav-mobile" role="navigation" aria-label="Mobile navigation">
+    <a href="game.html">Game</a>
+  </div>
+
+  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility settings">
+    <h2 class="a11y-panel__title">Accessibility</h2>
+    <div class="a11y-panel__group">
+      <span class="a11y-panel__label">Font Size</span>
+      <div class="a11y-font-btns">
+        <button class="a11y-font-btn active" data-size="normal">A</button>
+        <button class="a11y-font-btn" data-size="large" style="font-size:1.15em">A</button>
+        <button class="a11y-font-btn" data-size="x-large" style="font-size:1.3em">A</button>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label">High Contrast</span>
+        <label class="toggle"><input type="checkbox" id="contrast-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label">Reduce Motion</span>
+        <label class="toggle"><input type="checkbox" id="motion-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label">Dyslexia-friendly Font</span>
+        <label class="toggle"><input type="checkbox" id="dyslexia-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-content">
+    <section class="game-header section">
+      <div class="text-center">
+        <span class="text-label">Independent Game Hall</span>
+        <h1 class="heading-1">Pick a Geometry Challenge</h1>
+        <p class="text-body game-header__copy">Arcade Atlas brings together two focused circle games in one place. Choose a slower logic challenge or a quicker visual drill, with smooth support for desktop and mobile play.</p>
+      </div>
+    </section>
+
+    <section class="game-hub section" style="padding-top:0">
+      <div class="game-hub__grid">
+        <article class="card game-card game-card--vault reveal">
+          <p class="game-card__tag">Logic / Circle Theorems</p>
+          <h2 class="heading-2">Cyber Vault</h2>
+          <p class="text-body">Tackle cyclic quadrilateral angle challenges in a calmer arcade format, with timed rounds and steady score building.</p>
+          <ul class="game-card__meta">
+            <li>Timer + score system</li>
+            <li>Language and text-size settings</li>
+            <li>Keyboard + mobile friendly controls</li>
+          </ul>
+          <a href="../cyber_vault/index.html" class="btn btn--gradient btn--lg">Launch Cyber Vault</a>
+        </article>
+
+        <article class="card game-card game-card--sniper reveal reveal-delay-1">
+          <p class="game-card__tag">Reflex / Spatial Awareness</p>
+          <h2 class="heading-2">Angle Lab</h2>
+          <p class="text-body">Read central angles, estimate the matching inscribed angle, and build fast visual judgement through instant feedback.</p>
+          <ul class="game-card__meta">
+            <li>Fast central-to-inscribed angle training</li>
+            <li>Visual feedback on the same intercepted arc</li>
+            <li>Desktop and mobile compatible</li>
+          </ul>
+          <a href="../neon-geo-sniper/index.html" class="btn btn--gradient btn--lg">Launch Angle Lab</a>
+        </article>
+      </div>
+
+      <div class="card game-hub__panel reveal reveal-delay-2">
+        <h3 class="heading-3">Suggested Route</h3>
+        <p class="text-body">Begin with Cyber Vault if you want a more methodical theorem challenge, then move to Angle Lab when you want a shorter, faster practice loop. Switching between them gives the game hall a balanced rhythm.</p>
+        <div class="game-hub__actions">
+          <a href="../cyber_vault/index.html" class="btn btn--secondary">Play Cyber Vault</a>
+          <a href="../neon-geo-sniper/index.html" class="btn btn--ghost">Play Angle Lab</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__bottom">
+        <p>&copy; 2026 Arcade Atlas. A standalone circle game hall for GCSE learners.</p>
+        <p>Accessible, focused, and free to play.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open chat assistant">💬</button>
+  <div class="chatbot" id="chatbot" role="dialog" aria-label="Atlas Guide assistant">
+    <div class="chatbot__header">
+      <div class="chatbot__avatar">◉</div>
+      <div>
+        <div class="chatbot__name">Atlas Guide</div>
+        <div class="chatbot__status">Online</div>
+      </div>
+    </div>
+    <div class="chatbot__tabs">
+      <button class="chatbot__tab active" data-tab="chat">Chat</button>
+      <button class="chatbot__tab" data-tab="contact">Contact Us</button>
+    </div>
+    <div class="chatbot__chat-view" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+      <div class="chatbot__messages" aria-live="polite"></div>
+      <div class="chatbot__suggestions"></div>
+      <div class="chatbot__input-area">
+        <input type="text" class="chatbot__input" placeholder="Ask about circle skills or the games..." aria-label="Type your message">
+        <button class="chatbot__send" aria-label="Send message">➤</button>
+      </div>
+    </div>
+    <div class="chatbot__contact-form">
+      <div class="chatbot__form-group"><label for="contact-name">Name</label><input type="text" id="contact-name" placeholder="Your name"></div>
+      <div class="chatbot__form-group"><label for="contact-email">Email</label><input type="email" id="contact-email" placeholder="you@example.com"></div>
+      <div class="chatbot__form-group"><label for="contact-message">Message</label><textarea id="contact-message" placeholder="Your message..."></textarea></div>
+      <button class="btn btn--primary" id="contact-submit" style="width:100%">Send Message</button>
+    </div>
+  </div>
+
+  <div class="cookie-banner" id="cookie-banner" role="alert">
+    <p class="cookie-banner__text">We use localStorage to save your preferences. No personal data is collected.</p>
+    <div class="cookie-banner__actions"><button class="btn btn--primary" id="cookie-accept">Got it</button></div>
+  </div>
+
+  <script src="js/sounds.js"></script>
+  <script src="js/global.js"></script>
+</body>
+</html>

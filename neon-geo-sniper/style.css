@@ -129,6 +129,8 @@ body {
 
 .lab-brand__link {
     width: fit-content;
+    font-size: var(--font-size-lg);
+    line-height: 1;
 }
 
 .lab-breadcrumb {
@@ -136,7 +138,9 @@ body {
     align-items: center;
     gap: var(--space-2);
     font-size: var(--font-size-sm);
+    line-height: 1.2;
     color: var(--text-secondary);
+    flex-wrap: wrap;
 }
 
 .lab-breadcrumb a {
@@ -699,11 +703,15 @@ input[type="range"]::-moz-range-thumb {
         gap: 0.24rem;
     }
 
+    .lab-brand__link {
+        font-size: 0.95rem;
+    }
+
     .lab-breadcrumb {
         flex-wrap: wrap;
         gap: 0.28rem;
-        font-size: 0.74rem;
-        line-height: 1.15;
+        font-size: 0.68rem;
+        line-height: 1.2;
     }
 
     .lab-back-btn {
@@ -850,3 +858,6 @@ input[type="range"]::-moz-range-thumb {
         font-size: 0.66rem;
     }
 }
+
+
+
