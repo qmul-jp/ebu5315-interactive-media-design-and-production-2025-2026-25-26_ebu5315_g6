@@ -162,6 +162,12 @@
       cursor: pointer;
     }
 
+    .btn-outline:disabled,
+    .btn-solid:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     /* Feedback */
     .feedback-box {
       background: #fff;
@@ -220,37 +226,148 @@
     <div class="center">
 
       <div class="question-box">
-        <div class="q-number">No.1:</div>
-        <div class="q-text">What is the central angle corresponding to the diameter?</div>
+        <div class="q-number" id="q-number">No.1:</div>
+        <div class="q-text" id="q-text">Loading question...</div>
       </div>
 
       <div class="options-area">
-        <div class="options-list">
-          <label><input type="radio" name="answer" value="A" /><span> A. 90°</span></label>
-          <label><input type="radio" name="answer" value="B" /><span> B. 180°</span></label>
-          <label><input type="radio" name="answer" value="C" /><span> C. 270°</span></label>
-          <label><input type="radio" name="answer" value="D" /><span> D. 360°</span></label>
-        </div>
-        <div class="image-placeholder">Image</div>
+        <div class="options-list" id="options-list"></div>
+        <div class="image-placeholder" id="image-placeholder">Question Info</div>
       </div>
 
       <div class="action-buttons">
-        <button class="btn-outline">Last</button>
-        <button class="btn-solid">Submit</button>
-        <button class="btn-outline">Next</button>
+        <button class="btn-outline" id="btn-last" type="button">Last</button>
+        <button class="btn-solid" id="btn-submit" type="button">Submit</button>
+        <button class="btn-outline" id="btn-next" type="button">Next</button>
       </div>
 
-      <div class="feedback-box"></div>
+      <div class="feedback-box" id="feedback-box"></div>
 
     </div>
 
     <!-- Right Part -->
     <div class="sidebar-right">
       <h3>Analysis:</h3>
-      <div class="analysis-content"></div>
+      <div class="analysis-content" id="analysis-content"></div>
     </div>
 
   </div>
+
+  <script src="quiz-data.js"></script>
+  <script>
+    const quizSettings = JSON.parse(sessionStorage.getItem('quizSettings') || '{}');
+    const selectedLevel = quizSettings.difficulty || 'level1';
+    const questionPool = window.QUESTION_BANK?.[selectedLevel] || [];
+    const totalQuestions = Math.min(Number(quizSettings.numQuestions) || 1, questionPool.length || 1);
+
+    const progressBarFill = document.querySelector('.progress-bar-fill');
+    const progressText = document.querySelector('.progress-text');
+    const qNumber = document.getElementById('q-number');
+    const qText = document.getElementById('q-text');
+    const optionsList = document.getElementById('options-list');
+    const imagePlaceholder = document.getElementById('image-placeholder');
+    const feedbackBox = document.getElementById('feedback-box');
+    const analysisContent = document.getElementById('analysis-content');
+    const btnLast = document.getElementById('btn-last');
+    const btnNext = document.getElementById('btn-next');
+    const btnSubmit = document.getElementById('btn-submit');
+
+    function shuffleQuestions(items) {
+      const shuffled = [...items];
+      for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    const quizQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
+    const selectedAnswers = new Array(quizQuestions.length).fill(null);
+    let currentQuestionIndex = 0;
+
+    function updateProgress() {
+      const progress = quizQuestions.length
+        ? Math.round(((currentQuestionIndex + 1) / quizQuestions.length) * 100)
+        : 0;
+
+      progressBarFill.style.width = `${progress}%`;
+      progressText.textContent = `${progress}%`;
+    }
+
+    function renderQuestion() {
+      if (!quizQuestions.length) {
+        qNumber.textContent = 'No question';
+        qText.textContent = 'No questions are available for this level yet.';
+        optionsList.innerHTML = '';
+        imagePlaceholder.textContent = 'No Data';
+        analysisContent.textContent = 'Please go back and choose another level.';
+        feedbackBox.textContent = 'Question bank is empty.';
+        btnLast.disabled = true;
+        btnNext.disabled = true;
+        btnSubmit.disabled = true;
+        progressBarFill.style.width = '0%';
+        progressText.textContent = '0%';
+        return;
+      }
+
+      const currentQuestion = quizQuestions[currentQuestionIndex];
+      qNumber.textContent = `No.${currentQuestionIndex + 1}:`;
+      qText.textContent = currentQuestion.question;
+
+      optionsList.innerHTML = Object.entries(currentQuestion.options)
+        .map(([key, value]) => {
+          const isChecked = selectedAnswers[currentQuestionIndex] === key ? 'checked' : '';
+          return `
+            <label>
+              <input type="radio" name="answer" value="${key}" ${isChecked} />
+              <span>${key}. ${value}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      imagePlaceholder.textContent = `${selectedLevel.toUpperCase()} · ${currentQuestion.id}`;
+      analysisContent.textContent = `Mode: ${(quizSettings.mode || 'practice').replace('_', ' ')}\nSelected level: ${selectedLevel}\nQuestion ID: ${currentQuestion.id}`;
+      feedbackBox.textContent = '';
+      btnLast.disabled = currentQuestionIndex === 0;
+      btnNext.disabled = currentQuestionIndex === quizQuestions.length - 1;
+      updateProgress();
+    }
+
+    btnSubmit.addEventListener('click', () => {
+      const selectedOption = document.querySelector('input[name="answer"]:checked');
+      const currentQuestion = quizQuestions[currentQuestionIndex];
+
+      if (!selectedOption) {
+        feedbackBox.textContent = 'Please select an answer first.';
+        return;
+      }
+
+      selectedAnswers[currentQuestionIndex] = selectedOption.value;
+
+      if (selectedOption.value === currentQuestion.answer) {
+        feedbackBox.textContent = `✅ Correct! ${currentQuestion.explanation}`;
+      } else {
+        feedbackBox.textContent = `❌ Incorrect. Correct answer: ${currentQuestion.answer}. ${currentQuestion.explanation}`;
+      }
+    });
+
+    btnLast.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        currentQuestionIndex += 1;
+        renderQuestion();
+      }
+    });
+
+    renderQuestion();
+  </script>
 
 </body>
 </html>

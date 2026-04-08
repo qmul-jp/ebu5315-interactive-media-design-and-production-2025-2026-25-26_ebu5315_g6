@@ -135,12 +135,21 @@
   <script>
     function startQuiz() {
       const selectedMode = document.querySelector('input[name="mode"]:checked');
+      const selectedDifficulty = document.querySelector('input[name="difficulty"]:checked');
+      const selectedNumQuestions = document.querySelector('input[name="num_questions"]:checked');
 
       if (selectedMode && selectedMode.value === 'ai_adaptive') {
         alert('Stay tuned!');
         return;
       }
 
+      const quizSettings = {
+        difficulty: selectedDifficulty ? selectedDifficulty.value : 'level1',
+        numQuestions: selectedNumQuestions ? Number(selectedNumQuestions.value) : 5,
+        mode: selectedMode ? selectedMode.value : 'practice'
+      };
+
+      sessionStorage.setItem('quizSettings', JSON.stringify(quizSettings));
       location.href = 'quiz-play.html';
     }
   </script>
