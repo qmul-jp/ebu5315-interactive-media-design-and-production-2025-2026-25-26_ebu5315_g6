@@ -1,0 +1,160 @@
+
+### Level 1: Basic Circle Properties
+
+[L1Q01]
+ Question: Which formula correctly calculates the circumference of a circle with radius r?
+ Options: A. πr² | B. 2πr | C. πd² | D. πr
+ Explanation: Circumference = 2πr. You can also write it as C = πd (d = diameter). This gives the distance around the circle.
+
+[L1Q02]
+ Question: A circle has radius 7 cm. Calculate its circumference. (Use π ≈ 3.14)
+ Options: A. 21.98 cm | B. 43.96 cm | C. 153.86 cm² | D. 14 cm
+ Explanation: C = 2πr = 2 × 3.14 × 7 = 43.96 cm. Don't confuse with area (πr² = 153.86 cm²).
+
+[L1Q03]
+ Question: Which formula gives the area of a circle with radius r?
+ Options: A. πr² | B. 2πr | C. πd | D. 2πr²
+ Explanation: Area = πr². The area measures the space enclosed by the circle. Note: circumference = 2πr (a common mix-up!).
+
+[L1Q04]
+ Question: Find the area of a circle with diameter 10 cm. (Use π ≈ 3.14)
+ Options: A. 31.4 cm² | B. 78.5 cm² | C. 157 cm² | D. 314 cm²
+ Explanation: First find radius: r = d ÷ 2 = 5 cm. Then A = πr² = 3.14 × 25 = 78.5 cm².
+
+[L1Q05]
+ Question: A circle has circumference 62.8 cm. What is its radius? (Use π ≈ 3.14)
+ Options: A. 5 cm | B. 10 cm | C. 20 cm | D. 31.4 cm
+ Explanation: C = 2πr ⟹ r = C ÷ (2π) = 62.8 ÷ (2 × 3.14) = 62.8 ÷ 6.28 = 10 cm.
+
+[L1Q06]
+ Question: A circle has area 113.04 cm². What is its radius? (Use π ≈ 3.14)
+ Options: A. 3 cm | B. 4 cm | C. 6 cm | D. 9 cm
+ Explanation: A = πr² ⟹ r² = A ÷ π = 113.04 ÷ 3.14 = 36 ⟹ r = √36 = 6 cm.
+
+[L1Q07]
+ Question: A circle's diameter is 24 cm. What is its radius?
+ Options: A. 6 cm | B. 12 cm | C. 24 cm | D. 48 cm
+ Explanation: The radius is half the diameter: r = d ÷ 2 = 24 ÷ 2 = 12 cm.
+
+[L1Q08]
+ Question: A semicircle has diameter 14 cm. What is its total perimeter? (Use π ≈ 3.14)
+ Options: A. 21.98 cm | B. 35.98 cm | C. 43.96 cm | D. 28 cm
+ Explanation: Perimeter = half circumference + diameter = πr + d = 3.14 × 7 + 14 = 21.98 + 14 = 35.98 cm.
+
+[L1Q09]
+ Question: A bicycle wheel has radius 35 cm. How far does it travel in one complete rotation? (Use π ≈ 3.14)
+ Options: A. 109.9 cm | B. 219.8 cm | C. 439.6 cm | D. 3846.5 cm
+ Explanation: One rotation = one circumference = 2πr = 2 × 3.14 × 35 = 219.8 cm.
+
+[L1Q10]
+ Question: Circle A has radius 3 cm. Circle B has radius 6 cm. Circle B's area is how many times larger than Circle A's?
+ Options: A. 2 times | B. 3 times | C. 4 times | D. 6 times
+ Explanation: A_A = π × 3² = 9π; A_B = π × 6² = 36π. Ratio = 36π ÷ 9π = 4 times. Doubling the radius quadruples the area!
+
+
+
+### Level 2: Arcs, Sectors & Circle Theorems
+
+[L2Q01]
+ Question: Which formula gives the arc length of a sector with central angle θ° and radius r?
+ Options: A. (θ/360) × πr² | B. (θ/360) × 2πr | C. θ × r | D. 2πr ÷ θ
+ Explanation: Arc length = (θ/360) × 2πr. It is the fraction (θ/360) of the full circumference 2πr.
+
+[L2Q02]
+ Question: A sector has central angle 120° and radius 9 cm. Find the arc length. (Leave in terms of π)
+ Options: A. 3π cm | B. 6π cm | C. 9π cm | D. 12π cm
+ Explanation: Arc = (120/360) × 2π × 9 = (1/3) × 18π = 6π cm.
+
+[L2Q03]
+ Question: Find the area of a sector with radius 12 cm and central angle 90°. (Use π ≈ 3.14)
+ Options: A. 37.68 cm² | B. 113.04 cm² | C. 226.08 cm² | D. 452.16 cm²
+ Explanation: Sector area = (θ/360) × πr² = (90/360) × 3.14 × 144 = (1/4) × 452.16 = 113.04 cm².
+
+[L2Q04]
+ Question: A circle has radius 10 cm. An arc has length 5π cm. What is the central angle?
+ Options: A. 45° | B. 60° | C. 90° | D. 120°
+ Explanation: Arc = (θ/360) × 2πr ⟹ 5π = (θ/360) × 20π ⟹ θ = 5 × 360 ÷ 20 = 90°.
+
+[L2Q05]
+ Question: A central angle subtends an arc of 80°. The inscribed angle subtending the same arc is:
+ Options: A. 20° | B. 40° | C. 80° | D. 160°
+ Explanation: Inscribed angle = ½ × central angle. So the inscribed angle = 80° ÷ 2 = 40°.
+
+[L2Q06]
+ Question: Angle ABC is inscribed in a semicircle where AC is the diameter. What is ∠ABC?
+ Options: A. 45° | B. 60° | C. 90° | D. 180°
+ Explanation: Angle in a semicircle = 90°. Any inscribed angle that subtends a diameter is always 90°. (Thales' theorem)
+
+[L2Q07]
+ Question: A tangent touches a circle at point P. The angle between the tangent and the radius OP is:
+ Options: A. 45° | B. 60° | C. 90° | D. Variable
+ Explanation: A tangent is always perpendicular to the radius at the point of contact. So the angle is always 90°.
+
+[L2Q08]
+ Question: Two tangents PA and PB are drawn from external point P. If PA = 15 cm, what is PB?
+ Options: A. 7.5 cm | B. 10 cm | C. 15 cm | D. 30 cm
+ Explanation: Tangent lengths from an external point are equal. So PB = PA = 15 cm.
+
+[L2Q09]
+ Question: A chord of length 16 cm is in a circle of radius 10 cm. What is the perpendicular distance from the centre to the chord?
+ Options: A. 4 cm | B. 6 cm | C. 8 cm | D. 10 cm
+ Explanation: The perpendicular bisects the chord: half-chord = 8 cm. d = √(r² − 8²) = √(100 − 64) = √36 = 6 cm.
+
+[L2Q10]
+ Question: Two chords AB and CD intersect at E inside a circle. Arc AC = 60° and arc BD = 40°. Find ∠AEC.
+ Options: A. 40° | B. 50° | C. 60° | D. 100°
+ Explanation: Intersecting chords angle = ½(arc AC + arc BD) = ½(60° + 40°) = ½ × 100° = 50°.
+
+---
+
+### Level 3: Advanced Theorems & Circle Equations
+
+[L3Q01]
+ Question: ABCD is a cyclic quadrilateral. If ∠A = 75°, what is ∠C?
+ Options: A. 75° | B. 105° | C. 115° | D. 150°
+ Explanation: In a cyclic quadrilateral, opposite angles sum to 180°. ∠C = 180° − 75° = 105°.
+
+[L3Q02]
+ Question: The angle between a tangent and a chord at A is 65°. By the alternate segment theorem, the inscribed angle in the alternate segment is:
+ Options: A. 25° | B. 65° | C. 90° | D. 115°
+ Explanation: Alternate segment theorem: the angle between tangent and chord equals the inscribed angle in the ALTERNATE segment. Answer: 65°.
+
+[L3Q03]
+ Question: Chords PQ and RS intersect at T inside a circle. PT = 4, TQ = 9, RT = 6. Find TS.
+ Options: A. 4 | B. 6 | C. 9 | D. 12
+ Explanation: Intersecting chords theorem: PT × TQ = RT × TS. 4 × 9 = 6 × TS ⟹ TS = 36 ÷ 6 = 6.
+
+[L3Q04]
+ Question: External point P is 13 cm from centre O of a circle with radius 5 cm. Find the tangent length PT.
+ Options: A. 8 cm | B. 12 cm | C. 13 cm | D. 18 cm
+ Explanation: PT² = OP² − r² = 13² − 5² = 169 − 25 = 144 ⟹ PT = √144 = 12 cm.
+
+[L3Q05]
+ Question: What is the equation of a circle with centre (2, −3) and radius 4?
+ Options: A. (x+2)² + (y−3)² = 4 | B. (x−2)² + (y+3)² = 4 | C. (x−2)² + (y+3)² = 16 | D. (x+2)² + (y−3)² = 16
+ Explanation: Standard form: (x − a)² + (y − b)² = r². With (a,b) = (2,−3) and r=4: (x−2)² + (y+3)² = 16.
+
+[L3Q06]
+ Question: Rewrite x² + y² + 4x − 6y − 12 = 0 in standard form. What is the radius?
+ Options: A. √12 | B. 5 | C. √13 | D. 6
+ Explanation: Complete the square: (x+2)² − 4 + (y−3)² − 9 − 12 = 0 ⟹ (x+2)² + (y−3)² = 25. Radius = √25 = 5.
+
+[L3Q07]
+ Question: In cyclic quadrilateral ABCD, ∠A = 2x and ∠C = x + 30°. Find x.
+ Options: A. 40° | B. 50° | C. 60° | D. 70°
+ Explanation: ∠A + ∠C = 180°. 2x + (x + 30) = 180 ⟹ 3x = 150 ⟹ x = 50°.
+
+[L3Q08]
+ Question: From external point P, a secant passes through A (nearer) and B (farther): PA = 4, PB = 9. What is the tangent length PT?
+ Options: A. 4 | B. 6 | C. 8 | D. 36
+ Explanation: Power of a point: PA × PB = PT² ⟹ 4 × 9 = 36 ⟹ PT = √36 = 6.
+
+[L3Q09]
+ Question: Does the line y = x + 3 intersect the circle x² + y² = 9?
+ Options: A. Yes, at two points | B. No, it is outside | C. It is a tangent | D. Cannot determine
+ Explanation: Substitute y = x + 3: x² + (x+3)² = 9 ⟹ 2x² + 6x + 9 = 9 ⟹ 2x² + 6x = 0 ⟹ 2x(x+3) = 0. Two solutions (x = 0 and x = −3): two intersection points.
+
+[L3Q10]
+ Question: O is the centre. Central angle AOB = 100°. Point C lies on the major arc. Find ∠ACB.
+ Options: A. 40° | B. 50° | C. 80° | D. 130°
+ Explanation: C is in the major arc, so ∠ACB subtends the minor arc (central angle 100°). ∠ACB = 100° ÷ 2 = 50°.
