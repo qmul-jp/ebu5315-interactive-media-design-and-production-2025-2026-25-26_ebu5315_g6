@@ -15,7 +15,7 @@
 </head>
 <body>
   <!-- Skip link for keyboard users -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip.link">Skip to main content</a>
 
   <!-- =========================================================
        SITE HEADER
@@ -101,7 +101,7 @@
             Try AI Help
           </a>
 
-          <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-i18n="nav.menu">
             Menu
           </button>
         </div>
@@ -111,10 +111,10 @@
       <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation" hidden>
         <div class="container">
           <ul class="mobile-nav__list">
-            <li><a href="index.html" aria-current="page">Home</a></li>
-            <li><a href="#rules">Learn</a></li>
-            <li><a href="#media">Quiz</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+            <li><a href="#rules" data-i18n="nav.learn">Learn</a></li>
+            <li><a href="#media" data-i18n="nav.quiz">Quiz</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </div>
       </nav>
@@ -178,7 +178,7 @@
 
         <figure class="hero__visual">
           <div class="hero__diagram" role="img" aria-label="A simplified circle geometry illustration showing a circle, a chord, and marked angles">
-            <div class="diagram-placeholder">
+            <div class="diagram-placeholder" data-i18n="hero.diagramPlaceholder">
               Circle diagram placeholder
             </div>
           </div>
@@ -208,10 +208,10 @@
 
         <div class="slideshow" aria-label="Circle geometry slideshow">
           <div class="slideshow__controls">
-            <button type="button" class="slideshow__button" id="slide-prev" aria-label="Show previous slide">
+            <button type="button" class="slideshow__button" id="slide-prev" aria-label="Show previous slide" data-i18n="media.prev">
               Previous
             </button>
-            <button type="button" class="slideshow__button" id="slide-next" aria-label="Show next slide">
+            <button type="button" class="slideshow__button" id="slide-next" aria-label="Show next slide" data-i18n="media.next">
               Next
             </button>
           </div>
@@ -219,7 +219,7 @@
           <div class="slideshow__track">
             <article class="slide is-active" aria-label="Slide 1">
               <div class="slide__visual" role="img" aria-label="A diagram showing the parts of a circle">
-                <div class="slide__placeholder">Slide 1 Visual</div>
+                <div class="slide__placeholder" data-i18n="media.slide1.placeholder">Slide 1 Visual</div>
               </div>
               <div class="slide__content">
                 <h3 class="slide__title" data-i18n="media.slide1.title">Parts of a Circle</h3>
@@ -231,7 +231,7 @@
 
             <article class="slide" aria-label="Slide 2">
               <div class="slide__visual" role="img" aria-label="A diagram showing angles in circle geometry">
-                <div class="slide__placeholder">Slide 2 Visual</div>
+                <div class="slide__placeholder" data-i18n="media.slide2.placeholder">Slide 2 Visual</div>
               </div>
               <div class="slide__content">
                 <h3 class="slide__title" data-i18n="media.slide2.title">Angle Patterns</h3>
@@ -243,7 +243,7 @@
 
             <article class="slide" aria-label="Slide 3">
               <div class="slide__visual" role="img" aria-label="A diagram showing a quick revision summary">
-                <div class="slide__placeholder">Slide 3 Visual</div>
+                <div class="slide__placeholder" data-i18n="media.slide3.placeholder">Slide 3 Visual</div>
               </div>
               <div class="slide__content">
                 <h3 class="slide__title" data-i18n="media.slide3.title">Quick Revision Tip</h3>
@@ -283,7 +283,7 @@
         <div class="card-grid card-grid--rules">
           <article class="rule-card">
             <div class="rule-card__visual" role="img" aria-label="A simple geometry placeholder for angle at the centre">
-              <div class="card-placeholder">Rule Diagram</div>
+              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card1.title">Angle at the Centre</h3>
             <p class="rule-card__text" data-i18n="rules.card1.text">
@@ -296,7 +296,7 @@
 
           <article class="rule-card">
             <div class="rule-card__visual" role="img" aria-label="A simple geometry placeholder for angle in a semicircle">
-              <div class="card-placeholder">Rule Diagram</div>
+              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card2.title">Angle in a Semicircle</h3>
             <p class="rule-card__text" data-i18n="rules.card2.text">
@@ -309,7 +309,7 @@
 
           <article class="rule-card">
             <div class="rule-card__visual" role="img" aria-label="A simple geometry placeholder for same segment theorem">
-              <div class="card-placeholder">Rule Diagram</div>
+              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card3.title">Same Segment Theorem</h3>
             <p class="rule-card__text" data-i18n="rules.card3.text">
@@ -322,7 +322,7 @@
 
           <article class="rule-card">
             <div class="rule-card__visual" role="img" aria-label="A simple geometry placeholder for tangent and radius">
-              <div class="card-placeholder">Rule Diagram</div>
+              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card4.title">Tangent and Radius</h3>
             <p class="rule-card__text" data-i18n="rules.card4.text">
@@ -427,9 +427,9 @@
           <div class="ai-panel__examples">
             <p class="ai-panel__examples-title" data-i18n="ai.exampleTitle">Try asking:</p>
             <ul class="ai-panel__example-list">
-              <li>What is the angle in a semicircle?</li>
-              <li>How do I spot the same segment theorem?</li>
-              <li>Which rule should I check first?</li>
+              <li data-i18n="ai.example1">What is the angle in a semicircle?</li>
+              <li data-i18n="ai.example2">How do I spot the same segment theorem?</li>
+              <li data-i18n="ai.example3">Which rule should I check first?</li>
             </ul>
           </div>
 
@@ -534,7 +534,7 @@
           </div>
 
           <figure class="sponsored-banner__visual">
-            <div class="sponsored-banner__placeholder" role="img" aria-label="Sponsored revision pack banner placeholder">
+            <div class="sponsored-banner__placeholder" role="img" aria-label="Sponsored revision pack banner placeholder" data-i18n="sponsored.placeholder">
               Sponsored banner placeholder
             </div>
           </figure>
