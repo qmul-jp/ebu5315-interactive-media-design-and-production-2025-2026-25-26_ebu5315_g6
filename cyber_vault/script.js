@@ -129,6 +129,8 @@ let timerInterval = null;
 let currentInput = "";
 let targetAnswer = 0;
 let isGameOver = false;
+let currentLevelData = null;
+let resizeRenderFrame = null;
 
 const timerBar = document.getElementById("timer-bar");
 const scoreDisplay = document.getElementById("score-display");
@@ -339,6 +341,7 @@ function initMenu() {
 
     loadSettings();
     window.addEventListener("keydown", handleKeyboardInput);
+    window.addEventListener("resize", scheduleLevelRerender);
     switchScreen("start");
 }
 
@@ -532,7 +535,25 @@ function returnToMenu() {
     switchScreen("start");
 }
 
-function generateLevel() {
+function buildLevelData() {
+    const angles = Array.from({ length: 4 }, () => Math.random() * Math.PI * 2).sort((a, b) => a - b);
+    const knownValue = Math.floor(Math.random() * 81) + 50;
+    const knownIndex = Math.floor(Math.random() * 4);
+    const targetIndex = (knownIndex + 2) % 4;
+
+    return {
+        angles,
+        knownValue,
+        knownIndex,
+        targetIndex
+    };
+}
+
+function renderLevel(levelData) {
+    if (!levelData) {
+        return;
+    }
+
     document.querySelectorAll(".dot").forEach((dot) => dot.remove());
     labelsLayer.innerHTML = "";
     quadPoly.classList.remove("success", "error");
@@ -540,9 +561,7 @@ function generateLevel() {
     const containerSize = vaultArea.clientWidth || 320;
     const center = containerSize / 2;
     const radius = containerSize * 0.41;
-
-    const angles = Array.from({ length: 4 }, () => Math.random() * Math.PI * 2).sort((a, b) => a - b);
-    const points = angles.map((angle) => ({
+    const points = levelData.angles.map((angle) => ({
         x: center + radius * Math.cos(angle),
         y: center + radius * Math.sin(angle)
     }));
@@ -557,24 +576,21 @@ function generateLevel() {
         vaultArea.appendChild(dot);
     });
 
-    const knownValue = Math.floor(Math.random() * 81) + 50;
-    targetAnswer = 180 - knownValue;
+    targetAnswer = 180 - levelData.knownValue;
 
-    const knownIndex = Math.floor(Math.random() * 4);
-    const targetIndex = (knownIndex + 2) % 4;
-    const knownPoint = points[knownIndex];
-    const targetPoint = points[targetIndex];
+    const knownPoint = points[levelData.knownIndex];
+    const targetPoint = points[levelData.targetIndex];
 
     const knownLabel = document.createElement("div");
     knownLabel.className = "angle-label";
-    knownLabel.innerText = `${knownValue}\u00B0`;
+    knownLabel.innerText = `${levelData.knownValue}\u00B0`;
     knownLabel.style.left = `${knownPoint.x}px`;
     knownLabel.style.top = `${knownPoint.y - 20}px`;
     labelsLayer.appendChild(knownLabel);
 
     const allDots = document.querySelectorAll(".dot");
-    allDots[knownIndex].classList.add("known");
-    allDots[targetIndex].classList.add("target");
+    allDots[levelData.knownIndex].classList.add("known");
+    allDots[levelData.targetIndex].classList.add("target");
 
     const targetLabel = document.createElement("div");
     targetLabel.className = "angle-label target-label";
@@ -582,6 +598,26 @@ function generateLevel() {
     targetLabel.style.left = `${targetPoint.x}px`;
     targetLabel.style.top = `${targetPoint.y - 25}px`;
     labelsLayer.appendChild(targetLabel);
+}
+
+function generateLevel() {
+    currentLevelData = buildLevelData();
+    renderLevel(currentLevelData);
+}
+
+function scheduleLevelRerender() {
+    if (!currentLevelData || !screens.game.classList.contains("active")) {
+        return;
+    }
+
+    if (resizeRenderFrame !== null) {
+        cancelAnimationFrame(resizeRenderFrame);
+    }
+
+    resizeRenderFrame = requestAnimationFrame(() => {
+        resizeRenderFrame = null;
+        renderLevel(currentLevelData);
+    });
 }
 
 function pressKey(num) {
