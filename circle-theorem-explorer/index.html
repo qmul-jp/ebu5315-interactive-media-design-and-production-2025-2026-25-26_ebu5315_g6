@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Circle Theorem Explorer is an interactive GCSE-level visualisation lab for core circle theorems.">
+  <title>Arcade Atlas | Circle Theorem Explorer</title>
+  <link rel="stylesheet" href="../homepage_game/css/global.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="explorer-bg" aria-hidden="true"></div>
+
+  <main id="main-content" class="explorer-app">
+    <div class="explorer-shell">
+      <header class="explorer-topbar">
+        <div>
+          <div class="explorer-brand">
+            <span class="nav__logo-icon">&#9675;</span>
+            <span>Arcade Atlas</span>
+          </div>
+          <div class="explorer-breadcrumb">
+            <span>Game</span>
+            <span>/</span>
+            <a href="../homepage_game/game.html">Game Hall</a>
+            <span>/</span>
+            <span id="breadcrumb-current">Circle Theorem Explorer</span>
+          </div>
+        </div>
+        <div class="explorer-topbar__actions">
+          <button id="settings-toggle" class="btn btn--secondary explorer-settings-btn" type="button">Settings</button>
+          <a href="../homepage_game/game.html" id="back-link" class="btn btn--ghost explorer-back">Back to Game Hall</a>
+        </div>
+      </header>
+
+      <section id="settings-panel" class="settings-panel card" aria-label="Explorer settings" hidden>
+        <div class="panel-heading">
+          <p id="settings-eyebrow" class="panel-heading__eyebrow">Preferences</p>
+          <h2 id="settings-title" class="panel-heading__title">Settings</h2>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-card">
+            <label id="language-label" for="language-select" class="setting-card__label">Language</label>
+            <select id="language-select" class="setting-card__select">
+              <option value="en">English</option>
+              <option value="zh">中文</option>
+            </select>
+          </div>
+          <div class="setting-card">
+            <label id="theme-label" for="theme-select" class="setting-card__label">Theme</label>
+            <select id="theme-select" class="setting-card__select">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero card">
+        <div class="hero__copy">
+          <p id="hero-eyebrow" class="hero__eyebrow">Interactive GCSE Circle Geometry</p>
+          <h1 id="hero-title" class="hero__title">Circle Theorem Explorer</h1>
+          <p id="hero-text" class="hero__text">Switch between seven core circle theorems and adjust the diagram to see what changes, what stays fixed, and why each theorem works. This lab is designed for GCSE learners and equivalent junior-to-senior high school level.</p>
+        </div>
+        <div class="hero__stats" aria-label="Explorer summary">
+          <div class="hero__stat">
+            <span class="hero__stat-value">7</span>
+            <span id="stat-scenes" class="hero__stat-label">Theorem scenes</span>
+          </div>
+          <div class="hero__stat">
+            <span id="stat-live-value" class="hero__stat-value">Live</span>
+            <span id="stat-live" class="hero__stat-label">Angle updates</span>
+          </div>
+          <div class="hero__stat">
+            <span id="stat-level-value" class="hero__stat-value">GCSE</span>
+            <span id="stat-level" class="hero__stat-label">Difficulty level</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="explorer-layout">
+        <aside class="theorem-panel card" aria-label="Choose a theorem">
+          <div class="panel-heading">
+            <p id="scenes-eyebrow" class="panel-heading__eyebrow">Scenes</p>
+            <h2 id="scenes-title" class="panel-heading__title">Choose a Theorem</h2>
+          </div>
+          <div id="theorem-list" class="theorem-list" role="tablist" aria-label="Circle theorem scenes"></div>
+        </aside>
+
+        <section class="stage-panel card">
+          <div class="stage-panel__top">
+            <div>
+              <p id="theorem-tag" class="stage-panel__eyebrow">Core Relationship</p>
+              <h2 id="theorem-title" class="stage-panel__title">Angle at the Centre</h2>
+              <p id="theorem-statement" class="stage-panel__statement"></p>
+            </div>
+            <button id="randomise-btn" class="btn btn--gradient">Randomise Example</button>
+          </div>
+
+          <div class="diagram-frame">
+            <svg id="theorem-svg" viewBox="0 0 700 520" role="img" aria-label="Interactive circle theorem diagram"></svg>
+          </div>
+
+          <div class="stage-bottom">
+            <section class="controls-panel">
+              <h3 id="controls-title" class="section-title">Adjust the Diagram</h3>
+              <div id="control-list" class="control-list"></div>
+            </section>
+
+            <section class="insight-panel">
+              <h3 id="insight-title" class="section-title">What to Notice</h3>
+              <p id="theorem-insight" class="insight-panel__text"></p>
+              <div id="value-grid" class="value-grid" aria-live="polite"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
 
 .game-hub__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-6);
 }
 
@@ -54,6 +54,10 @@
 
 .game-card--sniper::after {
   background: radial-gradient(circle at center, rgba(191, 90, 242, 0.24), transparent 72%);
+}
+
+.game-card--explorer::after {
+  background: radial-gradient(circle at center, rgba(255, 159, 10, 0.24), transparent 72%);
 }
 
 .game-card__tag {
@@ -113,12 +117,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-}
-
-@media (max-width: 900px) {
-  .game-hub__grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
