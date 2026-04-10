@@ -92,8 +92,9 @@
     let currentQuestionIndex = 0;
 
     function updateProgress() {
+      const answeredCount = selectedAnswers.filter(a => a !== null).length;
       const progress = quizQuestions.length
-        ? Math.round(((currentQuestionIndex + 1) / quizQuestions.length) * 100)
+        ? Math.round((answeredCount / quizQuestions.length) * 100)
         : 0;
 
       progressBarFill.style.width = `${progress}%`;
@@ -150,12 +151,14 @@
       }
 
       selectedAnswers[currentQuestionIndex] = selectedOption.value;
+      updateProgress();
 
       if (selectedOption.value === currentQuestion.answer) {
-        feedbackBox.textContent = `✅ Correct! ${currentQuestion.explanation}`;
+        feedbackBox.textContent = '✅ Correct!';
       } else {
-        feedbackBox.textContent = `❌ Incorrect. Correct answer: ${currentQuestion.answer}. ${currentQuestion.explanation}`;
+        feedbackBox.textContent = '❌ Incorrect.';
       }
+      analysisContent.textContent = `Correct answer: ${currentQuestion.answer}\n\n${currentQuestion.explanation}`;
     });
 
     btnLast.addEventListener('click', () => {
