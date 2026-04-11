@@ -653,14 +653,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function baseCircle() {
+    const isLight = currentSettings.theme === 'light';
+    const outerStroke = isLight ? 'rgba(68, 78, 96, 0.42)' : 'rgba(255,255,255,0.18)';
+    const innerFill = isLight ? 'rgba(41,151,255,0.08)' : 'rgba(41,151,255,0.10)';
+    const outerFill = isLight ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.02)';
     return `
       <defs>
         <radialGradient id="disc-gradient" cx="50%" cy="50%" r="62%">
-          <stop offset="0%" stop-color="rgba(41,151,255,0.10)"/>
-          <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+          <stop offset="0%" stop-color="${innerFill}"/>
+          <stop offset="100%" stop-color="${outerFill}"/>
         </radialGradient>
       </defs>
-      <circle cx="${center.x}" cy="${center.y}" r="${radius}" fill="url(#disc-gradient)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+      <circle cx="${center.x}" cy="${center.y}" r="${radius}" fill="url(#disc-gradient)" stroke="${outerStroke}" stroke-width="2.5"/>
       <circle cx="${center.x}" cy="${center.y}" r="3.5" fill="#ffffff"/>
     `;
   }
