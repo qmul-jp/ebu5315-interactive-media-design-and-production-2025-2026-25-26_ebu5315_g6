@@ -10,8 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const randomiseBtn = document.getElementById('randomise-btn');
   const settingsToggle = document.getElementById('settings-toggle');
   const settingsPanel = document.getElementById('settings-panel');
+  const settingsClose = document.getElementById('settings-close');
+  const settingsBackdrop = document.getElementById('settings-backdrop');
   const languageSelect = document.getElementById('language-select');
   const themeSelect = document.getElementById('theme-select');
+  const stagePanel = document.querySelector('.stage-panel');
+  const theoremPanel = document.querySelector('.theorem-panel');
+  const theoremPanelToggle = document.getElementById('theorem-panel-toggle');
+  const theoremPanelCurrent = document.getElementById('theorem-panel-current');
+  const mobileTabs = Array.from(document.querySelectorAll('.mobile-tab'));
+  const mobileMedia = window.matchMedia('(max-width: 720px)');
 
   const center = { x: 350, y: 250 };
   const radius = 180;
@@ -19,6 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const theoremStates = {};
   let activeTheoremId = 'centre-angle';
+  let mobileView = 'diagram';
+  let theoremPanelOpen = false;
   let currentSettings = {
     lang: 'en',
     theme: 'dark'
@@ -46,9 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
       statLevel: 'Difficulty level',
       scenesEyebrow: 'Scenes',
       scenesTitle: 'Choose a Theorem',
+      scenesCurrentLabel: 'Current theorem',
       controlsTitle: 'Adjust the Diagram',
       insightTitle: 'What to Notice',
-      randomise: 'Randomise Example'
+      randomise: 'Randomise Example',
+      tabDiagram: 'Diagram',
+      tabControls: 'Controls',
+      tabNotes: 'Notes'
     },
     zh: {
       title: 'Arcade Atlas | 圆定理探索器',
@@ -73,7 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
       scenesTitle: '选择一个定理',
       controlsTitle: '调整图形',
       insightTitle: '观察重点',
-      randomise: '随机示例'
+      randomise: '随机示例',
+      tabDiagram: '图形',
+      tabControls: '控制',
+      tabNotes: '说明'
     }
   };
 
@@ -422,6 +439,9 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     btn.addEventListener('click', () => {
       activeTheoremId = theorem.id;
+      mobileView = 'diagram';
+      if (mobileMedia.matches) theoremPanelOpen = false;
+      applyMobileView();
       renderScene();
     });
     theoremListEl.appendChild(btn);
@@ -440,12 +460,14 @@ document.addEventListener('DOMContentLoaded', () => {
   applySettings();
 
   settingsToggle.addEventListener('click', () => {
-    const hidden = settingsPanel.hasAttribute('hidden');
-    if (hidden) {
-      settingsPanel.removeAttribute('hidden');
-    } else {
-      settingsPanel.setAttribute('hidden', '');
-    }
+    toggleSettingsPanel();
+  });
+
+  settingsClose.addEventListener('click', closeSettingsPanel);
+  settingsBackdrop.addEventListener('click', closeSettingsPanel);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSettingsPanel();
   });
 
   languageSelect.addEventListener('change', (event) => {
@@ -459,6 +481,25 @@ document.addEventListener('DOMContentLoaded', () => {
     applySettings();
     saveSettings();
   });
+
+  theoremPanelToggle.addEventListener('click', () => {
+    theoremPanelOpen = !theoremPanelOpen;
+    syncTheoremPanel();
+  });
+
+  mobileTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      if (mobileMedia.matches) return;
+      mobileView = tab.dataset.panel;
+      applyMobileView();
+    });
+  });
+
+  if (typeof mobileMedia.addEventListener === 'function') {
+    mobileMedia.addEventListener('change', applyMobileView);
+  } else if (typeof mobileMedia.addListener === 'function') {
+    mobileMedia.addListener(applyMobileView);
+  }
 
   renderScene();
 
@@ -476,6 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
     titleEl.textContent = text(theorem.title);
     tagEl.textContent = text(theorem.tag);
     statementEl.textContent = text(theorem.statement);
+    theoremPanelCurrent.textContent = text(theorem.title);
 
     renderControls(theorem, state);
     const output = theorem.render(state);
@@ -568,11 +610,62 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('stat-level').textContent = t.statLevel;
     document.getElementById('scenes-eyebrow').textContent = t.scenesEyebrow;
     document.getElementById('scenes-title').textContent = t.scenesTitle;
+    document.querySelector('.theorem-panel__toggle-label').textContent = t.scenesCurrentLabel || t.scenesTitle;
     document.getElementById('controls-title').textContent = t.controlsTitle;
     document.getElementById('insight-title').textContent = t.insightTitle;
     randomiseBtn.textContent = t.randomise;
+    document.getElementById('tab-diagram').textContent = t.tabDiagram;
+    document.getElementById('tab-controls').textContent = t.tabControls;
+    document.getElementById('tab-notes').textContent = t.tabNotes;
+    settingsToggle.setAttribute('aria-label', t.settingsBtn);
+    settingsClose.setAttribute('aria-label', `${t.settingsBtn} close`);
+    document.getElementById('back-link').setAttribute('aria-label', t.back);
+    theoremPanelToggle.hidden = !mobileMedia.matches;
 
+    applyMobileView();
     renderScene();
+  }
+
+  function applyMobileView() {
+    const effectiveView = mobileMedia.matches ? 'stacked' : mobileView;
+    stagePanel.setAttribute('data-mobile-view', effectiveView);
+    theoremPanelToggle.hidden = !mobileMedia.matches;
+    if (!mobileMedia.matches) theoremPanelOpen = true;
+    syncTheoremPanel();
+    mobileTabs.forEach((tab) => {
+      const active = !mobileMedia.matches && tab.dataset.panel === mobileView;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function syncTheoremPanel() {
+    if (!mobileMedia.matches) {
+      theoremPanel.classList.add('is-open');
+      theoremPanelToggle.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    theoremPanel.classList.toggle('is-open', theoremPanelOpen);
+    theoremPanelToggle.setAttribute('aria-expanded', theoremPanelOpen ? 'true' : 'false');
+  }
+
+  function toggleSettingsPanel() {
+    if (settingsPanel.hasAttribute('hidden')) {
+      openSettingsPanel();
+      return;
+    }
+    closeSettingsPanel();
+  }
+
+  function openSettingsPanel() {
+    settingsPanel.removeAttribute('hidden');
+    settingsBackdrop.removeAttribute('hidden');
+  }
+
+  function closeSettingsPanel() {
+    settingsPanel.setAttribute('hidden', '');
+    settingsBackdrop.setAttribute('hidden', '');
   }
 
   function text(value) {
