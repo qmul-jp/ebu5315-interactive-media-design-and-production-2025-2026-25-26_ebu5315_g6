@@ -660,7 +660,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openSettingsPanel() {
     settingsPanel.removeAttribute('hidden');
-    settingsBackdrop.removeAttribute('hidden');
+    if (mobileMedia.matches) {
+      settingsBackdrop.removeAttribute('hidden');
+    } else {
+      settingsBackdrop.setAttribute('hidden', '');
+    }
   }
 
   function closeSettingsPanel() {
