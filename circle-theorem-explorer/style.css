@@ -634,9 +634,9 @@
 
   .diagram-frame {
     min-height: auto;
-    padding: var(--space-2);
+    padding: 0.15rem;
     height: auto;
-    aspect-ratio: 700 / 520;
+    aspect-ratio: 700 / 560;
     overflow: hidden;
   }
 
@@ -644,7 +644,9 @@
     min-height: 0;
     height: auto;
     min-width: 0;
-    aspect-ratio: 700 / 520;
+    aspect-ratio: 700 / 560;
+    transform: scale(1.08);
+    transform-origin: center;
   }
 
   .mobile-tabs {
@@ -846,6 +848,16 @@
   .theorem-button {
     min-height: 70px;
     padding: 0.8rem 0.85rem;
+  }
+
+  .diagram-frame {
+    padding: 0;
+    aspect-ratio: 700 / 590;
+  }
+
+  #theorem-svg {
+    aspect-ratio: 700 / 590;
+    transform: scale(1.12);
   }
 
   .theorem-button__subtitle {

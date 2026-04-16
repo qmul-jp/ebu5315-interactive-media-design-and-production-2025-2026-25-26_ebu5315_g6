@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
       themeLight: 'Light',
       heroEyebrow: 'Interactive GCSE Circle Geometry',
       heroTitle: 'Circle Theorem Explorer',
-      heroText: 'Switch between seven core circle theorems and adjust the diagram to see what changes, what stays fixed, and why each theorem works. This lab is designed for GCSE learners and equivalent junior-to-senior high school level.',
+      heroText: 'Switch between core circle theorems and adjust the diagram to see what changes, what stays fixed, and why each theorem works. This lab is designed for GCSE learners and equivalent junior-to-senior high school level.',
       statScenes: 'Theorem scenes',
       statLiveValue: 'Live',
       statLive: 'Angle updates',
@@ -418,6 +418,164 @@ document.addEventListener('DOMContentLoaded', () => {
           `
         };
       }
+    },
+    {
+      id: 'equal-chords',
+      tag: { en: 'Equal Chords', zh: '等弦性质' },
+      title: { en: 'Equal Chords Subtend Equal Angles', zh: '等弦所对的圆心角相等' },
+      subtitle: { en: 'Equal chords in the same circle subtend equal angles at the centre.', zh: '同一圆中的等弦，所对的圆心角相等。' },
+      statement: { en: 'If chord AB equals chord CD in the same circle, then angle AOB equals angle COD.', zh: '如果同一圆中的弦 AB 等于弦 CD，那么圆心角 AOB 等于角 COD。' },
+      controls: [
+        { key: 'span', label: { en: 'Chord size', zh: '弦的跨度' }, min: 35, max: 125, value: 80, suffix: '°' },
+        { key: 'leftRot', label: { en: 'Left chord rotation', zh: '左边弦旋转' }, min: 150, max: 230, value: 170, suffix: '°' },
+        { key: 'rightRot', label: { en: 'Right chord rotation', zh: '右边弦旋转' }, min: 5, max: 75, value: 25, suffix: '°' }
+      ],
+      render(state) {
+        const a = pointOnCircle(state.leftRot);
+        const b = pointOnCircle(state.leftRot + state.span);
+        const c = pointOnCircle(state.rightRot);
+        const d = pointOnCircle(state.rightRot + state.span);
+        const chordAB = distance(a, b);
+        const chordCD = distance(c, d);
+        const angleAB = minorArc(state.leftRot, state.leftRot + state.span);
+        const angleCD = minorArc(state.rightRot, state.rightRot + state.span);
+
+        return {
+          insight: text({
+            en: 'Both chords are built with the same arc span. As they rotate to different parts of the circle, their lengths still match and the centre angles stay equal.',
+            zh: '两条弦使用相同的弧度。即使它们旋转到圆的不同位置，弦长仍然相等，对应的圆心角也保持相等。'
+          }),
+          values: [
+            { label: { en: 'Chord AB', zh: '弦 AB' }, value: `${fmt(chordAB, 1)} ${text({ en: 'units', zh: '单位' })}` },
+            { label: { en: 'Chord CD', zh: '弦 CD' }, value: `${fmt(chordCD, 1)} ${text({ en: 'units', zh: '单位' })}` },
+            { label: { en: 'Angle AOB', zh: '角 AOB' }, value: `${fmt(angleAB)}°` },
+            { label: { en: 'Angle COD', zh: '角 COD' }, value: `${fmt(angleCD)}°` }
+          ],
+          svg: `
+            ${baseCircle()}
+            ${line(a, b, '#4da3ff', 5)}
+            ${line(c, d, '#30d158', 5)}
+            ${line(center, a, '#4da3ff', 3.5)}
+            ${line(center, b, '#4da3ff', 3.5)}
+            ${line(center, c, '#30d158', 3.5)}
+            ${line(center, d, '#30d158', 3.5)}
+            ${angleMarker(center, a, b, { radius: 42, color: '#4da3ff', width: 4 })}
+            ${angleMarker(center, c, d, { radius: 64, color: '#30d158', width: 4 })}
+            ${point(center, 'O', '#ffffff')}
+            ${point(a, 'A', '#4da3ff')}
+            ${point(b, 'B', '#4da3ff')}
+            ${point(c, 'C', '#30d158')}
+            ${point(d, 'D', '#30d158')}
+            ${label(245, 235, `AOB = ${fmt(angleAB)}°`, 'angle-label')}
+            ${label(360, 295, `COD = ${fmt(angleCD)}°`, 'angle-label')}
+            ${label(176, 470, text({ en: 'Equal chords give equal centre angles', zh: '等弦对应相等的圆心角' }), 'diagram-caption')}
+          `
+        };
+      }
+    },
+    {
+      id: 'intersecting-chords',
+      tag: { en: 'Interior Angle', zh: '内部角关系' },
+      title: { en: 'Intersecting Chords', zh: '圆内相交的两条弦' },
+      subtitle: { en: 'The angle between two intersecting chords equals half the sum of the intercepted arcs.', zh: '圆内两条相交弦所成的角等于其对应两段弧度和的一半。' },
+      statement: { en: 'If chords AC and BD meet at X inside the circle, then angle AXB equals one half of arc AB plus arc CD.', zh: '如果弦 AC 和 BD 在圆内交于 X，那么角 AXB 等于弧 AB 与弧 CD 之和的一半。' },
+      controls: [
+        { key: 'rotation', label: { en: 'Rotation', zh: '旋转' }, min: 0, max: 40, value: 10, suffix: '°' },
+        { key: 'upper', label: { en: 'Top arc width', zh: '上方弧度' }, min: 55, max: 115, value: 70, suffix: '°' },
+        { key: 'lower', label: { en: 'Bottom arc width', zh: '下方弧度' }, min: 45, max: 95, value: 70, suffix: '°' }
+      ],
+      render(state) {
+        const angleA = 25 + state.rotation;
+        const angleB = angleA + state.upper;
+        const angleC = 205 + state.rotation;
+        const angleD = angleC + state.lower;
+        const a = pointOnCircle(angleA);
+        const b = pointOnCircle(angleB);
+        const c = pointOnCircle(angleC);
+        const d = pointOnCircle(angleD);
+        const x = lineIntersection(a, c, b, d);
+        const arcAB = minorArc(angleA, angleB);
+        const arcCD = minorArc(angleC, angleD);
+        const theoremAngle = (arcAB + arcCD) / 2;
+        const actualAngle = angleAt(x, a, b);
+
+        return {
+          insight: text({
+            en: 'The crossing angle at X depends on two separate arcs, one above and one below. Their combined arc size controls the interior angle.',
+            zh: 'X 点的内部角取决于上下两段不同的弧。这两段弧度的和，决定了相交的内角大小。'
+          }),
+          values: [
+            { label: { en: 'Arc AB', zh: '弧 AB' }, value: `${fmt(arcAB)}°` },
+            { label: { en: 'Arc CD', zh: '弧 CD' }, value: `${fmt(arcCD)}°` },
+            { label: { en: 'Angle AXB', zh: '角 AXB' }, value: `${fmt(actualAngle)}°` },
+            { label: { en: 'Half-sum of arcs', zh: '弧度和的一半' }, value: `${fmt(theoremAngle)}°` }
+          ],
+          svg: `
+            ${baseCircle()}
+            ${svgArc(center, radius, angleA, angleB, '#4da3ff', 6)}
+            ${svgArc(center, radius, angleC, angleD, '#30d158', 6)}
+            ${line(a, c, '#ff9f0a', 4.5)}
+            ${line(b, d, '#bf5af2', 4.5)}
+            ${angleMarker(x, a, b, { radius: 24, color: '#ffffff', width: 4 })}
+            ${point(a, 'A', '#4da3ff')}
+            ${point(b, 'B', '#4da3ff')}
+            ${point(c, 'C', '#30d158')}
+            ${point(d, 'D', '#30d158')}
+            <circle cx="${x.x}" cy="${x.y}" r="6" fill="#ffffff"/>
+            ${label(x.x + 10, x.y - 10, 'X', 'point-label')}
+            ${arcMidLabel(angleA, angleB, `arc AB = ${fmt(arcAB)}°`, 'measure-label', radius + 34)}
+            ${arcMidLabel(angleC, angleD, `arc CD = ${fmt(arcCD)}°`, 'measure-label', radius + 34)}
+            ${label(284, 258, `AXB = ${fmt(actualAngle)}°`, 'angle-label')}
+            ${label(124, 470, text({ en: 'Interior angle = half the sum of opposite arcs', zh: '内部角 = 对应两段弧度和的一半' }), 'diagram-caption')}
+          `
+        };
+      }
+    },
+    {
+      id: 'equal-tangents',
+      tag: { en: 'Tangent Lengths', zh: '切线长度' },
+      title: { en: 'Tangents from an External Point', zh: '外部点引的两条切线' },
+      subtitle: { en: 'Tangents drawn from the same external point are equal in length.', zh: '从同一个圆外点引出的两条切线长度相等。' },
+      statement: { en: 'If PT and PU are tangents from the same external point P, then PT equals PU.', zh: '如果 PT 和 PU 是从同一个圆外点 P 引出的切线，那么 PT = PU。' },
+      controls: [
+        { key: 'angle', label: { en: 'External point angle', zh: '外点方向' }, min: 210, max: 330, value: 300, suffix: '°' },
+        { key: 'distance', label: { en: 'External point distance', zh: '外点距离' }, min: 210, max: 250, value: 240, suffix: { en: 'units', zh: '单位' } }
+      ],
+      render(state) {
+        const p = pointFrom(center, state.distance, state.angle);
+        const [t, u] = tangentPointsFromExternal(p);
+        const pt = distance(p, t);
+        const pu = distance(p, u);
+
+        return {
+          insight: text({
+            en: 'As the outside point moves, both tangent segments change together. Their lengths stay exactly equal because they touch the same circle from the same point.',
+            zh: '当圆外点移动时，两条切线的长度会一起变化。但只要它们都是从同一个外点引出，长度就始终相等。'
+          }),
+          values: [
+            { label: { en: 'PT', zh: 'PT' }, value: `${fmt(pt, 1)} ${text({ en: 'units', zh: '单位' })}` },
+            { label: { en: 'PU', zh: 'PU' }, value: `${fmt(pu, 1)} ${text({ en: 'units', zh: '单位' })}` },
+            { label: { en: 'Difference', zh: '差值' }, value: `${fmt(Math.abs(pt - pu), 2)} ${text({ en: 'units', zh: '单位' })}` },
+            { label: { en: 'Radius to tangent', zh: '半径与切线' }, value: '90°' }
+          ],
+          svg: `
+            ${baseCircle()}
+            ${line(p, t, '#ff9f0a', 4.5)}
+            ${line(p, u, '#ff9f0a', 4.5)}
+            ${line(center, t, '#4da3ff', 3.5)}
+            ${line(center, u, '#4da3ff', 3.5)}
+            ${angleMarker(t, center, p, { radius: 20, color: '#4da3ff', width: 3.5, rightAngle: true })}
+            ${angleMarker(u, center, p, { radius: 20, color: '#4da3ff', width: 3.5, rightAngle: true })}
+            ${point(center, 'O', '#ffffff')}
+            ${point(p, 'P', '#bf5af2')}
+            ${point(t, 'T', '#30d158')}
+            ${point(u, 'U', '#30d158')}
+            ${label((p.x + t.x) / 2 - 18, (p.y + t.y) / 2 - 10, `PT = ${fmt(pt, 1)}`, 'measure-label')}
+            ${label((p.x + u.x) / 2 - 18, (p.y + u.y) / 2 - 10, `PU = ${fmt(pu, 1)}`, 'measure-label')}
+            ${label(176, 470, text({ en: 'Tangents from the same point are equal', zh: '同一外部点的两条切线相等' }), 'diagram-caption')}
+          `
+        };
+      }
     }
   ];
 
@@ -603,6 +761,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('hero-eyebrow').textContent = t.heroEyebrow;
     document.getElementById('hero-title').textContent = t.heroTitle;
     document.getElementById('hero-text').textContent = t.heroText;
+    document.getElementById('stat-scenes-value').textContent = String(theoremDefs.length);
     document.getElementById('stat-scenes').textContent = t.statScenes;
     document.getElementById('stat-live-value').textContent = t.statLiveValue;
     document.getElementById('stat-live').textContent = t.statLive;
@@ -806,6 +965,55 @@ document.addEventListener('DOMContentLoaded', () => {
       p1: { x: touchPoint.x + ux * halfLength, y: touchPoint.y + uy * halfLength },
       p2: { x: touchPoint.x - ux * halfLength, y: touchPoint.y - uy * halfLength }
     };
+  }
+
+  function tangentPointsFromExternal(externalPoint) {
+    const dx = externalPoint.x - center.x;
+    const dy = externalPoint.y - center.y;
+    const d = Math.hypot(dx, dy);
+    const baseAngle = Math.atan2(dy, dx);
+    const offset = Math.acos(Math.min(1, radius / Math.max(d, radius + 0.001)));
+
+    return [
+      {
+        x: center.x + radius * Math.cos(baseAngle + offset),
+        y: center.y + radius * Math.sin(baseAngle + offset)
+      },
+      {
+        x: center.x + radius * Math.cos(baseAngle - offset),
+        y: center.y + radius * Math.sin(baseAngle - offset)
+      }
+    ];
+  }
+
+  function lineIntersection(p1, p2, p3, p4) {
+    const denominator = ((p1.x - p2.x) * (p3.y - p4.y)) - ((p1.y - p2.y) * (p3.x - p4.x));
+    if (Math.abs(denominator) < 0.0001) {
+      return { x: center.x, y: center.y };
+    }
+
+    const det1 = (p1.x * p2.y) - (p1.y * p2.x);
+    const det2 = (p3.x * p4.y) - (p3.y * p4.x);
+
+    return {
+      x: ((det1 * (p3.x - p4.x)) - ((p1.x - p2.x) * det2)) / denominator,
+      y: ((det1 * (p3.y - p4.y)) - ((p1.y - p2.y) * det2)) / denominator
+    };
+  }
+
+  function arcMidLabel(startAngle, endAngle, textValue, className, distanceValue = radius + 28) {
+    const mid = arcMidpointAngle(startAngle, endAngle);
+    const position = pointFrom(center, distanceValue, mid);
+    return label(position.x - 32, position.y, textValue, className);
+  }
+
+  function arcMidpointAngle(startAngle, endAngle) {
+    const start = normalise(startAngle);
+    const end = normalise(endAngle);
+    let delta = end - start;
+    while (delta < 0) delta += 360;
+    if (delta > 180) delta -= 360;
+    return normalise(start + (delta / 2));
   }
 
   function radialTextPosition(p, distanceValue, direction) {
