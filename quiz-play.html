@@ -38,7 +38,7 @@
 
       <div class="options-area">
         <div class="options-list" id="options-list"></div>
-        <div class="image-placeholder" id="image-placeholder">Question Info</div>
+        <div class="image-placeholder is-empty" id="image-placeholder" aria-label="Optional question image"></div>
       </div>
 
       <div class="action-buttons">
@@ -102,14 +102,16 @@
     }
 
     function renderQuestionImage(currentQuestion) {
-      const fallbackText = `${selectedLevel.toUpperCase()} · ${currentQuestion.id}`;
-
       imagePlaceholder.innerHTML = '';
 
       if (!currentQuestion.image) {
-        imagePlaceholder.textContent = fallbackText;
+        imagePlaceholder.classList.add('is-empty');
+        imagePlaceholder.classList.remove('has-image');
         return;
       }
+
+      imagePlaceholder.classList.remove('is-empty');
+      imagePlaceholder.classList.add('has-image');
 
       const questionImage = document.createElement('img');
       questionImage.src = `quiz-picture/${currentQuestion.image}`;
@@ -117,7 +119,8 @@
       questionImage.className = 'question-image';
       questionImage.addEventListener('error', () => {
         imagePlaceholder.innerHTML = '';
-        imagePlaceholder.textContent = fallbackText;
+        imagePlaceholder.classList.add('is-empty');
+        imagePlaceholder.classList.remove('has-image');
       });
       imagePlaceholder.appendChild(questionImage);
     }
@@ -127,7 +130,9 @@
         qNumber.textContent = 'No question';
         qText.textContent = 'No questions are available for this level yet.';
         optionsList.innerHTML = '';
-        imagePlaceholder.textContent = 'No Data';
+        imagePlaceholder.innerHTML = '';
+        imagePlaceholder.classList.add('is-empty');
+        imagePlaceholder.classList.remove('has-image');
         analysisContent.textContent = 'Please go back and choose another level.';
         feedbackBox.textContent = 'Question bank is empty.';
         btnLast.disabled = true;
