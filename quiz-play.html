@@ -20,6 +20,10 @@
     <!-- Left Part-->
     <div class="sidebar-left">
       <div>
+        <div class="timer-card">
+          <div class="timer-label">Time Left</div>
+          <div class="timer-value" id="timer-value">01:00</div>
+        </div>
         <div class="progress-bar-container">
           <div class="progress-bar-fill"></div>
         </div>
@@ -68,6 +72,7 @@
 
     const progressBarFill = document.querySelector('.progress-bar-fill');
     const progressText = document.querySelector('.progress-text');
+    const timerValue = document.getElementById('timer-value');
     const qNumber = document.getElementById('q-number');
     const qText = document.getElementById('q-text');
     const optionsList = document.getElementById('options-list');
@@ -89,7 +94,51 @@
 
     const quizQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
     const selectedAnswers = new Array(quizQuestions.length).fill(null);
+    const remainingTimes = new Array(quizQuestions.length).fill(60);
     let currentQuestionIndex = 0;
+    let countdownInterval = null;
+
+    function formatRemainingTime(totalSeconds) {
+      const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const seconds = String(totalSeconds % 60).padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    function updateTimerDisplay() {
+      const remainingTime = remainingTimes[currentQuestionIndex] ?? 0;
+      timerValue.textContent = formatRemainingTime(Math.max(remainingTime, 0));
+    }
+
+    function clearCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    function startCountdown() {
+      clearCountdown();
+      updateTimerDisplay();
+
+      if (!quizQuestions.length || remainingTimes[currentQuestionIndex] <= 0) {
+        return;
+      }
+
+      countdownInterval = setInterval(() => {
+        const remainingTime = remainingTimes[currentQuestionIndex];
+
+        if (remainingTime > 0) {
+          remainingTimes[currentQuestionIndex] -= 1;
+          updateTimerDisplay();
+        }
+
+        if (remainingTimes[currentQuestionIndex] <= 0) {
+          remainingTimes[currentQuestionIndex] = 0;
+          updateTimerDisplay();
+          clearCountdown();
+        }
+      }, 1000);
+    }
 
     function updateProgress() {
       const answeredCount = selectedAnswers.filter(a => a !== null).length;
@@ -140,6 +189,8 @@
         btnSubmit.disabled = true;
         progressBarFill.style.width = '0%';
         progressText.textContent = '0%';
+        timerValue.textContent = '00:00';
+        clearCountdown();
         return;
       }
 
@@ -165,6 +216,7 @@
       btnLast.disabled = currentQuestionIndex === 0;
       btnNext.disabled = currentQuestionIndex === quizQuestions.length - 1;
       updateProgress();
+      startCountdown();
     }
 
     btnSubmit.addEventListener('click', () => {

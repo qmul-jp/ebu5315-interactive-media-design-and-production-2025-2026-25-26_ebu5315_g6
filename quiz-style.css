@@ -160,6 +160,30 @@ nav a.active {
   justify-content: space-between;
 }
 
+.timer-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.timer-label {
+  font-size: 13px;
+  color: #666;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.timer-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e94560;
+}
+
 .sidebar-right {
   width: 220px;
   border-left: 1px solid #ddd;
