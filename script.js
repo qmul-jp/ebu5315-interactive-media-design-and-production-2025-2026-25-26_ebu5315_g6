@@ -163,11 +163,15 @@ en: {
 "skip.link": "Skip to main content",
 
 "utility.text": "Accessible learning tools",
+"utility.language": "Language",
+"utility.textSize": "Text",
+"utility.theme": "Theme",
 
 "brand.name": "CircleWise",
 
 "nav.home": "Home",
 "nav.learn": "Learn",
+"nav.game": "Game",
 "nav.quiz": "Quiz",
 "nav.contact": "Contact",
 "nav.aiHelp": "Try AI Help",
@@ -181,6 +185,8 @@ en: {
 "hero.description": "A simple and visual learning space for key circle rules, quick revision, and guided support.",
 "hero.primaryButton": "Start Learning",
 "hero.secondaryButton": "Explore Rules",
+"hero.gameButton": "Play Game",
+"hero.quizButton": "Take Quiz",
 "hero.highlight1": "Visual explanations",
 "hero.highlight2": "GCSE-friendly content",
 "hero.highlight3": "Responsive design",
@@ -190,8 +196,6 @@ en: {
 "media.eyebrow": "Visual Learning",
 "media.title": "See Circle Geometry in Action",
 "media.description": "Explore key ideas through a short slideshow with simple visuals and quick explanations.",
-"media.prev": "Previous",
-"media.next": "Next",
 "media.slide1.placeholder": "Slide 1 Visual",
 "media.slide1.title": "Parts of a Circle",
 "media.slide1.text": "Start with the centre, radius, diameter, chord, arc, and tangent.",
@@ -201,6 +205,16 @@ en: {
 "media.slide3.placeholder": "Slide 3 Visual",
 "media.slide3.title": "Quick Revision Tip",
 "media.slide3.text": "Look for repeated angle relationships before solving the whole question.",
+
+"activity.eyebrow": "Practice Paths",
+"activity.title": "Continue with Game or Quiz",
+"activity.description": "Move from learning the rules to applying them through interactive practice.",
+"activity.gameTitle": "Game",
+"activity.gameText": "Use circle rules in a visual challenge.",
+"activity.gameButton": "Play Game",
+"activity.quizTitle": "Quiz",
+"activity.quizText": "Check your understanding with level-based questions.",
+"activity.quizButton": "Take Quiz",
 
 "rules.eyebrow": "Core Knowledge",
 "rules.title": "Key Circle Rules",
@@ -237,16 +251,16 @@ en: {
 "ai.example1": "What is the angle in a semicircle?",
 "ai.example2": "How do I spot the same segment theorem?",
 "ai.example3": "Which rule should I check first?",
-"ai.responseTitle": "Sample response",
+"ai.responseTitle": "Quick hint",
 "ai.responseText": "A good place to begin is the angle in a semicircle rule. If a triangle is drawn inside a semicircle, the angle opposite the diameter is 90 degrees.",
-"ai.empty": "Please type a question first. You could ask about a semicircle, tangent, same segment, or centre angle.",
+"ai.empty": "Type a circle geometry question to get a quick starting hint.",
 "ai.response.semicircle": "A useful rule to remember is that the angle in a semicircle is always 90 degrees.",
 "ai.response.tangent": "A tangent touches the circle at one point, and it is perpendicular to the radius at that point.",
 "ai.response.sameSegment": "The same segment theorem tells us that angles in the same segment are equal.",
 "ai.response.centre": "The angle at the centre is twice the angle at the circumference when they stand on the same arc.",
 "ai.response.radius": "A radius goes from the centre of the circle to the edge. It is useful for tangent and diameter questions.",
 "ai.response.diameter": "A diameter goes across the circle through the centre. It is twice the length of the radius.",
-"ai.response.default": "This is a simple demo response, not a real AI service. Try identifying whether the question uses a semicircle, tangent, centre angle, radius, or same segment rule.",
+"ai.response.default": "A useful place to start is checking whether the question involves a semicircle, a tangent, a centre angle, a radius, a diameter, or a same segment relationship.",
 
 "contact.eyebrow": "Support",
 "contact.title": "Contact Us",
@@ -268,7 +282,7 @@ en: {
 "contact.error.emailInvalid": "Please enter a valid email address.",
 "contact.error.messageRequired": "Please enter your message.",
 "contact.error.summary": "Please fix the highlighted fields before submitting the form.",
-"contact.success": "Your form has passed the basic front-end checks. In this demo version, it is not sent to a real server.",
+"contact.success": "Your message has passed the page checks. In this static version, the form does not send to a live server.",
 
 "sponsored.label": "Sponsored Learning Resource",
 "sponsored.title": "Extra Circle Revision Pack",
@@ -280,10 +294,12 @@ en: {
 "footer.quickLinks": "Quick Links",
 "footer.home": "Home",
 "footer.rules": "Circle Rules",
+"footer.game": "Game",
+"footer.quiz": "Quiz",
 "footer.ai": "AI Help",
 "footer.contact": "Contact",
 "footer.support": "Support",
-"footer.languageSupport": "English and Chinese support planned for this homepage.",
+"footer.languageSupport": "English and Chinese are both available on this homepage.",
 "footer.accessibility": "Font size controls and dark mode are included for accessible use.",
 "footer.rights": "All rights reserved.",
 
@@ -294,11 +310,15 @@ zh: {
 "skip.link": "跳到主要内容",
 
 "utility.text": "无障碍学习工具",
+"utility.language": "语言",
+"utility.textSize": "文字",
+"utility.theme": "主题",
 
 "brand.name": "CircleWise",
 
 "nav.home": "首页",
 "nav.learn": "学习内容",
+"nav.game": "游戏",
 "nav.quiz": "测验",
 "nav.contact": "联系我们",
 "nav.aiHelp": "试试 AI 帮助",
@@ -312,6 +332,8 @@ zh: {
 "hero.description": "一个简洁、直观的学习空间，帮助你掌握重要圆几何规则、快速复习并获得引导支持。",
 "hero.primaryButton": "开始学习",
 "hero.secondaryButton": "查看规则",
+"hero.gameButton": "进入游戏",
+"hero.quizButton": "开始测验",
 "hero.highlight1": "可视化讲解",
 "hero.highlight2": "适合 GCSE 学生",
 "hero.highlight3": "响应式布局",
@@ -321,8 +343,6 @@ zh: {
 "media.eyebrow": "可视化学习",
 "media.title": "直观看懂圆几何",
 "media.description": "通过简短幻灯片，用简单图示和快速说明来理解核心概念。",
-"media.prev": "上一页",
-"media.next": "下一页",
 "media.slide1.placeholder": "第 1 张幻灯片示意图",
 "media.slide1.title": "圆的基本部分",
 "media.slide1.text": "先认识圆心、半径、直径、弦、弧和切线。",
@@ -332,6 +352,16 @@ zh: {
 "media.slide3.placeholder": "第 3 张幻灯片示意图",
 "media.slide3.title": "快速复习提示",
 "media.slide3.text": "解题前先观察是否出现重复的角度关系。",
+
+"activity.eyebrow": "练习路径",
+"activity.title": "继续进入游戏或测验",
+"activity.description": "先学习规则，再通过互动练习进行应用。",
+"activity.gameTitle": "游戏",
+"activity.gameText": "在视觉挑战中运用圆几何规则。",
+"activity.gameButton": "进入游戏",
+"activity.quizTitle": "测验",
+"activity.quizText": "通过分级题目检查你的理解。",
+"activity.quizButton": "开始测验",
 
 "rules.eyebrow": "核心知识",
 "rules.title": "关键圆几何规则",
@@ -368,16 +398,16 @@ zh: {
 "ai.example1": "半圆中的角是多少？",
 "ai.example2": "我怎么识别同弧角定理？",
 "ai.example3": "我应该先检查哪条规则？",
-"ai.responseTitle": "示例回复",
+"ai.responseTitle": "快速提示",
 "ai.responseText": "一个很好的起点是半圆中的角定理。如果一个三角形画在半圆内，那么直径所对的角是 90 度。",
-"ai.empty": "请先输入一个问题。你可以试试询问半圆、切线、同弧角、圆心角、半径或直径。",
+"ai.empty": "请输入一个圆几何问题，我会先给你一个简短提示。",
 "ai.response.semicircle": "一个很重要的规则是：半圆所对的圆周角永远是 90 度。",
 "ai.response.tangent": "切线只会在一个点接触圆，并且它与该点的半径互相垂直。",
 "ai.response.sameSegment": "同弧所对的圆周角相等，这就是常说的同弧角定理。",
 "ai.response.centre": "如果圆心角和圆周角对应同一段弧，那么圆心角等于圆周角的两倍。",
 "ai.response.radius": "半径是从圆心连接到圆周上一点的线段，在切线和直径题里都很常见。",
 "ai.response.diameter": "直径会穿过圆心，并连接圆上的两点。它的长度等于两个半径。",
-"ai.response.default": "这只是一个简单的演示回复，不是真正接入后台的 AI。你可以先判断题目涉及半圆、切线、圆心角、半径、直径还是同弧角。",
+"ai.response.default": "可以先从这里判断：题目是否涉及半圆、切线、圆心角、半径、直径，或同弧角关系。",
 
 "contact.eyebrow": "支持",
 "contact.title": "联系我们",
@@ -399,7 +429,7 @@ zh: {
 "contact.error.emailInvalid": "请输入有效的邮箱地址。",
 "contact.error.messageRequired": "请输入留言内容。",
 "contact.error.summary": "请先修正标出的字段，再提交表单。",
-"contact.success": "表单已通过基础前端验证。在这个演示版本中，它不会真的发送到服务器。",
+"contact.success": "你的留言已通过页面检查。在当前静态版本中，表单不会发送到实时服务器。",
 
 "sponsored.label": "赞助学习资源",
 "sponsored.title": "额外圆几何复习包",
@@ -411,10 +441,12 @@ zh: {
 "footer.quickLinks": "快速链接",
 "footer.home": "首页",
 "footer.rules": "圆几何规则",
+"footer.game": "游戏",
+"footer.quiz": "测验",
 "footer.ai": "AI 帮助",
 "footer.contact": "联系我们",
 "footer.support": "支持",
-"footer.languageSupport": "本首页提供英文和中文支持。",
+"footer.languageSupport": "本首页当前已支持英文和中文。",
 "footer.accessibility": "已包含字体大小调节和深色模式，提升可访问性体验。",
 "footer.rights": "保留所有权利。",
 
@@ -449,7 +481,7 @@ var selectedLanguage = translations[language] ? language : "en";
 var textMap = translations[selectedLanguage];
 
 toArray(safeQueryAll("[data-i18n]")).forEach(function (element) {
-  if (!element) {
+  if (!element || element.getAttribute("data-circlewise-dynamic") === "true") {
     return;
   }
 
@@ -476,6 +508,7 @@ currentLanguage = selectedLanguage;
 updateLanguageButtonState(selectedLanguage);
 safeSetItem(storageKeys.language, selectedLanguage);
 updateThemeButtonLabel();
+refreshDynamicUI();
 
 }
 
@@ -582,8 +615,14 @@ return;
 }
 
 var isDarkMode = document.body.classList.contains("dark-mode");
-themeToggle.textContent = getThemeButtonText(isDarkMode);
+var buttonText = getThemeButtonText(isDarkMode);
+themeToggle.textContent = buttonText;
 themeToggle.setAttribute("aria-pressed", isDarkMode ? "true" : "false");
+themeToggle.setAttribute("aria-label", buttonText);
+
+if (menuToggle) {
+  menuToggle.setAttribute("aria-label", getText("nav.menu"));
+}
 
 }
 
@@ -676,9 +715,13 @@ applyFontScale(getStoredFontScale() + fontScaleConfig.step);
 
 var slides = toArray(safeQueryAll(".slide"));
 var dots = toArray(safeQueryAll(".slideshow__dot"));
-var slidePrevButton = safeQuery("#slide-prev");
-var slideNextButton = safeQuery("#slide-next");
+var slideshowTrack = safeQuery(".slideshow__track");
 var currentSlideIndex = 0;
+var slideWheelState = {
+isHovering: false,
+lastSwitchTime: 0,
+accumulatedDelta: 0
+};
 
 function updateSlides(index) {
 if (!slides.length) {
@@ -717,18 +760,6 @@ return slide && slide.classList.contains("is-active");
 currentSlideIndex = initiallyActiveIndex >= 0 ? initiallyActiveIndex : 0;
 updateSlides(currentSlideIndex);
 
-if (slidePrevButton) {
-  slidePrevButton.addEventListener("click", function () {
-    updateSlides(currentSlideIndex - 1);
-  });
-}
-
-if (slideNextButton) {
-  slideNextButton.addEventListener("click", function () {
-    updateSlides(currentSlideIndex + 1);
-  });
-}
-
 dots.forEach(function (dot, dotIndex) {
   if (!dot) {
     return;
@@ -739,16 +770,77 @@ dots.forEach(function (dot, dotIndex) {
   });
 });
 
+if (slideshowTrack) {
+  slideshowTrack.addEventListener("mouseenter", function () {
+    slideWheelState.isHovering = true;
+    slideWheelState.accumulatedDelta = 0;
+  });
+
+  slideshowTrack.addEventListener("mouseleave", function () {
+    slideWheelState.isHovering = false;
+    slideWheelState.accumulatedDelta = 0;
+  });
+
+  slideshowTrack.addEventListener(
+    "wheel",
+    function (event) {
+      var delta;
+      var now;
+      var deltaScale = 1;
+
+      if (!slideWheelState.isHovering) {
+        return;
+      }
+
+      delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      if (!delta) {
+        return;
+      }
+
+      if (event.deltaMode === 1) {
+        deltaScale = 16;
+      } else if (event.deltaMode === 2) {
+        deltaScale = 80;
+      }
+
+      event.preventDefault();
+      slideWheelState.accumulatedDelta += delta * deltaScale;
+      now = Date.now();
+
+      if (Math.abs(slideWheelState.accumulatedDelta) < 32) {
+        return;
+      }
+
+      if (now - slideWheelState.lastSwitchTime < 360) {
+        return;
+      }
+
+      updateSlides(currentSlideIndex + (slideWheelState.accumulatedDelta > 0 ? 1 : -1));
+      slideWheelState.lastSwitchTime = now;
+      slideWheelState.accumulatedDelta = 0;
+    },
+    { passive: false }
+  );
+}
+
 }
 
 var aiPanel = safeQuery(".ai-panel");
 var aiForm = safeQuery(".ai-panel__form") || safeQuery("#ai-form");
 var aiInput = safeQuery("#ai-question") || (aiForm ? safeQuery("input, textarea", aiForm) : null);
 var aiResponseText = safeQuery(".ai-panel__response-text");
+var aiResponseState = {
+key: aiResponseText && aiResponseText.getAttribute("data-i18n") ? aiResponseText.getAttribute("data-i18n") : "ai.responseText",
+type: "info"
+};
 
 function ensureAIResponseElement() {
 if (aiResponseText) {
-return aiResponseText;
+  if (aiResponseText.parentNode) {
+    aiResponseText.parentNode.setAttribute("aria-live", "polite");
+    aiResponseText.parentNode.setAttribute("aria-atomic", "true");
+  }
+  return aiResponseText;
 }
 
 if (!aiForm && !aiPanel) {
@@ -761,6 +853,11 @@ var wrapper = ensureMessageElement({
   selector: ".ai-panel__response",
   className: "ai-panel__response"
 });
+
+if (wrapper) {
+  wrapper.setAttribute("aria-live", "polite");
+  wrapper.setAttribute("aria-atomic", "true");
+}
 
 aiResponseText = ensureMessageElement({
   parent: wrapper || parent,
@@ -775,16 +872,40 @@ return aiResponseText;
 
 }
 
-function setAIResponse(message, type) {
+function setAIDynamicState(key) {
 var responseElement = ensureAIResponseElement();
 if (!responseElement) {
-return;
+  return;
 }
 
-responseElement.textContent = message || "";
-responseElement.classList.remove("is-error", "is-success", "is-info");
-responseElement.classList.add(type === "error" ? "is-error" : "is-info");
+if (key && key !== "ai.responseText") {
+  responseElement.setAttribute("data-circlewise-dynamic", "true");
+} else {
+  responseElement.removeAttribute("data-circlewise-dynamic");
+}
+}
 
+function setAIResponseFromKey(key, type) {
+var responseElement = ensureAIResponseElement();
+if (!responseElement) {
+  return;
+}
+
+aiResponseState.key = key || "ai.responseText";
+aiResponseState.type = type || "info";
+responseElement.textContent = getText(aiResponseState.key);
+responseElement.classList.remove("is-error", "is-success", "is-info");
+responseElement.classList.add(aiResponseState.type === "error" ? "is-error" : "is-info");
+setAIDynamicState(aiResponseState.key);
+}
+
+function refreshAIResponse() {
+var responseElement = ensureAIResponseElement();
+if (!responseElement) {
+  return;
+}
+
+setAIResponseFromKey(aiResponseState.key || "ai.responseText", aiResponseState.type || "info");
 }
 
 function containsAny(text, keywords) {
@@ -804,55 +925,55 @@ var lowerInput = rawInput.toLowerCase();
 if (!rawInput) {
   return {
     type: "error",
-    message: getText("ai.empty")
+    key: "ai.empty"
   };
 }
 
 if (containsAny(lowerInput, ["semicircle"]) || containsAny(rawInput, ["半圆"])) {
   return {
     type: "info",
-    message: getText("ai.response.semicircle")
+    key: "ai.response.semicircle"
   };
 }
 
 if (containsAny(lowerInput, ["tangent"]) || containsAny(rawInput, ["切线"])) {
   return {
     type: "info",
-    message: getText("ai.response.tangent")
+    key: "ai.response.tangent"
   };
 }
 
 if (containsAny(lowerInput, ["same segment"]) || containsAny(rawInput, ["同弧", "同弦", "同弧角"])) {
   return {
     type: "info",
-    message: getText("ai.response.sameSegment")
+    key: "ai.response.sameSegment"
   };
 }
 
 if (containsAny(lowerInput, ["centre", "center"]) || containsAny(rawInput, ["圆心", "中心"])) {
   return {
     type: "info",
-    message: getText("ai.response.centre")
+    key: "ai.response.centre"
   };
 }
 
 if (containsAny(lowerInput, ["radius"]) || containsAny(rawInput, ["半径"])) {
   return {
     type: "info",
-    message: getText("ai.response.radius")
+    key: "ai.response.radius"
   };
 }
 
 if (containsAny(lowerInput, ["diameter"]) || containsAny(rawInput, ["直径"])) {
   return {
     type: "info",
-    message: getText("ai.response.diameter")
+    key: "ai.response.diameter"
   };
 }
 
 return {
   type: "info",
-  message: getText("ai.response.default")
+  key: "ai.response.default"
 };
 
 }
@@ -864,7 +985,37 @@ aiForm.addEventListener("submit", function (event) {
   var result;
   event.preventDefault();
   result = getAIResponse(aiInput.value);
-  setAIResponse(result.message, result.type);
+  setAIResponseFromKey(result.key, result.type);
+});
+
+toArray(safeQueryAll(".ai-panel__example-list li", aiPanel)).forEach(function (item) {
+  if (!item) {
+    return;
+  }
+
+  item.setAttribute("tabindex", "0");
+  item.setAttribute("role", "button");
+
+  function useExamplePrompt() {
+    if (!aiInput) {
+      return;
+    }
+
+    aiInput.value = item.textContent.trim();
+    setAIResponseFromKey(getAIResponse(aiInput.value).key, "info");
+    aiInput.focus();
+  }
+
+  item.addEventListener("click", function () {
+    useExamplePrompt();
+  });
+
+  item.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      useExamplePrompt();
+    }
+  });
 });
 
 }
@@ -983,7 +1134,7 @@ return feedbackElement;
 
 }
 
-function showFieldError(field, message) {
+function showFieldError(field, key) {
 var feedbackElement = ensureFieldFeedback(field);
 if (!field || !feedbackElement) {
 return;
@@ -991,7 +1142,8 @@ return;
 
 field.setAttribute("aria-invalid", "true");
 field.classList.add("is-invalid");
-feedbackElement.textContent = message;
+field._circlewiseFeedbackKey = key || "";
+feedbackElement.textContent = key ? getText(key) : "";
 applyInlineFeedbackStyles(feedbackElement, "error", false);
 
 }
@@ -1004,6 +1156,7 @@ return;
 
 field.setAttribute("aria-invalid", "false");
 field.classList.remove("is-invalid");
+field._circlewiseFeedbackKey = "";
 
 feedbackElement = ensureFieldFeedback(field);
 if (feedbackElement) {
@@ -1013,13 +1166,15 @@ if (feedbackElement) {
 
 }
 
-function showFormMessage(form, message, type) {
+function showFormMessage(form, key, type) {
 var summaryElement = ensureFormFeedback(form);
 if (!summaryElement) {
 return;
 }
 
-summaryElement.textContent = message;
+form._circlewiseSummaryKey = key || "";
+form._circlewiseSummaryType = type || "info";
+summaryElement.textContent = key ? getText(key) : "";
 summaryElement.setAttribute("role", type === "error" ? "alert" : "status");
 applyInlineFeedbackStyles(summaryElement, type, true);
 
@@ -1031,9 +1186,43 @@ if (!summaryElement) {
 return;
 }
 
+form._circlewiseSummaryKey = "";
+form._circlewiseSummaryType = "";
 summaryElement.textContent = "";
 clearInlineFeedbackStyles(summaryElement);
 
+}
+
+function refreshContactFeedbacks() {
+var fields = [contactNameInput, contactEmailInput, contactMessageInput];
+
+fields.forEach(function (field) {
+  var feedbackElement;
+  if (!field) {
+    return;
+  }
+
+  feedbackElement = ensureFieldFeedback(field);
+  if (feedbackElement && field._circlewiseFeedbackKey && feedbackElement.textContent) {
+    feedbackElement.textContent = getText(field._circlewiseFeedbackKey);
+    applyInlineFeedbackStyles(feedbackElement, "error", false);
+  }
+});
+
+if (contactForm) {
+  var summaryElement = ensureFormFeedback(contactForm);
+  if (summaryElement && contactForm._circlewiseSummaryKey && summaryElement.textContent) {
+    summaryElement.textContent = getText(contactForm._circlewiseSummaryKey);
+    summaryElement.setAttribute("role", contactForm._circlewiseSummaryType === "error" ? "alert" : "status");
+    applyInlineFeedbackStyles(summaryElement, contactForm._circlewiseSummaryType || "info", true);
+  }
+}
+
+}
+
+function refreshDynamicUI() {
+refreshAIResponse();
+refreshContactFeedbacks();
 }
 
 function isValidEmail(email) {
@@ -1059,22 +1248,22 @@ if (!field) {
 value = (field.value || "").trim();
 
 if (fieldType === "name" && !value) {
-  showFieldError(field, getText("contact.error.nameRequired"));
+  showFieldError(field, "contact.error.nameRequired");
   return false;
 }
 
 if (fieldType === "email" && !value) {
-  showFieldError(field, getText("contact.error.emailRequired"));
+  showFieldError(field, "contact.error.emailRequired");
   return false;
 }
 
 if (fieldType === "email" && !isValidEmail(value)) {
-  showFieldError(field, getText("contact.error.emailInvalid"));
+  showFieldError(field, "contact.error.emailInvalid");
   return false;
 }
 
 if (fieldType === "message" && !value) {
-  showFieldError(field, getText("contact.error.messageRequired"));
+  showFieldError(field, "contact.error.messageRequired");
   return false;
 }
 
@@ -1108,7 +1297,7 @@ field.addEventListener("input", function () {
   }
 
   if (fieldType === "email" && !isValidEmail(value)) {
-    showFieldError(field, getText("contact.error.emailInvalid"));
+    showFieldError(field, "contact.error.emailInvalid");
     return;
   }
 
@@ -1135,7 +1324,7 @@ contactForm.addEventListener("submit", function (event) {
   isFormValid = validateContactForm();
 
   if (!isFormValid) {
-    showFormMessage(contactForm, getText("contact.error.summary"), "error");
+    showFormMessage(contactForm, "contact.error.summary", "error");
 
     if (contactNameInput && contactNameInput.getAttribute("aria-invalid") === "true") {
       contactNameInput.focus();
@@ -1151,7 +1340,7 @@ contactForm.addEventListener("submit", function (event) {
   clearFieldError(contactNameInput);
   clearFieldError(contactEmailInput);
   clearFieldError(contactMessageInput);
-  showFormMessage(contactForm, getText("contact.success"), "success");
+  showFormMessage(contactForm, "contact.success", "success");
 });
 
 }
