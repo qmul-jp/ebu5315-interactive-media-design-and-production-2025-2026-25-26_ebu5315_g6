@@ -10,7 +10,8 @@ window.QUESTION_BANK = {
         D: "πr"
       },
       answer: "B",
-      explanation: "Circumference = 2πr. You can also write it as C = πd (d = diameter). This gives the distance around the circle."
+      explanation: "Circumference = 2πr. You can also write it as C = πd (d = diameter). This gives the distance around the circle.",
+      image: null
     },
     {
       id: "L1Q02",
@@ -22,7 +23,8 @@ window.QUESTION_BANK = {
         D: "14 cm"
       },
       answer: "B",
-      explanation: "C = 2πr = 2 × 3.14 × 7 = 43.96 cm. Don't confuse with area (πr² = 153.86 cm²)."
+      explanation: "C = 2πr = 2 × 3.14 × 7 = 43.96 cm. Don't confuse with area (πr² = 153.86 cm²).",
+      image: null
     },
     {
       id: "L1Q03",
@@ -34,7 +36,8 @@ window.QUESTION_BANK = {
         D: "2πr²"
       },
       answer: "A",
-      explanation: "Area = πr². The area measures the space enclosed by the circle. Note: circumference = 2πr (a common mix-up!)."
+      explanation: "Area = πr². The area measures the space enclosed by the circle. Note: circumference = 2πr (a common mix-up!).",
+      image: null
     },
     {
       id: "L1Q04",
@@ -46,7 +49,8 @@ window.QUESTION_BANK = {
         D: "314 cm²"
       },
       answer: "B",
-      explanation: "First find radius: r = d ÷ 2 = 5 cm. Then A = πr² = 3.14 × 25 = 78.5 cm²."
+      explanation: "First find radius: r = d ÷ 2 = 5 cm. Then A = πr² = 3.14 × 25 = 78.5 cm².",
+      image: null
     },
     {
       id: "L1Q05",
@@ -58,7 +62,8 @@ window.QUESTION_BANK = {
         D: "31.4 cm"
       },
       answer: "B",
-      explanation: "C = 2πr ⟹ r = C ÷ (2π) = 62.8 ÷ (2 × 3.14) = 62.8 ÷ 6.28 = 10 cm."
+      explanation: "C = 2πr ⟹ r = C ÷ (2π) = 62.8 ÷ (2 × 3.14) = 62.8 ÷ 6.28 = 10 cm.",
+      image: null
     },
     {
       id: "L1Q06",
@@ -70,7 +75,8 @@ window.QUESTION_BANK = {
         D: "9 cm"
       },
       answer: "C",
-      explanation: "A = πr² ⟹ r² = A ÷ π = 113.04 ÷ 3.14 = 36 ⟹ r = √36 = 6 cm."
+      explanation: "A = πr² ⟹ r² = A ÷ π = 113.04 ÷ 3.14 = 36 ⟹ r = √36 = 6 cm.",
+      image: null
     },
     {
       id: "L1Q07",
@@ -82,7 +88,8 @@ window.QUESTION_BANK = {
         D: "48 cm"
       },
       answer: "B",
-      explanation: "The radius is half the diameter: r = d ÷ 2 = 24 ÷ 2 = 12 cm."
+      explanation: "The radius is half the diameter: r = d ÷ 2 = 24 ÷ 2 = 12 cm.",
+      image: null
     },
     {
       id: "L1Q08",
@@ -94,7 +101,8 @@ window.QUESTION_BANK = {
         D: "28 cm"
       },
       answer: "B",
-      explanation: "Perimeter = half circumference + diameter = πr + d = 3.14 × 7 + 14 = 21.98 + 14 = 35.98 cm."
+      explanation: "Perimeter = half circumference + diameter = πr + d = 3.14 × 7 + 14 = 21.98 + 14 = 35.98 cm.",
+      image: null
     },
     {
       id: "L1Q09",
@@ -106,7 +114,8 @@ window.QUESTION_BANK = {
         D: "3846.5 cm"
       },
       answer: "B",
-      explanation: "One rotation = one circumference = 2πr = 2 × 3.14 × 35 = 219.8 cm."
+      explanation: "One rotation = one circumference = 2πr = 2 × 3.14 × 35 = 219.8 cm.",
+      image: null
     },
     {
       id: "L1Q10",
@@ -118,7 +127,8 @@ window.QUESTION_BANK = {
         D: "6 times"
       },
       answer: "C",
-      explanation: "A_A = π × 3² = 9π; A_B = π × 6² = 36π. Ratio = 36π ÷ 9π = 4 times. Doubling the radius quadruples the area!"
+      explanation: "A_A = π × 3² = 9π; A_B = π × 6² = 36π. Ratio = 36π ÷ 9π = 4 times. Doubling the radius quadruples the area!",
+      image: null
     }
   ],
   level2: [
@@ -132,7 +142,8 @@ window.QUESTION_BANK = {
         D: "2πr ÷ θ"
       },
       answer: "B",
-      explanation: "Arc length = (θ/360) × 2πr. It is the fraction (θ/360) of the full circumference 2πr."
+      explanation: "Arc length = (θ/360) × 2πr. It is the fraction (θ/360) of the full circumference 2πr.",
+      image: null
     },
     {
       id: "L2Q02",
@@ -144,7 +155,8 @@ window.QUESTION_BANK = {
         D: "12π cm"
       },
       answer: "B",
-      explanation: "Arc = (120/360) × 2π × 9 = (1/3) × 18π = 6π cm."
+      explanation: "Arc = (120/360) × 2π × 9 = (1/3) × 18π = 6π cm.",
+      image: null
     },
     {
       id: "L2Q03",
@@ -156,7 +168,8 @@ window.QUESTION_BANK = {
         D: "452.16 cm²"
       },
       answer: "B",
-      explanation: "Sector area = (θ/360) × πr² = (90/360) × 3.14 × 144 = (1/4) × 452.16 = 113.04 cm²."
+      explanation: "Sector area = (θ/360) × πr² = (90/360) × 3.14 × 144 = (1/4) × 452.16 = 113.04 cm².",
+      image: null
     },
     {
       id: "L2Q04",
@@ -168,7 +181,8 @@ window.QUESTION_BANK = {
         D: "120°"
       },
       answer: "C",
-      explanation: "Arc = (θ/360) × 2πr ⟹ 5π = (θ/360) × 20π ⟹ θ = 5 × 360 ÷ 20 = 90°."
+      explanation: "Arc = (θ/360) × 2πr ⟹ 5π = (θ/360) × 20π ⟹ θ = 5 × 360 ÷ 20 = 90°.",
+      image: null
     },
     {
       id: "L2Q05",
@@ -180,7 +194,8 @@ window.QUESTION_BANK = {
         D: "160°"
       },
       answer: "B",
-      explanation: "Inscribed angle = ½ × central angle. So the inscribed angle = 80° ÷ 2 = 40°."
+      explanation: "Inscribed angle = ½ × central angle. So the inscribed angle = 80° ÷ 2 = 40°.",
+      image: "L2Q5.png"
     },
     {
       id: "L2Q06",
@@ -192,7 +207,8 @@ window.QUESTION_BANK = {
         D: "180°"
       },
       answer: "C",
-      explanation: "Angle in a semicircle = 90°. Any inscribed angle that subtends a diameter is always 90°. (Thales' theorem)"
+      explanation: "Angle in a semicircle = 90°. Any inscribed angle that subtends a diameter is always 90°. (Thales' theorem)",
+      image: "L2Q6.png"
     },
     {
       id: "L2Q07",
@@ -204,7 +220,8 @@ window.QUESTION_BANK = {
         D: "Variable"
       },
       answer: "C",
-      explanation: "A tangent is always perpendicular to the radius at the point of contact. So the angle is always 90°."
+      explanation: "A tangent is always perpendicular to the radius at the point of contact. So the angle is always 90°.",
+      image: "L2Q7.png"
     },
     {
       id: "L2Q08",
@@ -216,7 +233,8 @@ window.QUESTION_BANK = {
         D: "30 cm"
       },
       answer: "C",
-      explanation: "Tangent lengths from an external point are equal. So PB = PA = 15 cm."
+      explanation: "Tangent lengths from an external point are equal. So PB = PA = 15 cm.",
+      image: "L2Q8.png"
     },
     {
       id: "L2Q09",
@@ -228,7 +246,8 @@ window.QUESTION_BANK = {
         D: "10 cm"
       },
       answer: "B",
-      explanation: "The perpendicular bisects the chord: half-chord = 8 cm. d = √(r² − 8²) = √(100 − 64) = √36 = 6 cm."
+      explanation: "The perpendicular bisects the chord: half-chord = 8 cm. d = √(r² − 8²) = √(100 − 64) = √36 = 6 cm.",
+      image: "L2Q9.png"
     },
     {
       id: "L2Q10",
@@ -240,7 +259,8 @@ window.QUESTION_BANK = {
         D: "100°"
       },
       answer: "B",
-      explanation: "Intersecting chords angle = ½(arc AC + arc BD) = ½(60° + 40°) = ½ × 100° = 50°."
+      explanation: "Intersecting chords angle = ½(arc AC + arc BD) = ½(60° + 40°) = ½ × 100° = 50°.",
+      image: "L2Q10.png"
     }
   ],
   level3: [
@@ -254,7 +274,8 @@ window.QUESTION_BANK = {
         D: "150°"
       },
       answer: "B",
-      explanation: "In a cyclic quadrilateral, opposite angles sum to 180°. ∠C = 180° − 75° = 105°."
+      explanation: "In a cyclic quadrilateral, opposite angles sum to 180°. ∠C = 180° − 75° = 105°.",
+      image: "L3Q1.png"
     },
     {
       id: "L3Q02",
@@ -266,7 +287,8 @@ window.QUESTION_BANK = {
         D: "115°"
       },
       answer: "B",
-      explanation: "Alternate segment theorem: the angle between tangent and chord equals the inscribed angle in the ALTERNATE segment. Answer: 65°."
+      explanation: "Alternate segment theorem: the angle between tangent and chord equals the inscribed angle in the ALTERNATE segment. Answer: 65°.",
+      image: "L3Q2.png"
     },
     {
       id: "L3Q03",
@@ -278,7 +300,8 @@ window.QUESTION_BANK = {
         D: "12"
       },
       answer: "B",
-      explanation: "Intersecting chords theorem: PT × TQ = RT × TS. 4 × 9 = 6 × TS ⟹ TS = 36 ÷ 6 = 6."
+      explanation: "Intersecting chords theorem: PT × TQ = RT × TS. 4 × 9 = 6 × TS ⟹ TS = 36 ÷ 6 = 6.",
+      image: "L3Q3.png"
     },
     {
       id: "L3Q04",
@@ -290,7 +313,8 @@ window.QUESTION_BANK = {
         D: "18 cm"
       },
       answer: "B",
-      explanation: "PT² = OP² − r² = 13² − 5² = 169 − 25 = 144 ⟹ PT = √144 = 12 cm."
+      explanation: "PT² = OP² − r² = 13² − 5² = 169 − 25 = 144 ⟹ PT = √144 = 12 cm.",
+      image: "L3Q4.png"
     },
     {
       id: "L3Q05",
@@ -302,7 +326,8 @@ window.QUESTION_BANK = {
         D: "(x+2)² + (y−3)² = 16"
       },
       answer: "C",
-      explanation: "Standard form: (x − a)² + (y − b)² = r². With (a,b) = (2,−3) and r=4: (x−2)² + (y+3)² = 16."
+      explanation: "Standard form: (x − a)² + (y − b)² = r². With (a,b) = (2,−3) and r=4: (x−2)² + (y+3)² = 16.",
+      image: null
     },
     {
       id: "L3Q06",
@@ -314,7 +339,8 @@ window.QUESTION_BANK = {
         D: "6"
       },
       answer: "B",
-      explanation: "Complete the square: (x+2)² − 4 + (y−3)² − 9 − 12 = 0 ⟹ (x+2)² + (y−3)² = 25. Radius = √25 = 5."
+      explanation: "Complete the square: (x+2)² − 4 + (y−3)² − 9 − 12 = 0 ⟹ (x+2)² + (y−3)² = 25. Radius = √25 = 5.",
+      image: null
     },
     {
       id: "L3Q07",
@@ -326,7 +352,8 @@ window.QUESTION_BANK = {
         D: "70°"
       },
       answer: "B",
-      explanation: "∠A + ∠C = 180°. 2x + (x + 30) = 180 ⟹ 3x = 150 ⟹ x = 50°."
+      explanation: "∠A + ∠C = 180°. 2x + (x + 30) = 180 ⟹ 3x = 150 ⟹ x = 50°.",
+      image: null
     },
     {
       id: "L3Q08",
@@ -338,7 +365,8 @@ window.QUESTION_BANK = {
         D: "36"
       },
       answer: "B",
-      explanation: "Power of a point: PA × PB = PT² ⟹ 4 × 9 = 36 ⟹ PT = √36 = 6."
+      explanation: "Power of a point: PA × PB = PT² ⟹ 4 × 9 = 36 ⟹ PT = √36 = 6.",
+      image: "L3Q8.png"
     },
     {
       id: "L3Q09",
@@ -350,7 +378,8 @@ window.QUESTION_BANK = {
         D: "Cannot determine"
       },
       answer: "A",
-      explanation: "Substitute y = x + 3: x² + (x+3)² = 9 ⟹ 2x² + 6x + 9 = 9 ⟹ 2x² + 6x = 0 ⟹ 2x(x+3) = 0. Two solutions (x = 0 and x = −3): two intersection points."
+      explanation: "Substitute y = x + 3: x² + (x+3)² = 9 ⟹ 2x² + 6x + 9 = 9 ⟹ 2x² + 6x = 0 ⟹ 2x(x+3) = 0. Two solutions (x = 0 and x = −3): two intersection points.",
+      image: null
     },
     {
       id: "L3Q10",
@@ -362,7 +391,8 @@ window.QUESTION_BANK = {
         D: "130°"
       },
       answer: "B",
-      explanation: "C is in the major arc, so ∠ACB subtends the minor arc (central angle 100°). ∠ACB = 100° ÷ 2 = 50°."
+      explanation: "C is in the major arc, so ∠ACB subtends the minor arc (central angle 100°). ∠ACB = 100° ÷ 2 = 50°.",
+      image: null
     }
   ]
 };

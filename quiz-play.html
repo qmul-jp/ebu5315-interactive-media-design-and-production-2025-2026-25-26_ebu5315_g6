@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiz - Playing</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="quiz-style.css" />
 </head>
 <body>
 
@@ -101,6 +101,27 @@
       progressText.textContent = `${progress}%`;
     }
 
+    function renderQuestionImage(currentQuestion) {
+      const fallbackText = `${selectedLevel.toUpperCase()} · ${currentQuestion.id}`;
+
+      imagePlaceholder.innerHTML = '';
+
+      if (!currentQuestion.image) {
+        imagePlaceholder.textContent = fallbackText;
+        return;
+      }
+
+      const questionImage = document.createElement('img');
+      questionImage.src = `quiz-picture/${currentQuestion.image}`;
+      questionImage.alt = `Diagram for ${currentQuestion.id}`;
+      questionImage.className = 'question-image';
+      questionImage.addEventListener('error', () => {
+        imagePlaceholder.innerHTML = '';
+        imagePlaceholder.textContent = fallbackText;
+      });
+      imagePlaceholder.appendChild(questionImage);
+    }
+
     function renderQuestion() {
       if (!quizQuestions.length) {
         qNumber.textContent = 'No question';
@@ -133,7 +154,7 @@
         })
         .join('');
 
-      imagePlaceholder.textContent = `${selectedLevel.toUpperCase()} · ${currentQuestion.id}`;
+      renderQuestionImage(currentQuestion);
       analysisContent.textContent = `Mode: ${(quizSettings.mode || 'practice').replace('_', ' ')}\nSelected level: ${selectedLevel}\nQuestion ID: ${currentQuestion.id}`;
       feedbackBox.textContent = '';
       btnLast.disabled = currentQuestionIndex === 0;

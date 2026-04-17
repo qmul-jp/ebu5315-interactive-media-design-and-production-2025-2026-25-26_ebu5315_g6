@@ -252,6 +252,13 @@ nav a.active {
   font-size: 14px;
 }
 
+.question-image {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+
 .action-buttons {
   display: flex;
   justify-content: center;
