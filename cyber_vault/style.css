@@ -571,6 +571,10 @@ svg.connections {
     font-size: 1.05rem;
     transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
     backdrop-filter: blur(10px);
+    line-height: 1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .key-btn:hover {
@@ -914,26 +918,36 @@ svg.connections {
 
 @media (max-width: 640px) {
     .lab-app {
-        padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+        padding:
+            calc(12px + env(safe-area-inset-top, 0px))
+            12px
+            calc(12px + env(safe-area-inset-bottom, 0px));
+        align-items: stretch;
+        justify-content: center;
     }
 
     .lab-shell {
         border-radius: 22px;
+        width: 100%;
+        height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - (var(--space-4) * 2));
+        min-height: 0;
     }
 
     #game-screen {
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
+        height: 100%;
+        overflow: hidden;
+        padding-bottom: 10px;
     }
 
     .panel--game {
-        gap: 0.9rem;
+        gap: 0.5rem;
+        height: 100%;
+        grid-template-rows: auto minmax(0, 1fr);
     }
 
     .lab-topbar,
     .screen {
-        padding: var(--space-4);
+        padding: 12px;
     }
 
     .card,
@@ -945,7 +959,7 @@ svg.connections {
     .leaderboard-container.card,
     .game-over-card.card,
     .modal-content.card {
-        padding: var(--space-5);
+        padding: 14px;
     }
 
     .lab-topbar {
@@ -988,14 +1002,19 @@ svg.connections {
 
     .hud {
         grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-        gap: 0.45rem 0.65rem;
-        position: sticky;
-        top: 0;
+        gap: 0.22rem 0.45rem;
+        position: relative;
         z-index: 8;
-        padding: 0.7rem 0.8rem;
-        border-radius: 16px;
+        padding: 0.42rem 0.5rem;
+        border-radius: 12px;
         background: rgba(9, 17, 31, 0.94);
         backdrop-filter: blur(16px);
+    }
+
+    [data-theme="light"] .hud {
+        background: rgba(255, 255, 255, 0.94);
+        border-color: rgba(16, 38, 66, 0.12);
+        box-shadow: 0 10px 24px rgba(16, 38, 66, 0.08);
     }
 
     .hud__actions,
@@ -1008,12 +1027,12 @@ svg.connections {
     }
 
     .hud__label {
-        font-size: 0.62rem;
+        font-size: 0.5rem;
         letter-spacing: 0.08em;
     }
 
     .hud__value {
-        font-size: 1.1rem;
+        font-size: 0.84rem;
         line-height: 1;
     }
 
@@ -1024,39 +1043,60 @@ svg.connections {
     .hud__actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.35rem;
+        gap: 0.24rem;
         grid-column: 1 / -1;
     }
 
     .lab-mini-btn {
         width: 100%;
-        padding-inline: 0.65rem;
-        min-height: 34px;
-        font-size: 0.74rem;
+        padding-inline: 0.45rem;
+        min-height: 26px;
+        font-size: 0.62rem;
+    }
+
+    .timer-container {
+        height: 8px;
     }
 
     .game-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(132px, 42vw);
-        gap: 0.75rem;
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 0.5rem;
         align-items: stretch;
+        min-height: 0;
+        overflow: hidden;
     }
 
     .vault-panel,
     .controls {
-        gap: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .vault-panel {
+        padding: 0.75rem;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
     }
 
     .controls {
         justify-content: flex-start;
-        padding: 0.85rem;
+        padding: 0.62rem;
+        position: relative;
+        z-index: 7;
+        border-radius: 18px;
+        background: rgba(9, 17, 31, 0.96);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+        flex-shrink: 0;
     }
 
     .controls-copy {
-        gap: 0.2rem;
+        gap: 0.15rem;
     }
 
     .controls__title {
-        font-size: 1rem;
+        font-size: 0.98rem;
         line-height: 1.1;
     }
 
@@ -1072,7 +1112,7 @@ svg.connections {
     }
 
     .rules-panel {
-        padding: 0.75rem 0.85rem;
+        padding: 0.58rem 0.68rem;
     }
 
     .rules-copy {
@@ -1080,18 +1120,24 @@ svg.connections {
     }
 
     .rules-hint {
-        margin-top: 0.25rem;
-        font-size: 0.74rem;
+        margin-top: 0.2rem;
+        font-size: 0.66rem;
         line-height: 1.3;
     }
 
     .visual-panel {
-        min-height: 224px;
-        padding: 0.45rem;
+        min-height: 0;
+        height: 100%;
+        padding: 0.3rem;
+        display: grid;
+        place-items: center;
     }
 
     .vault-container {
-        width: min(100%, 236px, 58vw);
+        width: clamp(164px, 48vw, 186px);
+        height: clamp(164px, 48vw, 186px);
+        max-width: 100%;
+        max-height: 100%;
     }
 
     .vault-ring-anim {
@@ -1099,18 +1145,33 @@ svg.connections {
     }
 
     .led-screen {
-        min-height: 46px;
-        font-size: 1.3rem;
-        padding-inline: 0.8rem;
+        min-height: 34px;
+        font-size: 0.98rem;
+        padding-inline: 0.55rem;
+        border-radius: 16px;
     }
 
     .numpad {
-        gap: 0.3rem;
+        gap: 0.22rem;
     }
 
     .key-btn {
-        min-height: 40px;
-        font-size: 0.88rem;
+        min-height: 34px;
+        font-size: 0.76rem;
+        padding-inline: 0.16rem;
+        border-radius: 14px;
+    }
+
+    .btn-clear,
+    .btn-decrypt {
+        font-size: 0.6rem;
+        letter-spacing: -0.02em;
+    }
+
+    [data-theme="light"] .controls {
+        background: rgba(255, 255, 255, 0.97);
+        border-color: rgba(16, 38, 66, 0.12);
+        box-shadow: 0 14px 28px rgba(16, 38, 66, 0.08);
     }
 
     .setting-row {
@@ -1183,11 +1244,12 @@ svg.connections {
     }
 
     .visual-panel {
-        min-height: 204px;
+        min-height: 0;
     }
 
     .vault-container {
-        width: min(100%, 196px, 54vw);
+        width: clamp(156px, 46vw, 176px);
+        height: clamp(156px, 46vw, 176px);
     }
 
     .dot {
@@ -1200,13 +1262,19 @@ svg.connections {
     }
 
     .led-screen {
-        min-height: 42px;
-        font-size: 1.15rem;
+        min-height: 32px;
+        font-size: 0.88rem;
     }
 
     .key-btn {
-        min-height: 36px;
-        font-size: 0.82rem;
+        min-height: 32px;
+        font-size: 0.7rem;
+        padding-inline: 0.1rem;
+    }
+
+    .btn-clear,
+    .btn-decrypt {
+        font-size: 0.56rem;
     }
 
     .game-over-score {
@@ -1218,8 +1286,8 @@ svg.connections {
     }
 
     .lab-mini-btn {
-        min-height: 32px;
-        font-size: 0.7rem;
+        min-height: 28px;
+        font-size: 0.64rem;
     }
 }
 
@@ -1233,16 +1301,16 @@ svg.connections {
     }
 
     .hud {
-        gap: 0.5rem;
-        padding: 0.6rem 0.7rem;
+        gap: 0.24rem;
+        padding: 0.38rem 0.45rem;
     }
 
     .hud__label {
-        font-size: 0.58rem;
+        font-size: 0.48rem;
     }
 
     .hud__value {
-        font-size: 1rem;
+        font-size: 0.78rem;
     }
 
     .rules-copy {
@@ -1255,31 +1323,38 @@ svg.connections {
     }
 
     .visual-panel {
-        min-height: 186px;
+        min-height: 0;
     }
 
     .vault-container {
-        width: min(100%, 168px, 50vw);
+        width: clamp(136px, 42vw, 156px);
+        height: clamp(136px, 42vw, 156px);
     }
 
     .led-screen {
-        min-height: 36px;
-        font-size: 1rem;
-        padding-inline: 0.6rem;
+        min-height: 30px;
+        font-size: 0.82rem;
+        padding-inline: 0.5rem;
     }
 
     .numpad {
-        gap: 0.3rem;
+        gap: 0.24rem;
     }
 
     .key-btn {
         min-height: 32px;
-        font-size: 0.72rem;
+        font-size: 0.66rem;
+        padding-inline: 0.08rem;
+    }
+
+    .btn-clear,
+    .btn-decrypt {
+        font-size: 0.52rem;
     }
 
     .lab-mini-btn {
-        min-height: 30px;
-        font-size: 0.66rem;
+        min-height: 24px;
+        font-size: 0.56rem;
     }
 }
 
@@ -1311,22 +1386,80 @@ html.text-size-lg .rules-hint {
 }
 
 @media (max-width: 640px) {
-    html.text-size-lg .key-btn {
-        font-size: 0.82rem;
-        min-height: 38px;
+    html.text-size-md .lab-topbar,
+    html.text-size-lg .lab-topbar,
+    html.text-size-md .screen,
+    html.text-size-lg .screen,
+    html.text-size-md .card,
+    html.text-size-lg .card,
+    html.text-size-md .hud.card,
+    html.text-size-lg .hud.card,
+    html.text-size-md .controls.card,
+    html.text-size-lg .controls.card,
+    html.text-size-md .vault-panel.card,
+    html.text-size-lg .vault-panel.card {
+        padding: 12px;
     }
 
+    html.text-size-md .panel--game,
+    html.text-size-lg .panel--game,
+    html.text-size-md .game-layout,
+    html.text-size-lg .game-layout,
+    html.text-size-md .vault-panel,
+    html.text-size-lg .vault-panel,
+    html.text-size-md .controls,
+    html.text-size-lg .controls {
+        gap: 0.5rem;
+    }
+
+    html.text-size-md .visual-panel,
+    html.text-size-lg .visual-panel {
+        min-height: 0;
+        height: 100%;
+        padding: 0.3rem;
+    }
+
+    html.text-size-md .vault-container,
+    html.text-size-lg .vault-container {
+        width: clamp(164px, 48vw, 186px);
+        height: clamp(164px, 48vw, 186px);
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    html.text-size-md .led-screen,
     html.text-size-lg .led-screen {
-        min-height: 42px;
-        font-size: 1.2rem;
+        min-height: 34px;
+        font-size: 0.9rem;
     }
 
-    html.text-size-lg .rules-copy {
-        display: none;
+    html.text-size-md .key-btn,
+    html.text-size-lg .key-btn {
+        font-size: 0.68rem;
+        min-height: 34px;
     }
 
+    html.text-size-md .btn-clear,
+    html.text-size-md .btn-decrypt,
+    html.text-size-lg .btn-clear,
+    html.text-size-lg .btn-decrypt {
+        font-size: 0.56rem;
+        letter-spacing: -0.02em;
+    }
+
+    html.text-size-md .rules-title,
+    html.text-size-lg .rules-title {
+        font-size: 0.68rem;
+    }
+
+    html.text-size-md .rules-hint,
     html.text-size-lg .rules-hint {
-        font-size: 0.72rem;
+        font-size: 0.64rem;
+    }
+
+    html.text-size-md .controls__title,
+    html.text-size-lg .controls__title {
+        font-size: 0.94rem;
     }
 }
 

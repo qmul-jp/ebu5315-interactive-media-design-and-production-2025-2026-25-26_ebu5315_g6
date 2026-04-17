@@ -12,6 +12,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div class="explorer-bg" aria-hidden="true"></div>
+  <div id="settings-backdrop" class="settings-backdrop" hidden></div>
 
   <main id="main-content" class="explorer-app">
     <div class="explorer-shell">
@@ -36,9 +37,12 @@
       </header>
 
       <section id="settings-panel" class="settings-panel card" aria-label="Explorer settings" hidden>
-        <div class="panel-heading">
-          <p id="settings-eyebrow" class="panel-heading__eyebrow">Preferences</p>
-          <h2 id="settings-title" class="panel-heading__title">Settings</h2>
+        <div class="settings-panel__header">
+          <div class="panel-heading">
+            <p id="settings-eyebrow" class="panel-heading__eyebrow">Preferences</p>
+            <h2 id="settings-title" class="panel-heading__title">Settings</h2>
+          </div>
+          <button id="settings-close" class="settings-panel__close" type="button" aria-label="Close settings">×</button>
         </div>
         <div class="settings-grid">
           <div class="setting-card">
@@ -62,11 +66,11 @@
         <div class="hero__copy">
           <p id="hero-eyebrow" class="hero__eyebrow">Interactive GCSE Circle Geometry</p>
           <h1 id="hero-title" class="hero__title">Circle Theorem Explorer</h1>
-          <p id="hero-text" class="hero__text">Switch between seven core circle theorems and adjust the diagram to see what changes, what stays fixed, and why each theorem works. This lab is designed for GCSE learners and equivalent junior-to-senior high school level.</p>
+          <p id="hero-text" class="hero__text">Switch between core circle theorems and adjust the diagram to see what changes, what stays fixed, and why each theorem works. This lab is designed for GCSE learners and equivalent junior-to-senior high school level.</p>
         </div>
         <div class="hero__stats" aria-label="Explorer summary">
           <div class="hero__stat">
-            <span class="hero__stat-value">7</span>
+            <span id="stat-scenes-value" class="hero__stat-value">7</span>
             <span id="stat-scenes" class="hero__stat-label">Theorem scenes</span>
           </div>
           <div class="hero__stat">
@@ -86,6 +90,20 @@
             <p id="scenes-eyebrow" class="panel-heading__eyebrow">Scenes</p>
             <h2 id="scenes-title" class="panel-heading__title">Choose a Theorem</h2>
           </div>
+          <button
+            id="theorem-panel-toggle"
+            class="theorem-panel__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="theorem-list"
+            hidden
+          >
+            <span class="theorem-panel__toggle-copy">
+              <span class="theorem-panel__toggle-label">Choose a Theorem</span>
+              <span id="theorem-panel-current" class="theorem-panel__toggle-current">Angle at the Centre</span>
+            </span>
+            <span class="theorem-panel__toggle-icon" aria-hidden="true"></span>
+          </button>
           <div id="theorem-list" class="theorem-list" role="tablist" aria-label="Circle theorem scenes"></div>
         </aside>
 
@@ -103,13 +121,19 @@
             <svg id="theorem-svg" viewBox="0 0 700 520" role="img" aria-label="Interactive circle theorem diagram"></svg>
           </div>
 
+          <div class="mobile-tabs" role="tablist" aria-label="Mobile explorer panels">
+            <button id="tab-diagram" class="mobile-tab active" type="button" data-panel="diagram">Diagram</button>
+            <button id="tab-controls" class="mobile-tab" type="button" data-panel="controls">Controls</button>
+            <button id="tab-notes" class="mobile-tab" type="button" data-panel="notes">Notes</button>
+          </div>
+
           <div class="stage-bottom">
-            <section class="controls-panel">
+            <section class="controls-panel" data-mobile-panel="controls">
               <h3 id="controls-title" class="section-title">Adjust the Diagram</h3>
               <div id="control-list" class="control-list"></div>
             </section>
 
-            <section class="insight-panel">
+            <section class="insight-panel" data-mobile-panel="notes">
               <h3 id="insight-title" class="section-title">What to Notice</h3>
               <p id="theorem-insight" class="insight-panel__text"></p>
               <div id="value-grid" class="value-grid" aria-live="polite"></div>

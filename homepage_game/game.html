@@ -65,56 +65,142 @@
   </aside>
 
   <main class="main" id="main-content">
-    <section class="game-header section">
-      <div class="text-center">
-        <span class="text-label">Independent Game Hall</span>
-        <h1 class="heading-1">Pick a Geometry Challenge</h1>
-        <p class="text-body game-header__copy">Arcade Atlas brings together quick circle challenges and a hands-on theorem explorer in one place. Choose a slower logic challenge, a faster visual drill, or a live diagram lab with GCSE-level circle geometry.</p>
+    <section class="game-hero section">
+      <div class="game-hero__layout">
+        <div class="game-hero__content reveal">
+          <span class="text-label">Independent Game Hall</span>
+          <h1 class="heading-1 game-hero__title">Train circle geometry like an arcade campaign.</h1>
+          <p class="text-body game-header__copy">Arcade Atlas brings together quick-fire drills, theorem logic, and live visual exploration in one focused hub. Start with the mode that matches your energy, then build toward faster and more confident GCSE circle work.</p>
+          <div class="game-hero__actions">
+            <a href="#game-grid" class="btn btn--gradient btn--lg">Browse the missions</a>
+            <a href="../circle-theorem-explorer/index.html" class="btn btn--ghost btn--lg">Start with explorer mode</a>
+          </div>
+          <div class="game-hero__stats" aria-label="Arcade Atlas summary">
+            <article class="game-stat card">
+              <span class="game-stat__value">3</span>
+              <span class="game-stat__label">learning modes</span>
+            </article>
+            <article class="game-stat card">
+              <span class="game-stat__value">7+</span>
+              <span class="game-stat__label">circle theorem scenes</span>
+            </article>
+            <article class="game-stat card">
+              <span class="game-stat__value">GCSE</span>
+              <span class="game-stat__label">aligned practice</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="card game-hero__mission reveal reveal-delay-1" aria-label="Suggested mission route">
+          <p class="game-hero__eyebrow">Suggested route</p>
+          <h2 class="heading-3">Build intuition, then speed.</h2>
+          <div class="game-route">
+            <div class="game-route__step">
+              <span class="game-route__index">01</span>
+              <div>
+                <strong>See it live</strong>
+                <p>Use Circle Theorem Explorer to manipulate arcs, tangents, and cyclic shapes before answering anything.</p>
+              </div>
+            </div>
+            <div class="game-route__step">
+              <span class="game-route__index">02</span>
+              <div>
+                <strong>Lock in theorem recall</strong>
+                <p>Move into Cyber Vault for calmer theorem questions with a timer and score rhythm.</p>
+              </div>
+            </div>
+            <div class="game-route__step">
+              <span class="game-route__index">03</span>
+              <div>
+                <strong>Sharpen judgement</strong>
+                <p>Finish in Angle Lab to build quicker central-angle to inscribed-angle recognition.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="game-hub section" style="padding-top:0">
+    <section class="game-hub section" id="game-grid">
+      <div class="game-hub__intro reveal">
+        <span class="text-label">Choose by learning goal</span>
+        <h2 class="heading-2">Three ways to practise the same circle ideas.</h2>
+        <p class="text-body">Each mode teaches a different part of the skill stack: visual understanding, theorem recall, or rapid angle judgement. Pick one based on how you want to study today.</p>
+      </div>
+
       <div class="game-hub__grid">
         <article class="card game-card game-card--vault reveal">
           <p class="game-card__tag">Logic / Circle Theorems</p>
+          <div class="game-card__rail"></div>
           <h2 class="heading-2">Cyber Vault</h2>
           <p class="text-body">Tackle cyclic quadrilateral angle challenges in a calmer arcade format, with timed rounds and steady score building.</p>
+          <div class="game-card__focus">
+            <span>Best for methodical practice</span>
+            <strong>Theorem recall + structured solving</strong>
+          </div>
           <ul class="game-card__meta">
             <li>Timer + score system</li>
             <li>Language and text-size settings</li>
             <li>Keyboard + mobile friendly controls</li>
           </ul>
-          <a href="../cyber_vault/index.html" class="btn btn--gradient btn--lg">Launch Cyber Vault</a>
+          <div class="game-card__footer">
+            <span class="game-card__badge">Pace: steady</span>
+            <a href="../cyber_vault/index.html" class="btn btn--gradient btn--lg">Launch Cyber Vault</a>
+          </div>
         </article>
 
         <article class="card game-card game-card--sniper reveal reveal-delay-1">
           <p class="game-card__tag">Reflex / Spatial Awareness</p>
+          <div class="game-card__rail"></div>
           <h2 class="heading-2">Angle Lab</h2>
           <p class="text-body">Read central angles, estimate the matching inscribed angle, and build fast visual judgement through instant feedback.</p>
+          <div class="game-card__focus">
+            <span>Best for quick warm-ups</span>
+            <strong>Visual judgement + speed under pressure</strong>
+          </div>
           <ul class="game-card__meta">
             <li>Fast central-to-inscribed angle training</li>
             <li>Visual feedback on the same intercepted arc</li>
             <li>Desktop and mobile compatible</li>
           </ul>
-          <a href="../neon-geo-sniper/index.html" class="btn btn--gradient btn--lg">Launch Angle Lab</a>
+          <div class="game-card__footer">
+            <span class="game-card__badge">Pace: fast</span>
+            <a href="../neon-geo-sniper/index.html" class="btn btn--gradient btn--lg">Launch Angle Lab</a>
+          </div>
         </article>
 
         <article class="card game-card game-card--explorer reveal reveal-delay-2">
           <p class="game-card__tag">Visualisation / Circle Theorems</p>
+          <div class="game-card__rail"></div>
           <h2 class="heading-2">Circle Theorem Explorer</h2>
           <p class="text-body">Manipulate live diagrams to observe how GCSE circle theorems behave, including semicircles, tangents, chords, cyclic quadrilaterals, and equal angles in the same segment.</p>
+          <div class="game-card__focus">
+            <span>Best for concept building</span>
+            <strong>Interactive diagrams + intuition first</strong>
+          </div>
           <ul class="game-card__meta">
             <li>Seven interactive theorem scenes</li>
             <li>Live values, angle readouts, and guided explanations</li>
             <li>Built for desktop and mobile touch play</li>
           </ul>
-          <a href="../circle-theorem-explorer/index.html" class="btn btn--gradient btn--lg">Open Theorem Explorer</a>
+          <div class="game-card__footer">
+            <span class="game-card__badge">Pace: exploratory</span>
+            <a href="../circle-theorem-explorer/index.html" class="btn btn--gradient btn--lg">Open Theorem Explorer</a>
+          </div>
         </article>
       </div>
 
       <div class="card game-hub__panel reveal reveal-delay-3">
-        <h3 class="heading-3">Suggested Route</h3>
-        <p class="text-body">Begin with Circle Theorem Explorer to build intuition from live diagrams, then move to Cyber Vault for methodical theorem questions and Angle Lab for a faster central-to-inscribed angle drill. Together, the three activities cover visual understanding, theorem recall, and quick judgement.</p>
+        <div class="game-hub__panel-copy">
+          <span class="text-label">Learning pathway</span>
+          <h3 class="heading-3">A stronger homepage route for mixed study sessions.</h3>
+          <p class="text-body">Begin with Circle Theorem Explorer to build intuition from live diagrams, then move to Cyber Vault for methodical theorem questions and Angle Lab for a faster central-to-inscribed angle drill. Together, the three activities cover visual understanding, theorem recall, and quick judgement.</p>
+        </div>
+        <div class="game-hub__panel-pills" aria-label="Learning outcomes">
+          <span>Visual understanding</span>
+          <span>Theorem recall</span>
+          <span>Quick judgement</span>
+        </div>
         <div class="game-hub__actions">
           <a href="../circle-theorem-explorer/index.html" class="btn btn--secondary">Explore Theorems</a>
           <a href="../cyber_vault/index.html" class="btn btn--secondary">Play Cyber Vault</a>
