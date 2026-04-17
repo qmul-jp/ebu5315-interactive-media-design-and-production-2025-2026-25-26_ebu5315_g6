@@ -25,45 +25,54 @@
 
         <div class="utility-bar__controls">
           <div class="control-group control-group--language" aria-label="Language switcher">
-            <button type="button" class="control-button is-active" data-language="en">
-              EN
-            </button>
-            <button type="button" class="control-button" data-language="zh">
-              中文
-            </button>
+            <span class="control-group__label" data-i18n="utility.language">Language</span>
+            <div class="control-group__buttons">
+              <button type="button" class="control-button is-active" data-language="en">
+                EN
+              </button>
+              <button type="button" class="control-button" data-language="zh">
+                中文
+              </button>
+            </div>
           </div>
 
           <div class="control-group control-group--font" aria-label="Font size controls">
-            <button
-              type="button"
-              class="control-button"
-              id="font-decrease"
-              aria-label="Decrease font size"
-            >
-              A-
-            </button>
-            <button
-              type="button"
-              class="control-button is-active"
-              id="font-reset"
-              aria-label="Default font size"
-            >
-              A
-            </button>
-            <button
-              type="button"
-              class="control-button"
-              id="font-increase"
-              aria-label="Increase font size"
-            >
-              A+
-            </button>
+            <span class="control-group__label" data-i18n="utility.textSize">Text</span>
+            <div class="control-group__buttons">
+              <button
+                type="button"
+                class="control-button"
+                id="font-decrease"
+                aria-label="Decrease font size"
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                class="control-button is-active"
+                id="font-reset"
+                aria-label="Default font size"
+              >
+                A
+              </button>
+              <button
+                type="button"
+                class="control-button"
+                id="font-increase"
+                aria-label="Increase font size"
+              >
+                A+
+              </button>
+            </div>
           </div>
 
           <div class="control-group control-group--theme">
-            <button type="button" class="control-button" id="theme-toggle" aria-pressed="false">
-              Dark Mode
-            </button>
+            <span class="control-group__label" data-i18n="utility.theme">Theme</span>
+            <div class="control-group__buttons">
+              <button type="button" class="control-button" id="theme-toggle" aria-pressed="false">
+                Dark Mode
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -94,7 +103,12 @@
               </a>
             </li>
             <li class="site-nav__item">
-              <a href="#quiz" class="site-nav__link" data-i18n="nav.quiz">
+              <a href="homepage_game/game.html" class="site-nav__link" data-i18n="nav.game">
+                Game
+              </a>
+            </li>
+            <li class="site-nav__item">
+              <a href="quiz.html" class="site-nav__link" data-i18n="nav.quiz">
                 Quiz
               </a>
             </li>
@@ -129,7 +143,8 @@
           <ul class="mobile-nav__list">
             <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
             <li><a href="#rules" data-i18n="nav.learn">Learn</a></li>
-            <li><a href="#quiz" data-i18n="nav.quiz">Quiz</a></li>
+            <li><a href="homepage_game/game.html" data-i18n="nav.game">Game</a></li>
+            <li><a href="quiz.html" data-i18n="nav.quiz">Quiz</a></li>
             <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </div>
@@ -175,6 +190,12 @@
             <a href="#rules" class="button button--ghost" data-i18n="hero.secondaryButton">
               Explore Rules
             </a>
+            <a href="homepage_game/game.html" class="button button--secondary" data-i18n="hero.gameButton">
+              Play Game
+            </a>
+            <a href="quiz.html" class="button button--secondary" data-i18n="hero.quizButton">
+              Take Quiz
+            </a>
           </div>
 
           <ul class="hero__highlights" aria-label="Key features">
@@ -190,14 +211,75 @@
             role="img"
             aria-label="A simplified circle geometry illustration showing a circle, a chord, and marked angles"
           >
-            <div class="diagram-placeholder" data-i18n="hero.diagramPlaceholder">
-              Circle diagram placeholder
+            <div class="theme-visual theme-visual--hero" aria-hidden="true">
+              <img
+                class="theme-visual__image theme-visual__image--light"
+                src="assets/hero-geometry-light.png"
+                width="880"
+                height="560"
+                alt=""
+                decoding="async"
+                fetchpriority="high"
+              />
+              <img
+                class="theme-visual__image theme-visual__image--dark"
+                src="assets/hero-geometry-dark.png"
+                width="880"
+                height="560"
+                alt=""
+                decoding="async"
+                fetchpriority="high"
+              />
             </div>
           </div>
           <figcaption class="hero__caption" data-i18n="hero.caption">
             Simple visuals can help you recognise circle rules faster.
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="activity-section" aria-labelledby="activity-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-header__eyebrow" data-i18n="activity.eyebrow">
+            Practice Paths
+          </p>
+          <h2 id="activity-title" class="section-header__title" data-i18n="activity.title">
+            Continue with Game or Quiz
+          </h2>
+          <p class="section-header__description" data-i18n="activity.description">
+            Move from learning the rules to applying them through interactive practice.
+          </p>
+        </div>
+
+        <div class="activity-links">
+          <article class="activity-card">
+            <div class="activity-card__icon" aria-hidden="true">◎</div>
+            <div class="activity-card__content">
+              <h3 class="activity-card__title" data-i18n="activity.gameTitle">Game</h3>
+              <p class="activity-card__text" data-i18n="activity.gameText">
+                Use circle rules in a visual challenge.
+              </p>
+            </div>
+            <a href="homepage_game/game.html" class="button button--primary" data-i18n="activity.gameButton">
+              Play Game
+            </a>
+          </article>
+
+          <article class="activity-card">
+            <div class="activity-card__icon" aria-hidden="true">?</div>
+            <div class="activity-card__content">
+              <h3 class="activity-card__title" data-i18n="activity.quizTitle">Quiz</h3>
+              <p class="activity-card__text" data-i18n="activity.quizText">
+                Check your understanding with level-based questions.
+              </p>
+            </div>
+            <a href="quiz.html" class="button button--primary" data-i18n="activity.quizButton">
+              Take Quiz
+            </a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -215,32 +297,32 @@
           </p>
         </div>
 
-        <div id="quiz" class="slideshow" aria-label="Circle geometry slideshow">
-          <div class="slideshow__controls">
-            <button
-              type="button"
-              class="slideshow__button"
-              id="slide-prev"
-              aria-label="Show previous slide"
-              data-i18n="media.prev"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              class="slideshow__button"
-              id="slide-next"
-              aria-label="Show next slide"
-              data-i18n="media.next"
-            >
-              Next
-            </button>
-          </div>
-
+        <div id="review-slides" class="slideshow" aria-label="Circle geometry slideshow">
           <div class="slideshow__track">
             <article class="slide is-active" aria-label="Slide 1">
-              <div class="slide__visual" role="img" aria-label="A diagram showing the parts of a circle">
-                <div class="slide__placeholder" data-i18n="media.slide1.placeholder">Slide 1 Visual</div>
+              <div
+                class="slide__visual theme-visual theme-visual--slide"
+                role="img"
+                aria-label="A diagram showing the parts of a circle"
+              >
+                <img
+                  class="theme-visual__image theme-visual__image--light"
+                  src="assets/slide-parts-light.png"
+                  width="680"
+                  height="380"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="theme-visual__image theme-visual__image--dark"
+                  src="assets/slide-parts-dark.png"
+                  width="680"
+                  height="380"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="slide__content">
                 <h3 class="slide__title" data-i18n="media.slide1.title">Parts of a Circle</h3>
@@ -251,8 +333,29 @@
             </article>
 
             <article class="slide" aria-label="Slide 2">
-              <div class="slide__visual" role="img" aria-label="A diagram showing angles in circle geometry">
-                <div class="slide__placeholder" data-i18n="media.slide2.placeholder">Slide 2 Visual</div>
+              <div
+                class="slide__visual theme-visual theme-visual--slide"
+                role="img"
+                aria-label="A diagram showing angles in circle geometry"
+              >
+                <img
+                  class="theme-visual__image theme-visual__image--light"
+                  src="assets/slide-angles-light.png"
+                  width="680"
+                  height="380"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="theme-visual__image theme-visual__image--dark"
+                  src="assets/slide-angles-dark.png"
+                  width="680"
+                  height="380"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="slide__content">
                 <h3 class="slide__title" data-i18n="media.slide2.title">Angle Patterns</h3>
@@ -263,8 +366,29 @@
             </article>
 
             <article class="slide" aria-label="Slide 3">
-              <div class="slide__visual" role="img" aria-label="A diagram showing a quick revision summary">
-                <div class="slide__placeholder" data-i18n="media.slide3.placeholder">Slide 3 Visual</div>
+              <div
+                class="slide__visual theme-visual theme-visual--slide"
+                role="img"
+                aria-label="A diagram showing a quick revision summary"
+              >
+                <img
+                  class="theme-visual__image theme-visual__image--light"
+                  src="assets/slide-revision-light.png"
+                  width="680"
+                  height="380"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="theme-visual__image theme-visual__image--dark"
+                  src="assets/slide-revision-dark.png"
+                  width="680"
+                  height="380"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div class="slide__content">
                 <h3 class="slide__title" data-i18n="media.slide3.title">Quick Revision Tip</h3>
@@ -301,11 +425,28 @@
         <div class="card-grid card-grid--rules">
           <article class="rule-card">
             <div
-              class="rule-card__visual"
+              class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
               aria-label="A simple geometry placeholder for angle at the centre"
             >
-              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
+              <img
+                class="theme-visual__image theme-visual__image--light"
+                src="assets/rule-centre-light.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-visual__image theme-visual__image--dark"
+                src="assets/rule-centre-dark.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card1.title">Angle at the Centre</h3>
             <p class="rule-card__text" data-i18n="rules.card1.text">
@@ -316,11 +457,28 @@
 
           <article class="rule-card">
             <div
-              class="rule-card__visual"
+              class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
               aria-label="A simple geometry placeholder for angle in a semicircle"
             >
-              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
+              <img
+                class="theme-visual__image theme-visual__image--light"
+                src="assets/rule-semicircle-light.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-visual__image theme-visual__image--dark"
+                src="assets/rule-semicircle-dark.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card2.title">Angle in a Semicircle</h3>
             <p class="rule-card__text" data-i18n="rules.card2.text">
@@ -331,11 +489,28 @@
 
           <article class="rule-card">
             <div
-              class="rule-card__visual"
+              class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
               aria-label="A simple geometry placeholder for same segment theorem"
             >
-              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
+              <img
+                class="theme-visual__image theme-visual__image--light"
+                src="assets/rule-segment-light.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-visual__image theme-visual__image--dark"
+                src="assets/rule-segment-dark.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card3.title">Same Segment Theorem</h3>
             <p class="rule-card__text" data-i18n="rules.card3.text">
@@ -346,11 +521,28 @@
 
           <article class="rule-card">
             <div
-              class="rule-card__visual"
+              class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
               aria-label="A simple geometry placeholder for tangent and radius"
             >
-              <div class="card-placeholder" data-i18n="rules.diagramPlaceholder">Rule Diagram</div>
+              <img
+                class="theme-visual__image theme-visual__image--light"
+                src="assets/rule-tangent-light.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-visual__image theme-visual__image--dark"
+                src="assets/rule-tangent-dark.png"
+                width="520"
+                height="260"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <h3 class="rule-card__title" data-i18n="rules.card4.title">Tangent and Radius</h3>
             <p class="rule-card__text" data-i18n="rules.card4.text">
@@ -573,12 +765,28 @@
 
           <figure class="sponsored-banner__visual">
             <div
-              class="sponsored-banner__placeholder"
+              class="theme-visual theme-visual--sponsored"
               role="img"
-              aria-label="Sponsored revision pack banner placeholder"
-              data-i18n="sponsored.placeholder"
+              aria-label="A sponsored revision pack with circle geometry practice cards"
             >
-              Sponsored banner placeholder
+              <img
+                class="theme-visual__image theme-visual__image--light"
+                src="assets/sponsored-pack-light.png"
+                width="560"
+                height="300"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="theme-visual__image theme-visual__image--dark"
+                src="assets/sponsored-pack-dark.png"
+                width="560"
+                height="300"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </figure>
         </article>
@@ -603,6 +811,8 @@
         <ul class="site-footer__list">
           <li><a href="index.html" data-i18n="footer.home">Home</a></li>
           <li><a href="#rules" data-i18n="footer.rules">Circle Rules</a></li>
+          <li><a href="homepage_game/game.html" data-i18n="footer.game">Game</a></li>
+          <li><a href="quiz.html" data-i18n="footer.quiz">Quiz</a></li>
           <li><a href="#ai-entry" data-i18n="footer.ai">AI Help</a></li>
           <li><a href="#contact" data-i18n="footer.contact">Contact</a></li>
         </ul>

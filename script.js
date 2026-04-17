@@ -163,12 +163,16 @@ en: {
 "skip.link": "Skip to main content",
 
 "utility.text": "Accessible learning tools",
+"utility.language": "Language",
+"utility.textSize": "Text",
+"utility.theme": "Theme",
 
 "brand.name": "CircleWise",
 
 "nav.home": "Home",
 "nav.learn": "Learn",
-"nav.quiz": "Review",
+"nav.game": "Game",
+"nav.quiz": "Quiz",
 "nav.contact": "Contact",
 "nav.aiHelp": "Try AI Help",
 "nav.menu": "Menu",
@@ -181,6 +185,8 @@ en: {
 "hero.description": "A simple and visual learning space for key circle rules, quick revision, and guided support.",
 "hero.primaryButton": "Start Learning",
 "hero.secondaryButton": "Explore Rules",
+"hero.gameButton": "Play Game",
+"hero.quizButton": "Take Quiz",
 "hero.highlight1": "Visual explanations",
 "hero.highlight2": "GCSE-friendly content",
 "hero.highlight3": "Responsive design",
@@ -190,8 +196,6 @@ en: {
 "media.eyebrow": "Visual Learning",
 "media.title": "See Circle Geometry in Action",
 "media.description": "Explore key ideas through a short slideshow with simple visuals and quick explanations.",
-"media.prev": "Previous",
-"media.next": "Next",
 "media.slide1.placeholder": "Slide 1 Visual",
 "media.slide1.title": "Parts of a Circle",
 "media.slide1.text": "Start with the centre, radius, diameter, chord, arc, and tangent.",
@@ -201,6 +205,16 @@ en: {
 "media.slide3.placeholder": "Slide 3 Visual",
 "media.slide3.title": "Quick Revision Tip",
 "media.slide3.text": "Look for repeated angle relationships before solving the whole question.",
+
+"activity.eyebrow": "Practice Paths",
+"activity.title": "Continue with Game or Quiz",
+"activity.description": "Move from learning the rules to applying them through interactive practice.",
+"activity.gameTitle": "Game",
+"activity.gameText": "Use circle rules in a visual challenge.",
+"activity.gameButton": "Play Game",
+"activity.quizTitle": "Quiz",
+"activity.quizText": "Check your understanding with level-based questions.",
+"activity.quizButton": "Take Quiz",
 
 "rules.eyebrow": "Core Knowledge",
 "rules.title": "Key Circle Rules",
@@ -280,6 +294,8 @@ en: {
 "footer.quickLinks": "Quick Links",
 "footer.home": "Home",
 "footer.rules": "Circle Rules",
+"footer.game": "Game",
+"footer.quiz": "Quiz",
 "footer.ai": "AI Help",
 "footer.contact": "Contact",
 "footer.support": "Support",
@@ -294,12 +310,16 @@ zh: {
 "skip.link": "跳到主要内容",
 
 "utility.text": "无障碍学习工具",
+"utility.language": "语言",
+"utility.textSize": "文字",
+"utility.theme": "主题",
 
 "brand.name": "CircleWise",
 
 "nav.home": "首页",
 "nav.learn": "学习内容",
-"nav.quiz": "快速复习",
+"nav.game": "游戏",
+"nav.quiz": "测验",
 "nav.contact": "联系我们",
 "nav.aiHelp": "试试 AI 帮助",
 "nav.menu": "菜单",
@@ -312,6 +332,8 @@ zh: {
 "hero.description": "一个简洁、直观的学习空间，帮助你掌握重要圆几何规则、快速复习并获得引导支持。",
 "hero.primaryButton": "开始学习",
 "hero.secondaryButton": "查看规则",
+"hero.gameButton": "进入游戏",
+"hero.quizButton": "开始测验",
 "hero.highlight1": "可视化讲解",
 "hero.highlight2": "适合 GCSE 学生",
 "hero.highlight3": "响应式布局",
@@ -321,8 +343,6 @@ zh: {
 "media.eyebrow": "可视化学习",
 "media.title": "直观看懂圆几何",
 "media.description": "通过简短幻灯片，用简单图示和快速说明来理解核心概念。",
-"media.prev": "上一页",
-"media.next": "下一页",
 "media.slide1.placeholder": "第 1 张幻灯片示意图",
 "media.slide1.title": "圆的基本部分",
 "media.slide1.text": "先认识圆心、半径、直径、弦、弧和切线。",
@@ -332,6 +352,16 @@ zh: {
 "media.slide3.placeholder": "第 3 张幻灯片示意图",
 "media.slide3.title": "快速复习提示",
 "media.slide3.text": "解题前先观察是否出现重复的角度关系。",
+
+"activity.eyebrow": "练习路径",
+"activity.title": "继续进入游戏或测验",
+"activity.description": "先学习规则，再通过互动练习进行应用。",
+"activity.gameTitle": "游戏",
+"activity.gameText": "在视觉挑战中运用圆几何规则。",
+"activity.gameButton": "进入游戏",
+"activity.quizTitle": "测验",
+"activity.quizText": "通过分级题目检查你的理解。",
+"activity.quizButton": "开始测验",
 
 "rules.eyebrow": "核心知识",
 "rules.title": "关键圆几何规则",
@@ -411,6 +441,8 @@ zh: {
 "footer.quickLinks": "快速链接",
 "footer.home": "首页",
 "footer.rules": "圆几何规则",
+"footer.game": "游戏",
+"footer.quiz": "测验",
 "footer.ai": "AI 帮助",
 "footer.contact": "联系我们",
 "footer.support": "支持",
@@ -683,9 +715,13 @@ applyFontScale(getStoredFontScale() + fontScaleConfig.step);
 
 var slides = toArray(safeQueryAll(".slide"));
 var dots = toArray(safeQueryAll(".slideshow__dot"));
-var slidePrevButton = safeQuery("#slide-prev");
-var slideNextButton = safeQuery("#slide-next");
+var slideshowTrack = safeQuery(".slideshow__track");
 var currentSlideIndex = 0;
+var slideWheelState = {
+isHovering: false,
+lastSwitchTime: 0,
+accumulatedDelta: 0
+};
 
 function updateSlides(index) {
 if (!slides.length) {
@@ -724,18 +760,6 @@ return slide && slide.classList.contains("is-active");
 currentSlideIndex = initiallyActiveIndex >= 0 ? initiallyActiveIndex : 0;
 updateSlides(currentSlideIndex);
 
-if (slidePrevButton) {
-  slidePrevButton.addEventListener("click", function () {
-    updateSlides(currentSlideIndex - 1);
-  });
-}
-
-if (slideNextButton) {
-  slideNextButton.addEventListener("click", function () {
-    updateSlides(currentSlideIndex + 1);
-  });
-}
-
 dots.forEach(function (dot, dotIndex) {
   if (!dot) {
     return;
@@ -745,6 +769,59 @@ dots.forEach(function (dot, dotIndex) {
     updateSlides(dotIndex);
   });
 });
+
+if (slideshowTrack) {
+  slideshowTrack.addEventListener("mouseenter", function () {
+    slideWheelState.isHovering = true;
+    slideWheelState.accumulatedDelta = 0;
+  });
+
+  slideshowTrack.addEventListener("mouseleave", function () {
+    slideWheelState.isHovering = false;
+    slideWheelState.accumulatedDelta = 0;
+  });
+
+  slideshowTrack.addEventListener(
+    "wheel",
+    function (event) {
+      var delta;
+      var now;
+      var deltaScale = 1;
+
+      if (!slideWheelState.isHovering) {
+        return;
+      }
+
+      delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      if (!delta) {
+        return;
+      }
+
+      if (event.deltaMode === 1) {
+        deltaScale = 16;
+      } else if (event.deltaMode === 2) {
+        deltaScale = 80;
+      }
+
+      event.preventDefault();
+      slideWheelState.accumulatedDelta += delta * deltaScale;
+      now = Date.now();
+
+      if (Math.abs(slideWheelState.accumulatedDelta) < 32) {
+        return;
+      }
+
+      if (now - slideWheelState.lastSwitchTime < 360) {
+        return;
+      }
+
+      updateSlides(currentSlideIndex + (slideWheelState.accumulatedDelta > 0 ? 1 : -1));
+      slideWheelState.lastSwitchTime = now;
+      slideWheelState.accumulatedDelta = 0;
+    },
+    { passive: false }
+  );
+}
 
 }
 
