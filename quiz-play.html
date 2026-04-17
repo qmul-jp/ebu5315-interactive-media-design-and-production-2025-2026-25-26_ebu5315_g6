@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiz - Playing</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="quiz-style.css" />
 </head>
 <body>
 
@@ -20,6 +20,10 @@
     <!-- Left Part-->
     <div class="sidebar-left">
       <div>
+        <div class="timer-card">
+          <div class="timer-label">Time Left</div>
+          <div class="timer-value" id="timer-value">01:00</div>
+        </div>
         <div class="progress-bar-container">
           <div class="progress-bar-fill"></div>
         </div>
@@ -38,7 +42,7 @@
 
       <div class="options-area">
         <div class="options-list" id="options-list"></div>
-        <div class="image-placeholder" id="image-placeholder">Question Info</div>
+        <div class="image-placeholder is-empty" id="image-placeholder" aria-label="Optional question image"></div>
       </div>
 
       <div class="action-buttons">
@@ -68,6 +72,7 @@
 
     const progressBarFill = document.querySelector('.progress-bar-fill');
     const progressText = document.querySelector('.progress-text');
+    const timerValue = document.getElementById('timer-value');
     const qNumber = document.getElementById('q-number');
     const qText = document.getElementById('q-text');
     const optionsList = document.getElementById('options-list');
@@ -87,9 +92,119 @@
       return shuffled;
     }
 
+    const quizMode = quizSettings.mode || 'practice';
     const quizQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
     const selectedAnswers = new Array(quizQuestions.length).fill(null);
+    const PRACTICE_TIME_LIMIT = 60;
+    const TEST_TIME_LIMIT = quizQuestions.length * 60;
+    const practiceTimerStates = new Array(quizQuestions.length).fill('idle');
     let currentQuestionIndex = 0;
+    let countdownInterval = null;
+    let practiceRemainingTime = PRACTICE_TIME_LIMIT;
+    let testRemainingTime = TEST_TIME_LIMIT;
+    let testQuizCompleted = false;
+
+    function formatRemainingTime(totalSeconds) {
+      const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const seconds = String(totalSeconds % 60).padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    function updateTimerDisplay(seconds = 0) {
+      timerValue.textContent = formatRemainingTime(Math.max(seconds, 0));
+    }
+
+    function clearCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    function startPracticeCountdown() {
+      clearCountdown();
+      updateTimerDisplay(practiceRemainingTime);
+
+      if (!quizQuestions.length || practiceRemainingTime <= 0) {
+        return;
+      }
+
+      countdownInterval = setInterval(() => {
+        if (practiceRemainingTime > 0) {
+          practiceRemainingTime -= 1;
+          updateTimerDisplay(practiceRemainingTime);
+        }
+
+        if (practiceRemainingTime <= 0) {
+          practiceRemainingTime = 0;
+          practiceTimerStates[currentQuestionIndex] = 'expired';
+          updateTimerDisplay(practiceRemainingTime);
+          clearCountdown();
+        }
+      }, 1000);
+    }
+
+    function startTestCountdown() {
+      clearCountdown();
+      updateTimerDisplay(testRemainingTime);
+
+      if (!quizQuestions.length || testRemainingTime <= 0) {
+        return;
+      }
+
+      countdownInterval = setInterval(() => {
+        if (testRemainingTime > 0) {
+          testRemainingTime -= 1;
+          updateTimerDisplay(testRemainingTime);
+        }
+
+        if (testRemainingTime <= 0) {
+          testRemainingTime = 0;
+          updateTimerDisplay(testRemainingTime);
+          clearCountdown();
+        }
+      }, 1000);
+    }
+
+    function syncTimerForCurrentQuestion(navigationSource = 'direct') {
+      if (quizMode === 'test') {
+        updateTimerDisplay(testRemainingTime);
+
+        if (!testQuizCompleted) {
+          startTestCountdown();
+        } else {
+          clearCountdown();
+        }
+        return;
+      }
+
+      const timerState = practiceTimerStates[currentQuestionIndex];
+
+      if (navigationSource === 'last') {
+        practiceRemainingTime = PRACTICE_TIME_LIMIT;
+        updateTimerDisplay(practiceRemainingTime);
+        clearCountdown();
+        return;
+      }
+
+      if (timerState === 'submitted') {
+        practiceRemainingTime = PRACTICE_TIME_LIMIT;
+        updateTimerDisplay(practiceRemainingTime);
+        clearCountdown();
+        return;
+      }
+
+      if (timerState === 'expired') {
+        practiceRemainingTime = 0;
+        updateTimerDisplay(practiceRemainingTime);
+        clearCountdown();
+        return;
+      }
+
+      practiceRemainingTime = PRACTICE_TIME_LIMIT;
+      practiceTimerStates[currentQuestionIndex] = 'running';
+      startPracticeCountdown();
+    }
 
     function updateProgress() {
       const answeredCount = selectedAnswers.filter(a => a !== null).length;
@@ -101,12 +216,42 @@
       progressText.textContent = `${progress}%`;
     }
 
-    function renderQuestion() {
+    function isQuizFullyAnswered() {
+      return quizQuestions.length > 0 && selectedAnswers.every(answer => answer !== null);
+    }
+
+    function renderQuestionImage(currentQuestion) {
+      imagePlaceholder.innerHTML = '';
+
+      if (!currentQuestion.image) {
+        imagePlaceholder.classList.add('is-empty');
+        imagePlaceholder.classList.remove('has-image');
+        return;
+      }
+
+      imagePlaceholder.classList.remove('is-empty');
+      imagePlaceholder.classList.add('has-image');
+
+      const questionImage = document.createElement('img');
+      questionImage.src = `quiz-picture/${currentQuestion.image}`;
+      questionImage.alt = `Diagram for ${currentQuestion.id}`;
+      questionImage.className = 'question-image';
+      questionImage.addEventListener('error', () => {
+        imagePlaceholder.innerHTML = '';
+        imagePlaceholder.classList.add('is-empty');
+        imagePlaceholder.classList.remove('has-image');
+      });
+      imagePlaceholder.appendChild(questionImage);
+    }
+
+    function renderQuestion(navigationSource = 'direct') {
       if (!quizQuestions.length) {
         qNumber.textContent = 'No question';
         qText.textContent = 'No questions are available for this level yet.';
         optionsList.innerHTML = '';
-        imagePlaceholder.textContent = 'No Data';
+        imagePlaceholder.innerHTML = '';
+        imagePlaceholder.classList.add('is-empty');
+        imagePlaceholder.classList.remove('has-image');
         analysisContent.textContent = 'Please go back and choose another level.';
         feedbackBox.textContent = 'Question bank is empty.';
         btnLast.disabled = true;
@@ -114,6 +259,8 @@
         btnSubmit.disabled = true;
         progressBarFill.style.width = '0%';
         progressText.textContent = '0%';
+        timerValue.textContent = '00:00';
+        clearCountdown();
         return;
       }
 
@@ -133,12 +280,13 @@
         })
         .join('');
 
-      imagePlaceholder.textContent = `${selectedLevel.toUpperCase()} · ${currentQuestion.id}`;
+      renderQuestionImage(currentQuestion);
       analysisContent.textContent = `Mode: ${(quizSettings.mode || 'practice').replace('_', ' ')}\nSelected level: ${selectedLevel}\nQuestion ID: ${currentQuestion.id}`;
       feedbackBox.textContent = '';
       btnLast.disabled = currentQuestionIndex === 0;
       btnNext.disabled = currentQuestionIndex === quizQuestions.length - 1;
       updateProgress();
+      syncTimerForCurrentQuestion(navigationSource);
     }
 
     btnSubmit.addEventListener('click', () => {
@@ -153,6 +301,14 @@
       selectedAnswers[currentQuestionIndex] = selectedOption.value;
       updateProgress();
 
+      if (quizMode === 'practice') {
+        practiceTimerStates[currentQuestionIndex] = 'submitted';
+        clearCountdown();
+      } else if (isQuizFullyAnswered()) {
+        testQuizCompleted = true;
+        clearCountdown();
+      }
+
       if (selectedOption.value === currentQuestion.answer) {
         feedbackBox.textContent = '✅ Correct!';
       } else {
@@ -164,14 +320,14 @@
     btnLast.addEventListener('click', () => {
       if (currentQuestionIndex > 0) {
         currentQuestionIndex -= 1;
-        renderQuestion();
+        renderQuestion('last');
       }
     });
 
     btnNext.addEventListener('click', () => {
       if (currentQuestionIndex < quizQuestions.length - 1) {
         currentQuestionIndex += 1;
-        renderQuestion();
+        renderQuestion('next');
       }
     });
 
