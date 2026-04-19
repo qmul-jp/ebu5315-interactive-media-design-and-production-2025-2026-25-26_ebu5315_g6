@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/game.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="skip-link">Skip to main content</a>
 
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="nav__inner">
@@ -17,7 +17,7 @@
         <span class="nav__logo-icon">&#9675;</span>Arcade Atlas
       </a>
       <ul class="nav__links">
-        <li><a href="game.html" class="nav__link nav__link--active" id="nav-game">Game</a></li>
+        <li><a href="game.html" class="nav__link nav__link--active" id="nav-game" data-i18n="nav-game">Game</a></li>
       </ul>
       <div class="nav__actions">
         <button class="nav__btn" id="sound-toggle" aria-label="Toggle sound"></button>
@@ -31,13 +31,20 @@
   </nav>
 
   <div class="nav__mobile" id="nav-mobile" role="navigation" aria-label="Mobile navigation">
-    <a href="game.html">Game</a>
+    <a href="game.html" data-i18n="nav-game">Game</a>
   </div>
 
   <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility settings">
-    <h2 class="a11y-panel__title">Accessibility</h2>
+    <h2 class="a11y-panel__title" data-i18n="a11y-title">Accessibility</h2>
     <div class="a11y-panel__group">
-      <span class="a11y-panel__label">Font Size</span>
+      <span class="a11y-panel__label" data-i18n="a11y-language">Language</span>
+      <div class="a11y-font-btns">
+        <button class="a11y-font-btn active" data-lang="en">EN</button>
+        <button class="a11y-font-btn" data-lang="zh">中</button>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <span class="a11y-panel__label" data-i18n="a11y-font-size">Font Size</span>
       <div class="a11y-font-btns">
         <button class="a11y-font-btn active" data-size="normal">A</button>
         <button class="a11y-font-btn" data-size="large" style="font-size:1.15em">A</button>
@@ -46,19 +53,19 @@
     </div>
     <div class="a11y-panel__group">
       <div class="a11y-panel__toggle">
-        <span class="a11y-panel__label">High Contrast</span>
+        <span class="a11y-panel__label" data-i18n="a11y-high-contrast">High Contrast</span>
         <label class="toggle"><input type="checkbox" id="contrast-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
     <div class="a11y-panel__group">
       <div class="a11y-panel__toggle">
-        <span class="a11y-panel__label">Reduce Motion</span>
+        <span class="a11y-panel__label" data-i18n="a11y-reduce-motion">Reduce Motion</span>
         <label class="toggle"><input type="checkbox" id="motion-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
     <div class="a11y-panel__group">
       <div class="a11y-panel__toggle">
-        <span class="a11y-panel__label">Dyslexia-friendly Font</span>
+        <span class="a11y-panel__label" data-i18n="a11y-dyslexia">Dyslexia-friendly Font</span>
         <label class="toggle"><input type="checkbox" id="dyslexia-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
@@ -68,52 +75,52 @@
     <section class="game-hero section">
       <div class="game-hero__layout">
         <div class="game-hero__content reveal">
-          <span class="text-label">Independent Game Hall</span>
-          <h1 class="heading-1 game-hero__title">Train circle geometry like an arcade campaign.</h1>
-          <p class="text-body game-header__copy">Arcade Atlas brings together quick-fire drills, theorem logic, and live visual exploration in one focused hub. Start with the mode that matches your energy, then build toward faster and more confident GCSE circle work.</p>
+          <span class="text-label" data-i18n="hero-label">Independent Game Hall</span>
+          <h1 class="heading-1 game-hero__title" data-i18n="hero-title">Train circle geometry like an arcade campaign.</h1>
+          <p class="text-body game-header__copy" data-i18n="hero-copy">Arcade Atlas brings together quick-fire drills, theorem logic, and live visual exploration in one focused hub. Start with the mode that matches your energy, then build toward faster and more confident GCSE circle work.</p>
           <div class="game-hero__actions">
-            <a href="#game-grid" class="btn btn--gradient btn--lg">Browse the missions</a>
-            <a href="../circle-theorem-explorer/index.html" class="btn btn--ghost btn--lg">Start with explorer mode</a>
+            <a href="#game-grid" class="btn btn--gradient btn--lg" data-i18n="hero-browse">Browse the missions</a>
+            <a href="../circle-theorem-explorer/index.html" class="btn btn--ghost btn--lg" data-i18n="hero-explorer">Start with explorer mode</a>
           </div>
           <div class="game-hero__stats" aria-label="Arcade Atlas summary">
             <article class="game-stat card">
               <span class="game-stat__value">3</span>
-              <span class="game-stat__label">learning modes</span>
+              <span class="game-stat__label" data-i18n="stat-modes">learning modes</span>
             </article>
             <article class="game-stat card">
               <span class="game-stat__value">7+</span>
-              <span class="game-stat__label">circle theorem scenes</span>
+              <span class="game-stat__label" data-i18n="stat-scenes">circle theorem scenes</span>
             </article>
             <article class="game-stat card">
               <span class="game-stat__value">GCSE</span>
-              <span class="game-stat__label">aligned practice</span>
+              <span class="game-stat__label" data-i18n="stat-aligned">aligned practice</span>
             </article>
           </div>
         </div>
 
         <aside class="card game-hero__mission reveal reveal-delay-1" aria-label="Suggested mission route">
-          <p class="game-hero__eyebrow">Suggested route</p>
-          <h2 class="heading-3">Build intuition, then speed.</h2>
+          <p class="game-hero__eyebrow" data-i18n="route-eyebrow">Suggested route</p>
+          <h2 class="heading-3" data-i18n="route-title">Build intuition, then speed.</h2>
           <div class="game-route">
             <div class="game-route__step">
               <span class="game-route__index">01</span>
               <div>
-                <strong>See it live</strong>
-                <p>Use Circle Theorem Explorer to manipulate arcs, tangents, and cyclic shapes before answering anything.</p>
+                <strong data-i18n="route-step-1-title">See it live</strong>
+                <p data-i18n="route-step-1-copy">Use Circle Theorem Explorer to manipulate arcs, tangents, and cyclic shapes before answering anything.</p>
               </div>
             </div>
             <div class="game-route__step">
               <span class="game-route__index">02</span>
               <div>
-                <strong>Lock in theorem recall</strong>
-                <p>Move into Cyber Vault for calmer theorem questions with a timer and score rhythm.</p>
+                <strong data-i18n="route-step-2-title">Lock in theorem recall</strong>
+                <p data-i18n="route-step-2-copy">Move into Cyber Vault for calmer theorem questions with a timer and score rhythm.</p>
               </div>
             </div>
             <div class="game-route__step">
               <span class="game-route__index">03</span>
               <div>
-                <strong>Sharpen judgement</strong>
-                <p>Finish in Angle Lab to build quicker central-angle to inscribed-angle recognition.</p>
+                <strong data-i18n="route-step-3-title">Sharpen judgement</strong>
+                <p data-i18n="route-step-3-copy">Finish in Angle Lab to build quicker central-angle to inscribed-angle recognition.</p>
               </div>
             </div>
           </div>
@@ -123,88 +130,88 @@
 
     <section class="game-hub section" id="game-grid">
       <div class="game-hub__intro reveal">
-        <span class="text-label">Choose by learning goal</span>
-        <h2 class="heading-2">Three ways to practise the same circle ideas.</h2>
-        <p class="text-body">Each mode teaches a different part of the skill stack: visual understanding, theorem recall, or rapid angle judgement. Pick one based on how you want to study today.</p>
+        <span class="text-label" data-i18n="hub-label">Choose by learning goal</span>
+        <h2 class="heading-2" data-i18n="hub-title">Three ways to practise the same circle ideas.</h2>
+        <p class="text-body" data-i18n="hub-copy">Each mode teaches a different part of the skill stack: visual understanding, theorem recall, or rapid angle judgement. Pick one based on how you want to study today.</p>
       </div>
 
       <div class="game-hub__grid">
         <article class="card game-card game-card--vault reveal">
-          <p class="game-card__tag">Logic / Circle Theorems</p>
+          <p class="game-card__tag" data-i18n="vault-tag">Logic / Circle Theorems</p>
           <div class="game-card__rail"></div>
           <h2 class="heading-2">Cyber Vault</h2>
-          <p class="text-body">Tackle cyclic quadrilateral angle challenges in a calmer arcade format, with timed rounds and steady score building.</p>
+          <p class="text-body" data-i18n="vault-copy">Tackle cyclic quadrilateral angle challenges in a calmer arcade format, with timed rounds and steady score building.</p>
           <div class="game-card__focus">
-            <span>Best for methodical practice</span>
-            <strong>Theorem recall + structured solving</strong>
+            <span data-i18n="vault-focus-label">Best for methodical practice</span>
+            <strong data-i18n="vault-focus-strong">Theorem recall + structured solving</strong>
           </div>
           <ul class="game-card__meta">
-            <li>Timer + score system</li>
-            <li>Language and text-size settings</li>
-            <li>Keyboard + mobile friendly controls</li>
+            <li data-i18n="vault-meta-1">Timer + score system</li>
+            <li data-i18n="vault-meta-2">Language and text-size settings</li>
+            <li data-i18n="vault-meta-3">Keyboard + mobile friendly controls</li>
           </ul>
           <div class="game-card__footer">
-            <span class="game-card__badge">Pace: steady</span>
-            <a href="../cyber_vault/index.html" class="btn btn--gradient btn--lg">Launch Cyber Vault</a>
+            <span class="game-card__badge" data-i18n="vault-badge">Pace: steady</span>
+            <a href="../cyber_vault/index.html" class="btn btn--gradient btn--lg" data-i18n="vault-launch">Launch Cyber Vault</a>
           </div>
         </article>
 
         <article class="card game-card game-card--sniper reveal reveal-delay-1">
-          <p class="game-card__tag">Reflex / Spatial Awareness</p>
+          <p class="game-card__tag" data-i18n="sniper-tag">Reflex / Spatial Awareness</p>
           <div class="game-card__rail"></div>
           <h2 class="heading-2">Angle Lab</h2>
-          <p class="text-body">Read central angles, estimate the matching inscribed angle, and build fast visual judgement through instant feedback.</p>
+          <p class="text-body" data-i18n="sniper-copy">Read central angles, estimate the matching inscribed angle, and build fast visual judgement through instant feedback.</p>
           <div class="game-card__focus">
-            <span>Best for quick warm-ups</span>
-            <strong>Visual judgement + speed under pressure</strong>
+            <span data-i18n="sniper-focus-label">Best for quick warm-ups</span>
+            <strong data-i18n="sniper-focus-strong">Visual judgement + speed under pressure</strong>
           </div>
           <ul class="game-card__meta">
-            <li>Fast central-to-inscribed angle training</li>
-            <li>Visual feedback on the same intercepted arc</li>
-            <li>Desktop and mobile compatible</li>
+            <li data-i18n="sniper-meta-1">Fast central-to-inscribed angle training</li>
+            <li data-i18n="sniper-meta-2">Visual feedback on the same intercepted arc</li>
+            <li data-i18n="sniper-meta-3">Desktop and mobile compatible</li>
           </ul>
           <div class="game-card__footer">
-            <span class="game-card__badge">Pace: fast</span>
-            <a href="../neon-geo-sniper/index.html" class="btn btn--gradient btn--lg">Launch Angle Lab</a>
+            <span class="game-card__badge" data-i18n="sniper-badge">Pace: fast</span>
+            <a href="../neon-geo-sniper/index.html" class="btn btn--gradient btn--lg" data-i18n="sniper-launch">Launch Angle Lab</a>
           </div>
         </article>
 
         <article class="card game-card game-card--explorer reveal reveal-delay-2">
-          <p class="game-card__tag">Visualisation / Circle Theorems</p>
+          <p class="game-card__tag" data-i18n="explorer-tag">Visualisation / Circle Theorems</p>
           <div class="game-card__rail"></div>
           <h2 class="heading-2">Circle Theorem Explorer</h2>
-          <p class="text-body">Manipulate live diagrams to observe how GCSE circle theorems behave, including semicircles, tangents, chords, cyclic quadrilaterals, and equal angles in the same segment.</p>
+          <p class="text-body" data-i18n="explorer-copy">Manipulate live diagrams to observe how GCSE circle theorems behave, including semicircles, tangents, chords, cyclic quadrilaterals, and equal angles in the same segment.</p>
           <div class="game-card__focus">
-            <span>Best for concept building</span>
-            <strong>Interactive diagrams + intuition first</strong>
+            <span data-i18n="explorer-focus-label">Best for concept building</span>
+            <strong data-i18n="explorer-focus-strong">Interactive diagrams + intuition first</strong>
           </div>
           <ul class="game-card__meta">
-            <li>Seven interactive theorem scenes</li>
-            <li>Live values, angle readouts, and guided explanations</li>
-            <li>Built for desktop and mobile touch play</li>
+            <li data-i18n="explorer-meta-1">Seven interactive theorem scenes</li>
+            <li data-i18n="explorer-meta-2">Live values, angle readouts, and guided explanations</li>
+            <li data-i18n="explorer-meta-3">Built for desktop and mobile touch play</li>
           </ul>
           <div class="game-card__footer">
-            <span class="game-card__badge">Pace: exploratory</span>
-            <a href="../circle-theorem-explorer/index.html" class="btn btn--gradient btn--lg">Open Theorem Explorer</a>
+            <span class="game-card__badge" data-i18n="explorer-badge">Pace: exploratory</span>
+            <a href="../circle-theorem-explorer/index.html" class="btn btn--gradient btn--lg" data-i18n="explorer-launch">Open Theorem Explorer</a>
           </div>
         </article>
       </div>
 
       <div class="card game-hub__panel reveal reveal-delay-3">
         <div class="game-hub__panel-copy">
-          <span class="text-label">Learning pathway</span>
-          <h3 class="heading-3">A stronger homepage route for mixed study sessions.</h3>
-          <p class="text-body">Begin with Circle Theorem Explorer to build intuition from live diagrams, then move to Cyber Vault for methodical theorem questions and Angle Lab for a faster central-to-inscribed angle drill. Together, the three activities cover visual understanding, theorem recall, and quick judgement.</p>
+          <span class="text-label" data-i18n="path-label">Learning pathway</span>
+          <h3 class="heading-3" data-i18n="path-title">A stronger homepage route for mixed study sessions.</h3>
+          <p class="text-body" data-i18n="path-copy">Begin with Circle Theorem Explorer to build intuition from live diagrams, then move to Cyber Vault for methodical theorem questions and Angle Lab for a faster central-to-inscribed angle drill. Together, the three activities cover visual understanding, theorem recall, and quick judgement.</p>
         </div>
         <div class="game-hub__panel-pills" aria-label="Learning outcomes">
-          <span>Visual understanding</span>
-          <span>Theorem recall</span>
-          <span>Quick judgement</span>
+          <span data-i18n="path-pill-1">Visual understanding</span>
+          <span data-i18n="path-pill-2">Theorem recall</span>
+          <span data-i18n="path-pill-3">Quick judgement</span>
         </div>
         <div class="game-hub__actions">
-          <a href="../circle-theorem-explorer/index.html" class="btn btn--secondary">Explore Theorems</a>
-          <a href="../cyber_vault/index.html" class="btn btn--secondary">Play Cyber Vault</a>
-          <a href="../neon-geo-sniper/index.html" class="btn btn--ghost">Play Angle Lab</a>
+          <a href="../circle-theorem-explorer/index.html" class="btn btn--secondary" data-i18n="path-action-1">Explore Theorems</a>
+          <a href="../cyber_vault/index.html" class="btn btn--secondary" data-i18n="path-action-2">Play Cyber Vault</a>
+          <a href="../neon-geo-sniper/index.html" class="btn btn--ghost" data-i18n="path-action-3">Play Angle Lab</a>
         </div>
       </div>
     </section>
@@ -213,8 +220,8 @@
   <footer class="footer" role="contentinfo">
     <div class="footer__inner">
       <div class="footer__bottom">
-        <p>&copy; 2026 Arcade Atlas. A standalone circle game hall for GCSE learners.</p>
-        <p>Accessible, focused, and free to play.</p>
+        <p data-i18n="footer-copy-1">&copy; 2026 Arcade Atlas. A standalone circle game hall for GCSE learners.</p>
+        <p data-i18n="footer-copy-2">Accessible, focused, and free to play.</p>
       </div>
     </div>
   </footer>
@@ -225,32 +232,32 @@
       <div class="chatbot__avatar">◉</div>
       <div>
         <div class="chatbot__name">Atlas Guide</div>
-        <div class="chatbot__status">Online</div>
+        <div class="chatbot__status" data-i18n="chatbot-status">Online</div>
       </div>
     </div>
     <div class="chatbot__tabs">
-      <button class="chatbot__tab active" data-tab="chat">Chat</button>
-      <button class="chatbot__tab" data-tab="contact">Contact Us</button>
+      <button class="chatbot__tab active" data-tab="chat" data-i18n="chatbot-tab-chat">Chat</button>
+      <button class="chatbot__tab" data-tab="contact" data-i18n="chatbot-tab-contact">Contact Us</button>
     </div>
     <div class="chatbot__chat-view" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
       <div class="chatbot__messages" aria-live="polite"></div>
       <div class="chatbot__suggestions"></div>
       <div class="chatbot__input-area">
-        <input type="text" class="chatbot__input" placeholder="Ask about circle skills or the games..." aria-label="Type your message">
+        <input type="text" class="chatbot__input" placeholder="Ask about circle skills or the games..." aria-label="Type your message" data-i18n-placeholder="chatbot-input-placeholder" data-i18n-aria="chatbot-input-aria">
         <button class="chatbot__send" aria-label="Send message">➤</button>
       </div>
     </div>
     <div class="chatbot__contact-form">
-      <div class="chatbot__form-group"><label for="contact-name">Name</label><input type="text" id="contact-name" placeholder="Your name"></div>
-      <div class="chatbot__form-group"><label for="contact-email">Email</label><input type="email" id="contact-email" placeholder="you@example.com"></div>
-      <div class="chatbot__form-group"><label for="contact-message">Message</label><textarea id="contact-message" placeholder="Your message..."></textarea></div>
-      <button class="btn btn--primary" id="contact-submit" style="width:100%">Send Message</button>
+      <div class="chatbot__form-group"><label for="contact-name" data-i18n="contact-name-label">Name</label><input type="text" id="contact-name" placeholder="Your name" data-i18n-placeholder="contact-name-placeholder"></div>
+      <div class="chatbot__form-group"><label for="contact-email" data-i18n="contact-email-label">Email</label><input type="email" id="contact-email" placeholder="you@example.com" data-i18n-placeholder="contact-email-placeholder"></div>
+      <div class="chatbot__form-group"><label for="contact-message" data-i18n="contact-message-label">Message</label><textarea id="contact-message" placeholder="Your message..." data-i18n-placeholder="contact-message-placeholder"></textarea></div>
+      <button class="btn btn--primary" id="contact-submit" style="width:100%" data-i18n="contact-submit">Send Message</button>
     </div>
   </div>
 
   <div class="cookie-banner" id="cookie-banner" role="alert">
-    <p class="cookie-banner__text">We use localStorage to save your preferences. No personal data is collected.</p>
-    <div class="cookie-banner__actions"><button class="btn btn--primary" id="cookie-accept">Got it</button></div>
+    <p class="cookie-banner__text" data-i18n="cookie-copy">We use localStorage to save your preferences. No personal data is collected.</p>
+    <div class="cookie-banner__actions"><button class="btn btn--primary" id="cookie-accept" data-i18n="cookie-accept">Got it</button></div>
   </div>
 
   <script src="js/sounds.js"></script>
