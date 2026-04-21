@@ -19,15 +19,15 @@
   --text-primary: #f5f5f7;
   --text-secondary: #a1a1a6;
   --text-tertiary: #6e6e73;
-  --text-link: #2997ff;
+  --text-link: #8b5cf6;
 
-  --accent-blue: #2997ff;
-  --accent-purple: #bf5af2;
+  --accent-blue: #7c3aed;
+  --accent-purple: #c084fc;
   --accent-green: #30d158;
   --accent-red: #ff453a;
-  --accent-orange: #ff9f0a;
-  --accent-gradient: linear-gradient(135deg, #2997ff 0%, #bf5af2 50%, #ff375f 100%);
-  --accent-gradient-subtle: linear-gradient(135deg, rgba(41,151,255,0.15) 0%, rgba(191,90,242,0.15) 100%);
+  --accent-orange: #ec4899;
+  --accent-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 52%, #ec4899 100%);
+  --accent-gradient-subtle: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(168,85,247,0.15) 100%);
 
   /* Typography */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -70,8 +70,8 @@
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
   --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
-  --shadow-glow-blue: 0 0 30px rgba(41,151,255,0.3);
-  --shadow-glow-purple: 0 0 30px rgba(191,90,242,0.3);
+  --shadow-glow-blue: 0 0 30px rgba(124,58,237,0.3);
+  --shadow-glow-purple: 0 0 30px rgba(168,85,247,0.3);
 
   /* Transitions */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -350,12 +350,17 @@ button {
   display: none;
   flex-direction: column;
   gap: 5px;
-  width: 20px;
+  width: 36px;
+  height: 36px;
   padding: var(--space-2);
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  border-radius: 50%;
 }
 .nav__hamburger span {
   display: block;
+  width: 18px;
   height: 1.5px;
   background: var(--text-primary);
   border-radius: var(--radius-full);
@@ -378,15 +383,17 @@ button {
   top: var(--nav-height);
   left: 0;
   right: 0;
-  bottom: 0;
   background: var(--bg-primary);
-  padding: var(--space-8) var(--content-padding);
+  padding: var(--space-4) var(--content-padding) var(--space-5);
   z-index: var(--z-nav);
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 0.4rem;
   opacity: 0;
   transform: translateY(-10px);
   transition: all var(--transition-base);
+  border-top: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-md);
 }
 .nav__mobile.active {
   display: flex;
@@ -394,12 +401,12 @@ button {
   transform: translateY(0);
 }
 .nav__mobile a {
-  font-size: var(--font-size-2xl);
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-size: var(--font-size-base);
+  font-family: var(--font-primary);
+  font-weight: 600;
   color: var(--text-primary);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--border-glass);
+  padding: 0.8rem 0;
+  border-bottom: 0;
 }
 .nav__mobile a:hover {
   color: var(--accent-blue);
@@ -512,7 +519,7 @@ button {
   color: #fff;
 }
 .btn--primary:hover {
-  background: #0a84ff;
+  background: var(--accent-blue);
   color: #fff;
   transform: scale(1.02);
   box-shadow: var(--shadow-glow-blue);
@@ -524,7 +531,7 @@ button {
   border: 1.5px solid var(--accent-blue);
 }
 .btn--secondary:hover {
-  background: rgba(41,151,255,0.1);
+  background: rgba(124,58,237,0.12);
   color: var(--accent-blue);
 }
 
@@ -652,7 +659,7 @@ button {
   transition: background var(--transition-fast);
 }
 .toggle input:checked + .toggle__track {
-  background: var(--accent-green);
+  background: var(--accent-blue);
 }
 .toggle__thumb {
   position: absolute;
@@ -891,7 +898,7 @@ button {
   flex-shrink: 0;
 }
 .chatbot__send:hover {
-  background: #0a84ff;
+  background: var(--accent-blue);
   transform: scale(1.05);
 }
 

@@ -388,6 +388,103 @@ function switchScreen(screenKey) {
     screens[screenKey].classList.add("active");
 }
 
+function getUrlPreference(key) {
+    try {
+        return new URLSearchParams(window.location.search).get(key);
+    } catch {
+        return null;
+    }
+}
+
+function getSharedPreference(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+function fontSizeFromScale(value) {
+    const scale = Number(value);
+    if (scale >= 1.12) return "lg";
+    if (scale <= 0.95) return "sm";
+    return "md";
+}
+
+function applySharedPreferences() {
+    const lang = getUrlPreference("lang") || getSharedPreference("circlewise-language");
+    const theme = getUrlPreference("theme") || getSharedPreference("circlewise-theme");
+    const font = getUrlPreference("font") || getSharedPreference("circlewise-font-scale");
+
+    if (lang === "en" || lang === "zh") currentSettings.lang = lang;
+    if (theme === "dark" || theme === "light") currentSettings.theme = theme;
+    if (font) currentSettings.size = fontSizeFromScale(font);
+
+    const contrast = getUrlPreference("contrast") || getSharedPreference("circlewise-contrast");
+    const motion = getUrlPreference("motion") || getSharedPreference("circlewise-reduce-motion");
+    const dyslexia = getUrlPreference("dyslexia") || getSharedPreference("circlewise-dyslexia");
+
+    if (motion === "true") document.documentElement.setAttribute("data-reduce-motion", "true");
+    else document.documentElement.removeAttribute("data-reduce-motion");
+    if (contrast === "true") document.documentElement.setAttribute("data-contrast", "high");
+    else document.documentElement.removeAttribute("data-contrast");
+    if (dyslexia === "true") document.documentElement.setAttribute("data-dyslexia", "true");
+    else document.documentElement.removeAttribute("data-dyslexia");
+}
+
+function syncSharedPreferences() {
+    try {
+        localStorage.setItem("circlewise-language", currentSettings.lang);
+        localStorage.setItem("circlewise-theme", currentSettings.theme);
+        const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
+        localStorage.setItem("circlewise-font-scale", scale);
+    } catch {
+        // Shared preferences are optional when storage is blocked.
+    }
+
+    syncPreferenceLinks();
+}
+
+function syncPreferenceLinks() {
+    const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
+    const contrast = document.documentElement.getAttribute("data-contrast") === "high" ? "true" : "false";
+    const motion = document.documentElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false";
+    const dyslexia = document.documentElement.getAttribute("data-dyslexia") === "true" ? "true" : "false";
+
+    try {
+        const currentUrl = new URL(window.location.href);
+        currentUrl.searchParams.set("theme", currentSettings.theme);
+        currentUrl.searchParams.set("font", scale);
+        currentUrl.searchParams.set("lang", currentSettings.lang);
+        currentUrl.searchParams.set("contrast", contrast);
+        currentUrl.searchParams.set("motion", motion);
+        currentUrl.searchParams.set("dyslexia", dyslexia);
+        window.history.replaceState(window.history.state, "", currentUrl.href);
+    } catch {
+        // Leave the current URL unchanged if the browser blocks history updates.
+    }
+
+    document.querySelectorAll("a[href]").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+
+        try {
+            const url = new URL(href, window.location.href);
+            const path = url.pathname.toLowerCase();
+            if (!path.includes(".html") && !path.endsWith("/")) return;
+            url.searchParams.set("theme", currentSettings.theme);
+            url.searchParams.set("font", scale);
+            url.searchParams.set("lang", currentSettings.lang);
+            url.searchParams.set("contrast", contrast);
+            url.searchParams.set("motion", motion);
+            url.searchParams.set("dyslexia", dyslexia);
+            link.href = url.href;
+        } catch {
+            // Leave unusual URLs unchanged.
+        }
+    });
+}
+
 function loadSettings() {
     const savedSettings = localStorage.getItem("cyberVaultSettings");
     if (savedSettings) {
@@ -398,6 +495,7 @@ function loadSettings() {
         }
     }
 
+    applySharedPreferences();
     normalizeSettings();
 
     selLang.value = currentSettings.lang;
@@ -424,6 +522,7 @@ function applySettings() {
     document.documentElement.classList.add(`text-size-${currentSettings.size}`);
     document.documentElement.setAttribute("data-theme", currentSettings.theme);
     document.documentElement.lang = currentSettings.lang === "zh" ? "zh-CN" : "en";
+    syncSharedPreferences();
 }
 
 function saveScore(newScore) {
@@ -751,5 +850,3 @@ function handleFailure() {
 }
 
 window.onload = initMenu;
-
-
