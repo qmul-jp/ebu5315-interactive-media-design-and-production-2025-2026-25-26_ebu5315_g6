@@ -17,67 +17,6 @@
   <a class="skip-link" href="#main-content" data-i18n="skip.link">Skip to main content</a>
 
   <header class="site-header">
-    <div class="utility-bar" aria-label="Accessibility and language tools">
-      <div class="container utility-bar__inner">
-        <p class="utility-bar__text" data-i18n="utility.text">
-          Accessible learning tools
-        </p>
-
-        <div class="utility-bar__controls">
-          <div class="control-group control-group--language" aria-label="Language switcher">
-            <span class="control-group__label" data-i18n="utility.language">Language</span>
-            <div class="control-group__buttons">
-              <button type="button" class="control-button is-active" data-language="en">
-                EN
-              </button>
-              <button type="button" class="control-button" data-language="zh">
-                中文
-              </button>
-            </div>
-          </div>
-
-          <div class="control-group control-group--font" aria-label="Font size controls">
-            <span class="control-group__label" data-i18n="utility.textSize">Text</span>
-            <div class="control-group__buttons">
-              <button
-                type="button"
-                class="control-button"
-                id="font-decrease"
-                aria-label="Decrease font size"
-              >
-                A-
-              </button>
-              <button
-                type="button"
-                class="control-button is-active"
-                id="font-reset"
-                aria-label="Default font size"
-              >
-                A
-              </button>
-              <button
-                type="button"
-                class="control-button"
-                id="font-increase"
-                aria-label="Increase font size"
-              >
-                A+
-              </button>
-            </div>
-          </div>
-
-          <div class="control-group control-group--theme">
-            <span class="control-group__label" data-i18n="utility.theme">Theme</span>
-            <div class="control-group__buttons">
-              <button type="button" class="control-button" id="theme-toggle" aria-pressed="false">
-                Dark Mode
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="main-header">
       <div class="container main-header__inner">
         <a href="index.html" class="site-brand" aria-label="CircleWise homepage">
@@ -121,9 +60,28 @@
         </nav>
 
         <div class="main-header__actions">
-          <a href="#ai-entry" class="button button--secondary" data-i18n="nav.aiHelp">
-            Try AI Help
-          </a>
+          <button type="button" class="header-icon-button" id="sound-toggle" aria-label="Toggle sound">
+            <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 14h3l4 4V6L8 10H5z"></path>
+              <path d="M16 9a5 5 0 0 1 0 6"></path>
+              <path d="M18.5 6.5a8.5 8.5 0 0 1 0 11"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="header-icon-button" id="theme-toggle" aria-pressed="false" aria-label="Dark Mode">
+            <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="header-icon-button" id="a11y-toggle" aria-label="Accessibility settings" aria-expanded="false">
+            <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="5" r="2.5"></circle>
+              <path d="M5 9.5h14"></path>
+              <path d="M12 9.5v5"></path>
+              <path d="M9 22l3-7 3 7"></path>
+            </svg>
+          </button>
 
           <button
             type="button"
@@ -131,9 +89,8 @@
             aria-label="Open menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
-            data-i18n="nav.menu"
           >
-            Menu
+            <span></span><span></span><span></span>
           </button>
         </div>
       </div>
@@ -151,6 +108,55 @@
       </nav>
     </div>
   </header>
+
+  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility settings">
+    <h2 class="a11y-panel__title" data-i18n="a11y.title">Accessibility</h2>
+    <div class="a11y-panel__group">
+      <span class="a11y-panel__label" data-i18n="utility.language">Language</span>
+      <div class="a11y-font-btns">
+        <button type="button" class="a11y-font-btn is-active" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" class="a11y-font-btn" data-language="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <span class="a11y-panel__label" data-i18n="utility.textSize">Text</span>
+      <div class="a11y-font-btns">
+        <button type="button" class="a11y-font-btn" id="font-decrease" aria-label="Decrease font size">A</button>
+        <button type="button" class="a11y-font-btn is-active" id="font-reset" aria-label="Default font size">A</button>
+        <button type="button" class="a11y-font-btn" id="font-increase" aria-label="Increase font size">A</button>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.contrast">High Contrast</span>
+        <label class="toggle">
+          <input type="checkbox" id="contrast-toggle">
+          <span class="toggle__track"></span>
+          <span class="toggle__thumb"></span>
+        </label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.motion">Reduce Motion</span>
+        <label class="toggle">
+          <input type="checkbox" id="motion-toggle">
+          <span class="toggle__track"></span>
+          <span class="toggle__thumb"></span>
+        </label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.dyslexia">Dyslexia-friendly Font</span>
+        <label class="toggle">
+          <input type="checkbox" id="dyslexia-toggle">
+          <span class="toggle__track"></span>
+          <span class="toggle__thumb"></span>
+        </label>
+      </div>
+    </div>
+  </aside>
 
   <main id="main-content">
     <div class="breadcrumb-wrapper">
@@ -211,6 +217,54 @@
             role="img"
             aria-label="A simplified circle geometry illustration showing a circle, a chord, and marked angles"
           >
+            <svg
+              class="hero-animation"
+              viewBox="0 0 880 560"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <pattern id="hero-grid" width="52" height="42" patternUnits="userSpaceOnUse">
+                  <path d="M52 0H0V42" class="hero-animation__grid-line" fill="none" stroke="#d9e0e8" stroke-width="1"></path>
+                </pattern>
+                <filter id="hero-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#7c3aed" flood-opacity="0.14"></feDropShadow>
+                </filter>
+              </defs>
+
+              <rect class="hero-animation__paper" x="0" y="0" width="880" height="560" rx="44" fill="#ffffff"></rect>
+              <rect class="hero-animation__grid hero-animation__grid--top" x="0" y="0" width="880" height="78"></rect>
+              <rect class="hero-animation__grid hero-animation__grid--bottom" x="0" y="482" width="880" height="78"></rect>
+              <path class="hero-animation__divider" d="M0 78H880" fill="none" stroke="#d9e0e8" stroke-width="2"></path>
+              <path class="hero-animation__divider" d="M0 482H880" fill="none" stroke="#d9e0e8" stroke-width="2"></path>
+
+              <circle class="hero-animation__outer hero-animation__outer--one" cx="120" cy="205" r="34" fill="none" stroke="#18824b" stroke-width="4"></circle>
+              <circle class="hero-animation__outer hero-animation__outer--two" cx="760" cy="214" r="28" fill="none" stroke="#e0a51a" stroke-width="4"></circle>
+              <circle class="hero-animation__outer hero-animation__outer--three" cx="110" cy="388" r="22" fill="none" stroke="#e0a51a" stroke-width="4"></circle>
+              <circle class="hero-animation__outer hero-animation__outer--four" cx="792" cy="386" r="42" fill="none" stroke="#2563d8" stroke-width="4"></circle>
+
+              <g class="hero-animation__geometry" filter="url(#hero-soft-shadow)">
+                <circle class="hero-animation__draw hero-animation__draw--circle" cx="440" cy="300" r="188" pathLength="1" fill="none" stroke="#2563d8" stroke-width="6"></circle>
+
+                <path class="hero-animation__draw hero-animation__draw--triangle" d="M286 412L478 116L624 386L286 412" pathLength="1" fill="none" stroke="#18824b" stroke-width="6"></path>
+                <path class="hero-animation__draw hero-animation__draw--chord" d="M286 412L624 386" pathLength="1" fill="none" stroke="#2563d8" stroke-width="6"></path>
+
+                <path class="hero-animation__draw hero-animation__draw--radius" d="M440 300L286 412" pathLength="1" fill="none" stroke="#e0a51a" stroke-width="5"></path>
+                <path class="hero-animation__draw hero-animation__draw--radius" d="M440 300L624 386" pathLength="1" fill="none" stroke="#e0a51a" stroke-width="5"></path>
+                <path class="hero-animation__draw hero-animation__draw--arc" d="M382 360Q438 414 498 354" pathLength="1" fill="none" stroke="#e0a51a" stroke-width="5"></path>
+                <path class="hero-animation__draw hero-animation__draw--arc" d="M430 154Q465 202 506 150" pathLength="1" fill="none" stroke="#18824b" stroke-width="5"></path>
+
+                <circle class="hero-animation__dot hero-animation__dot--blue" cx="286" cy="412" r="7" fill="#2563d8"></circle>
+                <circle class="hero-animation__dot hero-animation__dot--blue" cx="624" cy="386" r="7" fill="#2563d8"></circle>
+                <circle class="hero-animation__dot hero-animation__dot--green" cx="478" cy="116" r="7" fill="#18824b"></circle>
+                <circle class="hero-animation__dot hero-animation__dot--blue" cx="440" cy="300" r="8" fill="#2563d8"></circle>
+
+                <text class="hero-animation__label" x="310" y="404" fill="#0f1720">A</text>
+                <text class="hero-animation__label" x="642" y="378" fill="#0f1720">B</text>
+                <text class="hero-animation__label" x="500" y="103" fill="#0f1720">C</text>
+                <text class="hero-animation__label hero-animation__label--center" x="456" y="286" fill="#0f1720">O</text>
+              </g>
+            </svg>
             <div class="theme-visual theme-visual--hero" aria-hidden="true">
               <img
                 class="theme-visual__image theme-visual__image--light"
