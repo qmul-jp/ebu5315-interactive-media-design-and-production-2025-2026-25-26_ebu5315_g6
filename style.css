@@ -380,6 +380,17 @@ color: var(--color-primary);
 color: var(--color-primary-hover);
 }
 
+.rule-card__toggle {
+padding: 0;
+background: transparent;
+border: 0;
+justify-self: start;
+}
+
+.rule-card__details {
+margin-top: var(--space-1);
+}
+
 /* =========================================================
 4. SKIP LINK
 ========================================================= */
@@ -2104,6 +2115,15 @@ transition: color var(--transition-fast), background var(--transition-fast);
 color: var(--color-heading);
 background: rgba(124, 58, 237, 0.1);
 border-color: transparent;
+}
+
+#sound-toggle[aria-pressed="true"] {
+color: var(--color-heading);
+background: rgba(124, 58, 237, 0.16);
+}
+
+body.dark-mode #sound-toggle[aria-pressed="true"] {
+background: rgba(192, 132, 252, 0.2);
 }
 
 .header-icon {

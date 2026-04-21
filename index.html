@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="A GCSE-friendly homepage for learning circle-related geometry through clear explanations, visual examples, and guided support."
+    content="A GCSE-friendly homepage for circle geometry with clear explanations, visual revision, and accessible study support."
   />
   <meta name="theme-color" content="#ffffff" />
   <title>CircleWise | GCSE Circle Geometry</title>
@@ -19,12 +19,12 @@
   <header class="site-header">
     <div class="main-header">
       <div class="container main-header__inner">
-        <a href="index.html" class="site-brand" aria-label="CircleWise homepage">
+        <a href="index.html" class="site-brand" aria-label="CircleWise home">
           <span class="site-brand__mark" aria-hidden="true">◯</span>
           <span class="site-brand__text" data-i18n="brand.name">CircleWise</span>
         </a>
 
-        <nav class="site-nav" aria-label="Main navigation">
+        <nav class="site-nav" aria-label="Primary navigation">
           <ul class="site-nav__list">
             <li class="site-nav__item">
               <a
@@ -60,7 +60,7 @@
         </nav>
 
         <div class="main-header__actions">
-          <button type="button" class="header-icon-button" id="sound-toggle" aria-label="Toggle sound">
+          <button type="button" class="header-icon-button" id="sound-toggle" aria-label="Turn on audio assist" aria-pressed="false">
             <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 14h3l4 4V6L8 10H5z"></path>
               <path d="M16 9a5 5 0 0 1 0 6"></path>
@@ -74,7 +74,7 @@
             </svg>
           </button>
 
-          <button type="button" class="header-icon-button" id="a11y-toggle" aria-label="Accessibility settings" aria-expanded="false">
+          <button type="button" class="header-icon-button" id="a11y-toggle" aria-label="Accessibility and reading preferences" aria-expanded="false">
             <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="5" r="2.5"></circle>
               <path d="M5 9.5h14"></path>
@@ -86,7 +86,7 @@
           <button
             type="button"
             class="menu-toggle"
-            aria-label="Open menu"
+            aria-label="Open navigation menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
           >
@@ -95,7 +95,7 @@
         </div>
       </div>
 
-      <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation menu" hidden>
         <div class="container">
           <ul class="mobile-nav__list">
             <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
@@ -109,7 +109,7 @@
     </div>
   </header>
 
-  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility settings">
+  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility and reading preferences">
     <h2 class="a11y-panel__title" data-i18n="a11y.title">Accessibility</h2>
     <div class="a11y-panel__group">
       <span class="a11y-panel__label" data-i18n="utility.language">Language</span>
@@ -121,9 +121,9 @@
     <div class="a11y-panel__group">
       <span class="a11y-panel__label" data-i18n="utility.textSize">Text</span>
       <div class="a11y-font-btns">
-        <button type="button" class="a11y-font-btn" id="font-decrease" aria-label="Decrease font size">A</button>
-        <button type="button" class="a11y-font-btn is-active" id="font-reset" aria-label="Default font size">A</button>
-        <button type="button" class="a11y-font-btn" id="font-increase" aria-label="Increase font size">A</button>
+        <button type="button" class="a11y-font-btn" id="font-decrease" aria-label="Decrease text size">A</button>
+        <button type="button" class="a11y-font-btn is-active" id="font-reset" aria-label="Reset text size">A</button>
+        <button type="button" class="a11y-font-btn" id="font-increase" aria-label="Increase text size">A</button>
       </div>
     </div>
     <div class="a11y-panel__group">
@@ -161,7 +161,7 @@
   <main id="main-content">
     <div class="breadcrumb-wrapper">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb trail">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item">
               <a href="index.html" class="breadcrumb__link" data-i18n="breadcrumb.home">Home</a>
@@ -204,7 +204,7 @@
             </a>
           </div>
 
-          <ul class="hero__highlights" aria-label="Key features">
+          <ul class="hero__highlights" aria-label="Homepage highlights">
             <li data-i18n="hero.highlight1">Visual explanations</li>
             <li data-i18n="hero.highlight2">GCSE-friendly content</li>
             <li data-i18n="hero.highlight3">Responsive design</li>
@@ -215,7 +215,7 @@
           <div
             class="hero__diagram"
             role="img"
-            aria-label="A simplified circle geometry illustration showing a circle, a chord, and marked angles"
+            aria-label="Illustration of a circle with a chord, radii, and marked angles"
           >
             <svg
               class="hero-animation"
@@ -287,7 +287,7 @@
             </div>
           </div>
           <figcaption class="hero__caption" data-i18n="hero.caption">
-            Simple visuals can help you recognise circle rules faster.
+            Clear visuals can help you recognise circle rules more quickly.
           </figcaption>
         </figure>
       </div>
@@ -303,7 +303,7 @@
             Continue with Game or Quiz
           </h2>
           <p class="section-header__description" data-i18n="activity.description">
-            Move from learning the rules to applying them through interactive practice.
+            Move from learning the rules to applying them through interactive practice and revision.
           </p>
         </div>
 
@@ -351,13 +351,13 @@
           </p>
         </div>
 
-        <div id="review-slides" class="slideshow" aria-label="Circle geometry slideshow">
+        <div id="review-slides" class="slideshow" aria-label="Circle geometry learning slideshow">
           <div class="slideshow__track">
-            <article class="slide is-active" aria-label="Slide 1">
+            <article class="slide is-active" aria-label="Slide 1: Parts of a circle">
               <div
                 class="slide__visual theme-visual theme-visual--slide"
                 role="img"
-                aria-label="A diagram showing the parts of a circle"
+                aria-label="Diagram showing the centre, radius, diameter, chord, arc, and tangent"
               >
                 <img
                   class="theme-visual__image theme-visual__image--light"
@@ -386,11 +386,11 @@
               </div>
             </article>
 
-            <article class="slide" aria-label="Slide 2">
+            <article class="slide" aria-label="Slide 2: Angle patterns">
               <div
                 class="slide__visual theme-visual theme-visual--slide"
                 role="img"
-                aria-label="A diagram showing angles in circle geometry"
+                aria-label="Diagram comparing angles at the centre and at the circumference"
               >
                 <img
                   class="theme-visual__image theme-visual__image--light"
@@ -419,11 +419,11 @@
               </div>
             </article>
 
-            <article class="slide" aria-label="Slide 3">
+            <article class="slide" aria-label="Slide 3: Quick revision tip">
               <div
                 class="slide__visual theme-visual theme-visual--slide"
                 role="img"
-                aria-label="A diagram showing a quick revision summary"
+                aria-label="Diagram summarising key checks for circle geometry revision"
               >
                 <img
                   class="theme-visual__image theme-visual__image--light"
@@ -453,10 +453,10 @@
             </article>
           </div>
 
-          <div class="slideshow__indicators" aria-label="Slide indicators">
-            <button type="button" class="slideshow__dot is-active" aria-label="Go to slide 1"></button>
-            <button type="button" class="slideshow__dot" aria-label="Go to slide 2"></button>
-            <button type="button" class="slideshow__dot" aria-label="Go to slide 3"></button>
+          <div class="slideshow__indicators" aria-label="Slideshow controls">
+            <button type="button" class="slideshow__dot is-active" aria-label="Show slide 1: Parts of a circle"></button>
+            <button type="button" class="slideshow__dot" aria-label="Show slide 2: Angle patterns"></button>
+            <button type="button" class="slideshow__dot" aria-label="Show slide 3: Quick revision tip"></button>
           </div>
         </div>
       </div>
@@ -477,11 +477,11 @@
         </div>
 
         <div class="card-grid card-grid--rules">
-          <article class="rule-card">
+          <article class="rule-card" data-rule-card="centre">
             <div
               class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
-              aria-label="A simple geometry placeholder for angle at the centre"
+              aria-label="Diagram of the angle at the centre rule"
             >
               <img
                 class="theme-visual__image theme-visual__image--light"
@@ -502,18 +502,40 @@
                 decoding="async"
               />
             </div>
-            <h3 class="rule-card__title" data-i18n="rules.card1.title">Angle at the Centre</h3>
+            <h3 id="rule-card-title-centre" class="rule-card__title" data-i18n="rules.card1.title">Angle at the Centre</h3>
             <p class="rule-card__text" data-i18n="rules.card1.text">
               The angle at the centre is twice the angle at the circumference on the same arc.
             </p>
-            <a href="#ai-entry" class="text-link" data-i18n="rules.learnMore">Learn More</a>
+            <button
+              type="button"
+              class="text-link rule-card__toggle"
+              data-rule-toggle
+              aria-expanded="false"
+              aria-controls="rule-details-centre"
+            >
+              <span class="rule-card__toggle-label" data-i18n="rules.learnMore">Learn More</span>
+            </button>
+            <div
+              id="rule-details-centre"
+              class="rule-card__details ai-panel__response"
+              data-rule-details
+              role="region"
+              aria-labelledby="rule-card-title-centre"
+              hidden
+            >
+              <ul class="ai-panel__example-list">
+                <li data-i18n="rules.card1.detail1">Spot this when two angles stand on the same arc and one is at the centre.</li>
+                <li data-i18n="rules.card1.detail2">It helps you switch quickly between a centre angle and a circumference angle.</li>
+                <li data-i18n="rules.card1.detail3">If you know one angle already, try doubling or halving it before doing anything else.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="rule-card">
+          <article class="rule-card" data-rule-card="semicircle">
             <div
               class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
-              aria-label="A simple geometry placeholder for angle in a semicircle"
+              aria-label="Diagram of the angle in a semicircle rule"
             >
               <img
                 class="theme-visual__image theme-visual__image--light"
@@ -534,18 +556,40 @@
                 decoding="async"
               />
             </div>
-            <h3 class="rule-card__title" data-i18n="rules.card2.title">Angle in a Semicircle</h3>
+            <h3 id="rule-card-title-semicircle" class="rule-card__title" data-i18n="rules.card2.title">Angle in a Semicircle</h3>
             <p class="rule-card__text" data-i18n="rules.card2.text">
               The angle in a semicircle is always 90 degrees.
             </p>
-            <a href="#ai-entry" class="text-link" data-i18n="rules.learnMore">Learn More</a>
+            <button
+              type="button"
+              class="text-link rule-card__toggle"
+              data-rule-toggle
+              aria-expanded="false"
+              aria-controls="rule-details-semicircle"
+            >
+              <span class="rule-card__toggle-label" data-i18n="rules.learnMore">Learn More</span>
+            </button>
+            <div
+              id="rule-details-semicircle"
+              class="rule-card__details ai-panel__response"
+              data-rule-details
+              role="region"
+              aria-labelledby="rule-card-title-semicircle"
+              hidden
+            >
+              <ul class="ai-panel__example-list">
+                <li data-i18n="rules.card2.detail1">Check this early if a triangle is drawn inside a semicircle or you can see a diameter.</li>
+                <li data-i18n="rules.card2.detail2">The angle opposite the diameter is always 90 degrees.</li>
+                <li data-i18n="rules.card2.detail3">It is a quick way to find missing angles and spot a right-angled triangle.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="rule-card">
+          <article class="rule-card" data-rule-card="segment">
             <div
               class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
-              aria-label="A simple geometry placeholder for same segment theorem"
+              aria-label="Diagram of the same segment theorem"
             >
               <img
                 class="theme-visual__image theme-visual__image--light"
@@ -566,18 +610,40 @@
                 decoding="async"
               />
             </div>
-            <h3 class="rule-card__title" data-i18n="rules.card3.title">Same Segment Theorem</h3>
+            <h3 id="rule-card-title-segment" class="rule-card__title" data-i18n="rules.card3.title">Same Segment Theorem</h3>
             <p class="rule-card__text" data-i18n="rules.card3.text">
               Angles in the same segment are equal.
             </p>
-            <a href="#ai-entry" class="text-link" data-i18n="rules.learnMore">Learn More</a>
+            <button
+              type="button"
+              class="text-link rule-card__toggle"
+              data-rule-toggle
+              aria-expanded="false"
+              aria-controls="rule-details-segment"
+            >
+              <span class="rule-card__toggle-label" data-i18n="rules.learnMore">Learn More</span>
+            </button>
+            <div
+              id="rule-details-segment"
+              class="rule-card__details ai-panel__response"
+              data-rule-details
+              role="region"
+              aria-labelledby="rule-card-title-segment"
+              hidden
+            >
+              <ul class="ai-panel__example-list">
+                <li data-i18n="rules.card3.detail1">Use this when two angles stand on the same chord or arc from different points on the circle.</li>
+                <li data-i18n="rules.card3.detail2">If the two angles are looking at the same curved section, they are often equal.</li>
+                <li data-i18n="rules.card3.detail3">This usually helps you justify equal angles before solving the rest of the diagram.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="rule-card">
+          <article class="rule-card" data-rule-card="tangent">
             <div
               class="rule-card__visual theme-visual theme-visual--rule"
               role="img"
-              aria-label="A simple geometry placeholder for tangent and radius"
+              aria-label="Diagram of the tangent and radius rule"
             >
               <img
                 class="theme-visual__image theme-visual__image--light"
@@ -598,11 +664,33 @@
                 decoding="async"
               />
             </div>
-            <h3 class="rule-card__title" data-i18n="rules.card4.title">Tangent and Radius</h3>
+            <h3 id="rule-card-title-tangent" class="rule-card__title" data-i18n="rules.card4.title">Tangent and Radius</h3>
             <p class="rule-card__text" data-i18n="rules.card4.text">
               A tangent is perpendicular to the radius at the point of contact.
             </p>
-            <a href="#ai-entry" class="text-link" data-i18n="rules.learnMore">Learn More</a>
+            <button
+              type="button"
+              class="text-link rule-card__toggle"
+              data-rule-toggle
+              aria-expanded="false"
+              aria-controls="rule-details-tangent"
+            >
+              <span class="rule-card__toggle-label" data-i18n="rules.learnMore">Learn More</span>
+            </button>
+            <div
+              id="rule-details-tangent"
+              class="rule-card__details ai-panel__response"
+              data-rule-details
+              role="region"
+              aria-labelledby="rule-card-title-tangent"
+              hidden
+            >
+              <ul class="ai-panel__example-list">
+                <li data-i18n="rules.card4.detail1">Look for a tangent touching the circle at exactly one point and a radius drawn to that point.</li>
+                <li data-i18n="rules.card4.detail2">At the point of contact, the tangent and the radius make a right angle.</li>
+                <li data-i18n="rules.card4.detail3">This often helps you mark a 90-degree angle and build a right-angled triangle.</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
@@ -618,7 +706,7 @@
             Why Use This Website?
           </h2>
           <p class="section-header__description" data-i18n="usp.description">
-            Built to make circle geometry easier to see, understand, and revise.
+            Designed to make circle geometry easier to see, understand, and revise with confidence.
           </p>
         </div>
 
@@ -660,18 +748,18 @@
             Ask for a Quick Hint
           </h2>
           <p class="section-header__description" data-i18n="ai.description">
-            Use the AI entry point to begin with a simple question about circle rules.
+            Use this quick-help entry point to get started with a circle rule, key idea, or revision question.
           </p>
         </div>
 
-        <div class="ai-panel" aria-label="AI help panel">
+        <div class="ai-panel" aria-label="Quick AI help panel">
           <p class="ai-panel__welcome" data-i18n="ai.welcome">
-            Hi! I can help you start with a circle rule or revision question.
+            Hi! I can help you get started with a circle rule, a key idea, or a quick revision question.
           </p>
 
           <form class="ai-panel__form" action="#" method="get">
             <label for="ai-question" class="ai-panel__label" data-i18n="ai.label">
-              Ask a question
+              Ask a study question
             </label>
             <div class="ai-panel__input-row">
               <input
@@ -679,7 +767,7 @@
                 id="ai-question"
                 name="ai-question"
                 class="ai-panel__input"
-                placeholder="Ask about a circle rule..."
+                placeholder="Ask about a circle rule or revision point..."
                 data-i18n-placeholder="ai.placeholder"
                 autocomplete="off"
               />
@@ -690,7 +778,7 @@
           </form>
 
           <div class="ai-panel__examples">
-            <p class="ai-panel__examples-title" data-i18n="ai.exampleTitle">Try asking:</p>
+            <p class="ai-panel__examples-title" data-i18n="ai.exampleTitle">Try one of these questions:</p>
             <ul class="ai-panel__example-list">
               <li data-i18n="ai.example1">What is the angle in a semicircle?</li>
               <li data-i18n="ai.example2">How do I spot the same segment theorem?</li>
@@ -699,9 +787,9 @@
           </div>
 
           <div class="ai-panel__response" aria-live="polite" aria-atomic="true">
-            <h3 class="ai-panel__response-title" data-i18n="ai.responseTitle">Sample response</h3>
+            <h3 class="ai-panel__response-title" data-i18n="ai.responseTitle">Quick hint</h3>
             <p class="ai-panel__response-text" data-i18n="ai.responseText">
-              A good place to begin is the angle in a semicircle rule. If a triangle is drawn inside a semicircle, the angle opposite the diameter is 90 degrees.
+              A good place to begin is the angle in a semicircle rule. If a triangle is drawn inside a semicircle, the angle opposite the diameter is always 90 degrees.
             </p>
           </div>
         </div>
@@ -718,7 +806,7 @@
             Contact Us
           </h2>
           <p class="section-header__description" data-i18n="contact.description">
-            Send a message if you need help with the homepage, learning path, or general study support.
+            Send a message if you need help with the homepage, where to revise next, or general study support.
           </p>
         </div>
 
@@ -734,7 +822,7 @@
             >
               <fieldset class="contact-form__fieldset">
                 <legend class="contact-form__legend" data-i18n="contact.legend">
-                  Student enquiry form
+                  Support form
                 </legend>
 
                 <div class="form-field">
@@ -768,14 +856,14 @@
                     id="message"
                     name="message"
                     rows="6"
-                    placeholder="Write your question here..."
+                    placeholder="Write your message here..."
                     data-i18n-placeholder="contact.messagePlaceholder"
                   ></textarea>
                 </div>
               </fieldset>
 
               <p class="contact-form__note" data-i18n="contact.note">
-                We only use your message to respond to your enquiry.
+                We only use the details you enter here to review your enquiry on this homepage.
               </p>
 
               <button type="submit" class="button button--primary" data-i18n="contact.button">
@@ -784,12 +872,12 @@
             </form>
           </div>
 
-          <aside class="contact-support" aria-label="Support information">
+          <aside class="contact-support" aria-label="Contact support guidance">
             <h3 class="contact-support__title" data-i18n="contact.supportTitle">
-              Before you send a message
+              Before you get in touch
             </h3>
             <p class="contact-support__text" data-i18n="contact.supportText">
-              You can also try the AI help section above for a quick explanation of a circle rule.
+              You can also try the AI help section above for a quick starting hint before sending a message.
             </p>
             <a href="#ai-entry" class="button button--secondary" data-i18n="contact.supportButton">
               Go to AI Help
@@ -804,13 +892,13 @@
         <article class="sponsored-banner">
           <div class="sponsored-banner__content">
             <p class="sponsored-banner__label" data-i18n="sponsored.label">
-              Sponsored Learning Resource
+              Featured Learning Resource
             </p>
             <h2 id="sponsored-title" class="sponsored-banner__title" data-i18n="sponsored.title">
               Extra Circle Revision Pack
             </h2>
             <p class="sponsored-banner__text" data-i18n="sponsored.text">
-              Explore an extra practice pack with revision questions, quick checks, and printable worksheets.
+              Explore an extra revision pack with practice questions, quick checks, and worksheet-style activities.
             </p>
             <a href="#media" class="button button--primary" data-i18n="sponsored.button">
               View Resource
@@ -821,7 +909,7 @@
             <div
               class="theme-visual theme-visual--sponsored"
               role="img"
-              aria-label="A sponsored revision pack with circle geometry practice cards"
+              aria-label="Preview of a circle geometry revision pack with practice cards and worksheets"
             >
               <img
                 class="theme-visual__image theme-visual__image--light"
@@ -856,11 +944,11 @@
           <span data-i18n="brand.name">CircleWise</span>
         </a>
         <p class="site-footer__description" data-i18n="footer.description">
-          A simple GCSE circle geometry learning homepage with visual support and guided tools.
+          A GCSE circle geometry learning homepage with visual revision support, guided tools, and accessible study features.
         </p>
       </div>
 
-      <nav class="site-footer__nav" aria-label="Footer links">
+      <nav class="site-footer__nav" aria-label="Footer navigation">
         <h2 class="site-footer__heading" data-i18n="footer.quickLinks">Quick Links</h2>
         <ul class="site-footer__list">
           <li><a href="index.html" data-i18n="footer.home">Home</a></li>
@@ -875,10 +963,10 @@
       <div class="site-footer__support">
         <h2 class="site-footer__heading" data-i18n="footer.support">Support</h2>
         <p data-i18n="footer.languageSupport">
-          English and Chinese support planned for this homepage.
+          English and Chinese options are included across the homepage interface.
         </p>
         <p data-i18n="footer.accessibility">
-          Font size controls and dark mode are included for accessible use.
+          Font controls, contrast options, and dark mode support more accessible use.
         </p>
       </div>
     </div>
