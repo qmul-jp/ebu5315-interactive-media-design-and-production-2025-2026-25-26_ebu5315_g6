@@ -1,5 +1,20 @@
 const quizTranslations = {
   en: {
+    'common.brandName': 'CircleWise',
+    'common.skip': 'Skip to main content',
+    'common.brandAria': 'CircleWise homepage',
+    'common.navMain': 'Main navigation',
+    'common.a11yTools': 'Accessibility tools',
+    'common.a11ySettings': 'Accessibility settings',
+    'common.breadcrumbAria': 'Breadcrumb',
+    'common.decreaseText': 'Decrease text size',
+    'common.resetText': 'Reset text size',
+    'common.increaseText': 'Increase text size',
+    'common.toggleSound': 'Toggle sound',
+    'common.unmuteSounds': 'Unmute sounds',
+    'common.muteSounds': 'Mute sounds',
+    'common.switchToLight': 'Switch to light mode',
+    'common.switchToDark': 'Switch to dark mode',
     'nav.home': 'Home',
     'nav.learn': 'Learn',
     'nav.game': 'Game',
@@ -17,6 +32,8 @@ const quizTranslations = {
     'breadcrumb.quiz': 'Quiz',
     'breadcrumb.playing': 'Playing',
     'quiz.title': 'Quiz',
+    'quiz.pageTitle': 'CircleWise | Quiz',
+    'quiz.metaDescription': 'Level-based GCSE circle geometry quiz with practice and mock test modes.',
     'quiz.intro': 'Choose your level, question count, and mode before starting a circle geometry mock test.',
     'quiz.difficulty': 'Difficulty',
     'quiz.level1': 'Level 1',
@@ -30,6 +47,8 @@ const quizTranslations = {
     'quiz.start': 'Start Quiz',
     'quiz.aiSoon': 'Stay tuned!',
     'play.timeLeft': 'Time Left',
+    'play.pageTitle': 'CircleWise | Quiz Play',
+    'play.metaDescription': 'Interactive GCSE circle geometry quiz play page with timed questions and feedback.',
     'play.quit': 'Quit',
     'play.loading': 'Loading question...',
     'play.last': 'Last',
@@ -42,6 +61,9 @@ const quizTranslations = {
     'play.chooseLevel': 'Please go back and choose another level.',
     'play.emptyBank': 'Question bank is empty.',
     'play.mode': 'Mode',
+    'play.questionPrefix': 'No.',
+    'play.diagramFor': 'Diagram for',
+    'play.optionalQuestionImage': 'Optional question image',
     'play.level': 'Selected level',
     'play.questionId': 'Question ID',
     'play.selectFirst': 'Please select an answer first.',
@@ -50,6 +72,21 @@ const quizTranslations = {
     'play.correctAnswer': 'Correct answer'
   },
   zh: {
+    'common.brandName': 'CircleWise',
+    'common.skip': '跳到主要内容',
+    'common.brandAria': 'CircleWise 首页',
+    'common.navMain': '主导航',
+    'common.a11yTools': '无障碍工具',
+    'common.a11ySettings': '辅助功能设置',
+    'common.breadcrumbAria': '面包屑导航',
+    'common.decreaseText': '减小字号',
+    'common.resetText': '重置字号',
+    'common.increaseText': '增大字号',
+    'common.toggleSound': '切换声音',
+    'common.unmuteSounds': '取消静音',
+    'common.muteSounds': '静音',
+    'common.switchToLight': '切换到浅色模式',
+    'common.switchToDark': '切换到深色模式',
     'nav.home': '首页',
     'nav.learn': '学习',
     'nav.game': '游戏',
@@ -67,6 +104,8 @@ const quizTranslations = {
     'breadcrumb.quiz': '测验',
     'breadcrumb.playing': '答题中',
     'quiz.title': '测验',
+    'quiz.pageTitle': 'CircleWise | 测验',
+    'quiz.metaDescription': '按难度分级的圆几何测验，支持练习和模拟测试模式。',
     'quiz.intro': '选择难度、题目数量和模式，然后开始圆几何模拟测验。',
     'quiz.difficulty': '难度',
     'quiz.level1': '第 1 级',
@@ -80,6 +119,8 @@ const quizTranslations = {
     'quiz.start': '开始测验',
     'quiz.aiSoon': '敬请期待！',
     'play.timeLeft': '剩余时间',
+    'play.pageTitle': 'CircleWise | 答题',
+    'play.metaDescription': '互动式圆几何答题页面，包含计时、反馈与解析。',
     'play.quit': '退出',
     'play.loading': '题目加载中...',
     'play.last': '上一题',
@@ -92,6 +133,9 @@ const quizTranslations = {
     'play.chooseLevel': '请返回并选择其他级别。',
     'play.emptyBank': '题库为空。',
     'play.mode': '模式',
+    'play.questionPrefix': '第',
+    'play.diagramFor': '题图',
+    'play.optionalQuestionImage': '可选题目图片',
     'play.level': '已选级别',
     'play.questionId': '题目编号',
     'play.selectFirst': '请先选择一个答案。',
@@ -202,10 +246,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateSoundIcon() {
     if (!soundToggle) return;
+    const soundLabel = soundMuted
+      ? window.getQuizText('common.unmuteSounds', 'Unmute sounds')
+      : window.getQuizText('common.muteSounds', 'Mute sounds');
     soundToggle.innerHTML = soundMuted ? navIconMarkup.soundOff : navIconMarkup.soundOn;
     soundToggle.setAttribute('aria-pressed', String(soundMuted));
-    soundToggle.setAttribute('aria-label', soundMuted ? 'Unmute sounds' : 'Mute sounds');
-    soundToggle.setAttribute('title', soundMuted ? 'Unmute sounds' : 'Mute sounds');
+    soundToggle.setAttribute('aria-label', soundLabel);
+    soundToggle.setAttribute('title', soundLabel);
   }
 
   if (soundToggle) {
@@ -339,7 +386,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const isDark = nextTheme === 'dark';
       button.innerHTML = isDark ? navIconMarkup.sun : navIconMarkup.moon;
       button.setAttribute('aria-pressed', String(isDark));
-      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute(
+        'aria-label',
+        isDark
+          ? window.getQuizText('common.switchToLight', 'Switch to light mode')
+          : window.getQuizText('common.switchToDark', 'Switch to dark mode')
+      );
       button.setAttribute('title', isDark ? window.getQuizText('tools.light') : window.getQuizText('tools.dark'));
     });
 
@@ -412,12 +464,37 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+      const key = element.getAttribute('data-i18n-aria-label');
+      const text = quizTranslations[safeLanguage]?.[key] || quizTranslations.en[key];
+      if (text) {
+        element.setAttribute('aria-label', text);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+      const key = element.getAttribute('data-i18n-title');
+      const text = quizTranslations[safeLanguage]?.[key] || quizTranslations.en[key];
+      if (text) {
+        element.setAttribute('title', text);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-content]').forEach((element) => {
+      const key = element.getAttribute('data-i18n-content');
+      const text = quizTranslations[safeLanguage]?.[key] || quizTranslations.en[key];
+      if (text) {
+        element.setAttribute('content', text);
+      }
+    });
+
     languageButtons.forEach((button) => {
       const isActive = button.getAttribute('data-language') === safeLanguage;
       button.classList.toggle('is-active', isActive);
       button.setAttribute('aria-pressed', String(isActive));
     });
 
+    updateSoundIcon();
     const currentTheme = root.getAttribute('data-quiz-theme') || 'light';
     applyTheme(currentTheme);
     syncPreferenceLinks();
