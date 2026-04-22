@@ -6,6 +6,7 @@ var storageKeys = {
   fontScale: "circlewise-font-scale",
   language: "circlewise-language",
   contrast: "circlewise-contrast",
+  colorBlind: "circlewise-color-blind",
   motion: "circlewise-reduce-motion",
   dyslexia: "circlewise-dyslexia",
   audioAssist: "circlewise-audio-assist"
@@ -90,6 +91,8 @@ function mergeDescribedBy(element, id) {
 }
 
 function applyInlineFeedbackStyles(element, type, isSummary) {
+  var isColorBlindMode = rootElement && rootElement.getAttribute("data-colorblind") === "true";
+
   if (!element) {
     return;
   }
@@ -102,11 +105,25 @@ function applyInlineFeedbackStyles(element, type, isSummary) {
   element.style.padding = isSummary ? "0.75rem 0.9rem" : "0";
   element.style.borderRadius = isSummary ? "0.6rem" : "0";
   element.style.border = isSummary ? "1px solid" : "0";
+  element.style.borderLeft = "";
+  element.style.backgroundImage = "";
+  element.style.fontWeight = "";
   element.style.backgroundColor = isSummary
     ? (type === "error" ? "rgba(176, 0, 32, 0.08)" : "rgba(20, 108, 46, 0.08)")
     : "transparent";
   element.style.color = type === "error" ? "#b00020" : "#146c2e";
   element.style.borderColor = type === "error" ? "rgba(176, 0, 32, 0.25)" : "rgba(20, 108, 46, 0.25)";
+
+  if (isColorBlindMode) {
+    element.style.fontWeight = isSummary ? "700" : "600";
+
+    if (isSummary) {
+      element.style.border = "2px solid";
+      element.style.borderLeft = type === "error" ? "0.4rem double currentColor" : "0.4rem dashed currentColor";
+      element.style.backgroundImage =
+        "repeating-linear-gradient(135deg, rgba(15, 23, 32, 0.04) 0 8px, transparent 8px 16px)";
+    }
+  }
 }
 
 function clearInlineFeedbackStyles(element) {
@@ -122,9 +139,12 @@ function clearInlineFeedbackStyles(element) {
   element.style.padding = "";
   element.style.borderRadius = "";
   element.style.border = "";
+  element.style.borderLeft = "";
   element.style.backgroundColor = "";
+  element.style.backgroundImage = "";
   element.style.color = "";
   element.style.borderColor = "";
+  element.style.fontWeight = "";
 }
 
 function ensureMessageElement(options) {
@@ -284,7 +304,7 @@ var translations = {
 
     "contact.eyebrow": "Support",
     "contact.title": "Contact Us",
-    "contact.description": "Send a message if you need help with the homepage, where to revise next, or general study support.",
+    "contact.description": "Fill in this form to prepare a support message and check your details locally in the browser.",
     "contact.legend": "Support form",
     "contact.nameLabel": "Name",
     "contact.emailLabel": "Email",
@@ -292,8 +312,8 @@ var translations = {
     "contact.namePlaceholder": "Your name",
     "contact.emailPlaceholder": "your@email.com",
     "contact.messagePlaceholder": "Write your message here...",
-    "contact.note": "We only use the details you enter here to review your enquiry on this homepage.",
-    "contact.button": "Send Message",
+    "contact.note": "This homepage checks your details in the browser only. It does not send or store your message.",
+    "contact.button": "Check Message",
     "contact.supportTitle": "Before you get in touch",
     "contact.supportText": "You can also try the AI help section above for a quick starting hint before sending a message.",
     "contact.supportButton": "Go to AI Help",
@@ -302,7 +322,7 @@ var translations = {
     "contact.error.emailInvalid": "Please enter a valid email address.",
     "contact.error.messageRequired": "Please enter your message.",
     "contact.error.summary": "Please review the highlighted fields and try again.",
-    "contact.success": "Thanks for your message. Your details have been checked and your note is ready to be reviewed.",
+    "contact.success": "Your details look complete and your message is ready to share manually.",
 
     "sponsored.label": "Featured Learning Resource",
     "sponsored.title": "Extra Circle Revision Pack",
@@ -468,7 +488,7 @@ var translations = {
 
     "contact.eyebrow": "支持",
     "contact.title": "联系我们",
-    "contact.description": "如果你在首页使用、下一步复习方向或一般学习支持方面需要帮助，可以发送消息给我们。",
+    "contact.description": "填写这个表单即可在浏览器本地整理一条支持留言，并检查你填写的信息。",
     "contact.legend": "支持表单",
     "contact.nameLabel": "姓名",
     "contact.emailLabel": "邮箱",
@@ -476,8 +496,8 @@ var translations = {
     "contact.namePlaceholder": "你的姓名",
     "contact.emailPlaceholder": "your@email.com",
     "contact.messagePlaceholder": "在这里写下你的留言……",
-    "contact.note": "我们只会使用你在这里填写的信息来查看你在本首页中的咨询内容。",
-    "contact.button": "发送留言",
+    "contact.note": "这个首页只会在浏览器中检查你填写的信息，不会发送或存储你的留言。",
+    "contact.button": "检查留言",
     "contact.supportTitle": "联系之前",
     "contact.supportText": "在发送留言前，你也可以先试试上方的 AI 帮助区域，获得一个快速起点。",
     "contact.supportButton": "前往 AI 帮助",
@@ -486,7 +506,7 @@ var translations = {
     "contact.error.emailInvalid": "请输入有效的邮箱地址。",
     "contact.error.messageRequired": "请输入留言内容。",
     "contact.error.summary": "请先检查标出的字段，然后再次提交表单。",
-    "contact.success": "感谢你的留言。表单内容已通过检查，你的信息已准备好供后续查看。",
+    "contact.success": "你填写的信息已通过检查，这条留言已准备好供你手动分享。",
 
     "sponsored.label": "精选学习资源",
     "sponsored.title": "额外圆几何复习包",
@@ -538,8 +558,10 @@ var translations = {
 };
 
 Object.assign(translations.en, {
+  "a11y.colorBlind": "Colour-blind Support",
   "semantic.audioAssistEnable": "Turn on audio assist",
   "semantic.audioAssistDisable": "Turn off audio assist",
+  "semantic.colorBlindToggle": "Colour-blind support",
   "audio.assistOn": "Audio assist is on. Use Tab to hear buttons, links, and form fields. Click a card to hear a short explanation.",
   "audio.assistOff": "Audio assist is off.",
   "audio.assistUnsupported": "Audio assist is not available in this browser.",
@@ -557,8 +579,10 @@ Object.assign(translations.en, {
 });
 
 Object.assign(translations.zh, {
+  "a11y.colorBlind": "\u8272\u89c9\u8f85\u52a9",
   "semantic.audioAssistEnable": "\u6253\u5f00\u8bed\u97f3\u8f85\u52a9",
   "semantic.audioAssistDisable": "\u5173\u95ed\u8bed\u97f3\u8f85\u52a9",
+  "semantic.colorBlindToggle": "\u8272\u89c9\u8f85\u52a9",
   "audio.assistOn": "\u8bed\u97f3\u8f85\u52a9\u5df2\u5f00\u542f\u3002\u4f60\u53ef\u4ee5\u7528 Tab \u952e\u542c\u53d6\u6309\u94ae\u3001\u94fe\u63a5\u548c\u8868\u5355\u9879\uff0c\u70b9\u51fb\u5361\u7247\u53ef\u4ee5\u542c\u7b80\u77ed\u8bb2\u89e3\u3002",
   "audio.assistOff": "\u8bed\u97f3\u8f85\u52a9\u5df2\u5173\u95ed\u3002",
   "audio.assistUnsupported": "\u5f53\u524d\u6d4f\u89c8\u5668\u4e0d\u652f\u6301\u8bed\u97f3\u8f85\u52a9\u3002",
@@ -657,6 +681,7 @@ function updateLanguageButtonState(selectedLanguage) {
 var menuToggle = safeQuery(".menu-toggle");
 var mobileMenu = safeQuery("#mobile-menu");
 var mobileMenuLinks = toArray(safeQueryAll("#mobile-menu a"));
+var mobileNavBreakpoint = 1100;
 var a11yToggle = safeQuery("#a11y-toggle");
 var a11yPanel = safeQuery("#a11y-panel");
 var soundToggle = safeQuery("#sound-toggle");
@@ -665,6 +690,7 @@ var fontDecreaseButton = safeQuery("#font-decrease");
 var fontResetButton = safeQuery("#font-reset");
 var fontIncreaseButton = safeQuery("#font-increase");
 var contrastToggle = safeQuery("#contrast-toggle");
+var colorBlindToggle = safeQuery("#colorblind-toggle");
 var motionToggle = safeQuery("#motion-toggle");
 var dyslexiaToggle = safeQuery("#dyslexia-toggle");
 
@@ -759,6 +785,23 @@ function applyStaticSemanticText() {
   if (fontIncreaseButton) {
     fontIncreaseButton.setAttribute("aria-label", getText("semantic.fontIncrease"));
     fontIncreaseButton.setAttribute("title", getText("semantic.fontIncrease"));
+  }
+
+  if (contrastToggle) {
+    contrastToggle.setAttribute("aria-label", getText("a11y.contrast"));
+    contrastToggle.setAttribute("title", getText("a11y.contrast"));
+  }
+  if (colorBlindToggle) {
+    colorBlindToggle.setAttribute("aria-label", getText("semantic.colorBlindToggle"));
+    colorBlindToggle.setAttribute("title", getText("semantic.colorBlindToggle"));
+  }
+  if (motionToggle) {
+    motionToggle.setAttribute("aria-label", getText("a11y.motion"));
+    motionToggle.setAttribute("title", getText("a11y.motion"));
+  }
+  if (dyslexiaToggle) {
+    dyslexiaToggle.setAttribute("aria-label", getText("a11y.dyslexia"));
+    dyslexiaToggle.setAttribute("title", getText("a11y.dyslexia"));
   }
 }
 
@@ -1158,6 +1201,7 @@ function syncPreferenceLinks() {
     currentUrl.searchParams.set("font", String(Number(font.toFixed(2))));
     currentUrl.searchParams.set("lang", currentLanguage);
     currentUrl.searchParams.set("contrast", rootElement.getAttribute("data-contrast") === "high" ? "true" : "false");
+    currentUrl.searchParams.set("colorblind", rootElement.getAttribute("data-colorblind") === "true" ? "true" : "false");
     currentUrl.searchParams.set("motion", rootElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false");
     currentUrl.searchParams.set("dyslexia", rootElement.getAttribute("data-dyslexia") === "true" ? "true" : "false");
     window.history.replaceState(window.history.state, "", currentUrl.href);
@@ -1271,7 +1315,7 @@ if (menuToggle && mobileMenu) {
   });
 
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 760) {
+    if (window.innerWidth > mobileNavBreakpoint) {
       closeMobileMenu();
     }
   });
@@ -1479,6 +1523,7 @@ function bindBinaryPreference(toggle, key, param, attribute, attributeValue) {
 }
 
 bindBinaryPreference(contrastToggle, storageKeys.contrast, "contrast", "data-contrast", "high");
+bindBinaryPreference(colorBlindToggle, storageKeys.colorBlind, "colorblind", "data-colorblind", "true");
 bindBinaryPreference(motionToggle, storageKeys.motion, "motion", "data-reduce-motion", "true");
 bindBinaryPreference(dyslexiaToggle, storageKeys.dyslexia, "dyslexia", "data-dyslexia", "true");
 

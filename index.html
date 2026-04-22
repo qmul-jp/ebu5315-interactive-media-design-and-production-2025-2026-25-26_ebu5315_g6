@@ -138,6 +138,16 @@
     </div>
     <div class="a11y-panel__group">
       <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.colorBlind">Colour-blind Support</span>
+        <label class="toggle">
+          <input type="checkbox" id="colorblind-toggle">
+          <span class="toggle__track"></span>
+          <span class="toggle__thumb"></span>
+        </label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
         <span class="a11y-panel__label" data-i18n="a11y.motion">Reduce Motion</span>
         <label class="toggle">
           <input type="checkbox" id="motion-toggle">
@@ -806,7 +816,7 @@
             Contact Us
           </h2>
           <p class="section-header__description" data-i18n="contact.description">
-            Send a message if you need help with the homepage, where to revise next, or general study support.
+            Fill in this form to prepare a support message and check your details locally in the browser.
           </p>
         </div>
 
@@ -863,11 +873,11 @@
               </fieldset>
 
               <p class="contact-form__note" data-i18n="contact.note">
-                We only use the details you enter here to review your enquiry on this homepage.
+                This homepage checks your details in the browser only. It does not send or store your message.
               </p>
 
               <button type="submit" class="button button--primary" data-i18n="contact.button">
-                Send Message
+                Check Message
               </button>
             </form>
           </div>
