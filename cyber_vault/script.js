@@ -388,6 +388,103 @@ function switchScreen(screenKey) {
     screens[screenKey].classList.add("active");
 }
 
+function getUrlPreference(key) {
+    try {
+        return new URLSearchParams(window.location.search).get(key);
+    } catch {
+        return null;
+    }
+}
+
+function getSharedPreference(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+function fontSizeFromScale(value) {
+    const scale = Number(value);
+    if (scale >= 1.12) return "lg";
+    if (scale <= 0.95) return "sm";
+    return "md";
+}
+
+function applySharedPreferences() {
+    const lang = getUrlPreference("lang") || getSharedPreference("circlewise-language");
+    const theme = getUrlPreference("theme") || getSharedPreference("circlewise-theme");
+    const font = getUrlPreference("font") || getSharedPreference("circlewise-font-scale");
+
+    if (lang === "en" || lang === "zh") currentSettings.lang = lang;
+    if (theme === "dark" || theme === "light") currentSettings.theme = theme;
+    if (font) currentSettings.size = fontSizeFromScale(font);
+
+    const contrast = getUrlPreference("contrast") || getSharedPreference("circlewise-contrast");
+    const motion = getUrlPreference("motion") || getSharedPreference("circlewise-reduce-motion");
+    const dyslexia = getUrlPreference("dyslexia") || getSharedPreference("circlewise-dyslexia");
+
+    if (motion === "true") document.documentElement.setAttribute("data-reduce-motion", "true");
+    else document.documentElement.removeAttribute("data-reduce-motion");
+    if (contrast === "true") document.documentElement.setAttribute("data-contrast", "high");
+    else document.documentElement.removeAttribute("data-contrast");
+    if (dyslexia === "true") document.documentElement.setAttribute("data-dyslexia", "true");
+    else document.documentElement.removeAttribute("data-dyslexia");
+}
+
+function syncSharedPreferences() {
+    try {
+        localStorage.setItem("circlewise-language", currentSettings.lang);
+        localStorage.setItem("circlewise-theme", currentSettings.theme);
+        const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
+        localStorage.setItem("circlewise-font-scale", scale);
+    } catch {
+        // Shared preferences are optional when storage is blocked.
+    }
+
+    syncPreferenceLinks();
+}
+
+function syncPreferenceLinks() {
+    const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
+    const contrast = document.documentElement.getAttribute("data-contrast") === "high" ? "true" : "false";
+    const motion = document.documentElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false";
+    const dyslexia = document.documentElement.getAttribute("data-dyslexia") === "true" ? "true" : "false";
+
+    try {
+        const currentUrl = new URL(window.location.href);
+        currentUrl.searchParams.set("theme", currentSettings.theme);
+        currentUrl.searchParams.set("font", scale);
+        currentUrl.searchParams.set("lang", currentSettings.lang);
+        currentUrl.searchParams.set("contrast", contrast);
+        currentUrl.searchParams.set("motion", motion);
+        currentUrl.searchParams.set("dyslexia", dyslexia);
+        window.history.replaceState(window.history.state, "", currentUrl.href);
+    } catch {
+        // Leave the current URL unchanged if the browser blocks history updates.
+    }
+
+    document.querySelectorAll("a[href]").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+
+        try {
+            const url = new URL(href, window.location.href);
+            const path = url.pathname.toLowerCase();
+            if (!path.includes(".html") && !path.endsWith("/")) return;
+            url.searchParams.set("theme", currentSettings.theme);
+            url.searchParams.set("font", scale);
+            url.searchParams.set("lang", currentSettings.lang);
+            url.searchParams.set("contrast", contrast);
+            url.searchParams.set("motion", motion);
+            url.searchParams.set("dyslexia", dyslexia);
+            link.href = url.href;
+        } catch {
+            // Leave unusual URLs unchanged.
+        }
+    });
+}
+
 function loadSettings() {
     const savedSettings = localStorage.getItem("cyberVaultSettings");
     if (savedSettings) {
@@ -398,6 +495,7 @@ function loadSettings() {
         }
     }
 
+    applySharedPreferences();
     normalizeSettings();
 
     selLang.value = currentSettings.lang;
@@ -424,6 +522,7 @@ function applySettings() {
     document.documentElement.classList.add(`text-size-${currentSettings.size}`);
     document.documentElement.setAttribute("data-theme", currentSettings.theme);
     document.documentElement.lang = currentSettings.lang === "zh" ? "zh-CN" : "en";
+    syncSharedPreferences();
 }
 
 function saveScore(newScore) {
@@ -535,8 +634,70 @@ function returnToMenu() {
     switchScreen("start");
 }
 
+function polygonArea(points) {
+    let area = 0;
+
+    for (let i = 0; i < points.length; i += 1) {
+        const current = points[i];
+        const next = points[(i + 1) % points.length];
+        area += current.x * next.y - next.x * current.y;
+    }
+
+    return Math.abs(area) / 2;
+}
+
+function buildBalancedAngles() {
+    const TAU = Math.PI * 2;
+    const minGap = Math.PI / 5;
+    const maxGap = Math.PI * 0.8;
+    const minArea = 1.45;
+
+    for (let attempt = 0; attempt < 120; attempt += 1) {
+        const weights = Array.from({ length: 4 }, () => 0.35 + Math.random());
+        const weightTotal = weights.reduce((sum, value) => sum + value, 0);
+        const extraGapPool = TAU - minGap * 4;
+
+        const gaps = weights.map((weight) => minGap + (weight / weightTotal) * extraGapPool);
+        if (gaps.some((gap) => gap > maxGap)) {
+            continue;
+        }
+
+        const startAngle = Math.random() * TAU;
+        let angleCursor = startAngle;
+        const angles = [startAngle];
+
+        for (let index = 0; index < 3; index += 1) {
+            angleCursor += gaps[index];
+            angles.push(angleCursor);
+        }
+
+        const normalized = angles.map((angle) => {
+            const wrapped = angle % TAU;
+            return wrapped < 0 ? wrapped + TAU : wrapped;
+        }).sort((a, b) => a - b);
+
+        const unitPoints = normalized.map((angle) => ({
+            x: Math.cos(angle),
+            y: Math.sin(angle)
+        }));
+
+        if (polygonArea(unitPoints) >= minArea) {
+            return normalized;
+        }
+    }
+
+    const fallbackStart = Math.random() * TAU;
+    return [0, 1, 2, 3]
+        .map((index) => fallbackStart + index * (TAU / 4))
+        .map((angle) => {
+            const wrapped = angle % TAU;
+            return wrapped < 0 ? wrapped + TAU : wrapped;
+        })
+        .sort((a, b) => a - b);
+}
+
 function buildLevelData() {
-    const angles = Array.from({ length: 4 }, () => Math.random() * Math.PI * 2).sort((a, b) => a - b);
+    const angles = buildBalancedAngles();
     const knownValue = Math.floor(Math.random() * 81) + 50;
     const knownIndex = Math.floor(Math.random() * 4);
     const targetIndex = (knownIndex + 2) % 4;
@@ -561,10 +722,39 @@ function renderLevel(levelData) {
     const containerSize = vaultArea.clientWidth || 320;
     const center = containerSize / 2;
     const radius = containerSize * 0.41;
+    const labelPadding = Math.max(24, containerSize * 0.08);
     const points = levelData.angles.map((angle) => ({
         x: center + radius * Math.cos(angle),
         y: center + radius * Math.sin(angle)
     }));
+
+    function placeLabel(label, point, distance) {
+        const dx = point.x - center;
+        const dy = point.y - center;
+        const length = Math.hypot(dx, dy) || 1;
+        const ux = dx / length;
+        const uy = dy / length;
+
+        let x = point.x + ux * distance;
+        let y = point.y + uy * distance;
+
+        const isOutside =
+            x < labelPadding ||
+            x > containerSize - labelPadding ||
+            y < labelPadding ||
+            y > containerSize - labelPadding;
+
+        if (isOutside) {
+            x = point.x - ux * distance;
+            y = point.y - uy * distance;
+        }
+
+        x = Math.max(labelPadding, Math.min(containerSize - labelPadding, x));
+        y = Math.max(labelPadding, Math.min(containerSize - labelPadding, y));
+
+        label.style.left = `${x}px`;
+        label.style.top = `${y}px`;
+    }
 
     quadPoly.setAttribute("points", points.map((point) => `${point.x},${point.y}`).join(" "));
 
@@ -584,8 +774,7 @@ function renderLevel(levelData) {
     const knownLabel = document.createElement("div");
     knownLabel.className = "angle-label";
     knownLabel.innerText = `${levelData.knownValue}\u00B0`;
-    knownLabel.style.left = `${knownPoint.x}px`;
-    knownLabel.style.top = `${knownPoint.y - 20}px`;
+    placeLabel(knownLabel, knownPoint, Math.max(26, containerSize * 0.09));
     labelsLayer.appendChild(knownLabel);
 
     const allDots = document.querySelectorAll(".dot");
@@ -595,8 +784,7 @@ function renderLevel(levelData) {
     const targetLabel = document.createElement("div");
     targetLabel.className = "angle-label target-label";
     targetLabel.innerText = "?";
-    targetLabel.style.left = `${targetPoint.x}px`;
-    targetLabel.style.top = `${targetPoint.y - 25}px`;
+    placeLabel(targetLabel, targetPoint, Math.max(24, containerSize * 0.085));
     labelsLayer.appendChild(targetLabel);
 }
 
@@ -751,5 +939,3 @@ function handleFailure() {
 }
 
 window.onload = initMenu;
-
-

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "crumb-home": "Home",
             "crumb-game": "Game",
             "topbar-back": "Main Menu",
-            "hero-eyebrow": "Arcade Atlas Visual Challenge",
+            "hero-eyebrow": "CircleWise Visual Challenge",
             "hero-title": "Angle Lab",
             "hero-subtitle": "Read the central angle on the diagram, then set the matching inscribed angle before time runs out.",
             "brief-title": "CHALLENGE GUIDE",
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "visual-title": "Match the Same Arc",
             "visual-note": "Use the central angle shown on the circle to estimate the matching inscribed angle.",
             "control-label": "Inscribed Angle",
-            "control-copy": "Move the slider until the purple angle matches the same intercepted arc.",
+            "control-copy": "Move the slider until the blue angle matches the same intercepted arc.",
             "btn-fire": "CHECK ANGLE",
             "summary-eyebrow": "Round Complete",
             "game-over-title": "TIME UP",
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "crumb-home": "首页",
             "crumb-game": "游戏",
             "topbar-back": "返回主菜单",
-            "hero-eyebrow": "Arcade Atlas 视觉挑战",
+            "hero-eyebrow": "CircleWise 视觉挑战",
             "hero-title": "角度实验室",
             "hero-subtitle": "读取图中的圆心角，然后在倒计时结束前调出对应的圆周角。",
             "brief-title": "挑战说明",
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "visual-title": "匹配同弧角度",
             "visual-note": "根据图中的圆心角，估算与同一段弧对应的圆周角。",
             "control-label": "圆周角",
-            "control-copy": "拖动滑杆，直到紫色角度与同一段弧匹配。",
+            "control-copy": "拖动滑杆，直到蓝色角度与同一段弧匹配。",
             "btn-fire": "检查角度",
             "summary-eyebrow": "本轮结束",
             "game-over-title": "时间到",
@@ -219,6 +219,102 @@ document.addEventListener("DOMContentLoaded", () => {
         settleDrawTimeouts = [];
     }
 
+    function getUrlPreference(key) {
+        try {
+            return new URLSearchParams(window.location.search).get(key);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function getSharedPreference(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function fontSizeFromScale(value) {
+        const scale = Number(value);
+        if (scale >= 1.12) return "lg";
+        if (scale <= 0.95) return "sm";
+        return "md";
+    }
+
+    function applySharedPreferences() {
+        const lang = getUrlPreference("lang") || getSharedPreference("circlewise-language");
+        const theme = getUrlPreference("theme") || getSharedPreference("circlewise-theme");
+        const font = getUrlPreference("font") || getSharedPreference("circlewise-font-scale");
+
+        if (lang === "en" || lang === "zh") currentSettings.lang = lang;
+        if (theme === "dark" || theme === "light") currentSettings.theme = theme;
+        if (font) currentSettings.size = fontSizeFromScale(font);
+
+        const contrast = getUrlPreference("contrast") || getSharedPreference("circlewise-contrast");
+        const motion = getUrlPreference("motion") || getSharedPreference("circlewise-reduce-motion");
+        const dyslexia = getUrlPreference("dyslexia") || getSharedPreference("circlewise-dyslexia");
+
+        if (contrast === "true") document.documentElement.setAttribute("data-contrast", "high");
+        else document.documentElement.removeAttribute("data-contrast");
+        if (motion === "true") document.documentElement.setAttribute("data-reduce-motion", "true");
+        else document.documentElement.removeAttribute("data-reduce-motion");
+        if (dyslexia === "true") document.documentElement.setAttribute("data-dyslexia", "true");
+        else document.documentElement.removeAttribute("data-dyslexia");
+    }
+
+    function syncPreferenceLinks() {
+        const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
+        const contrast = document.documentElement.getAttribute("data-contrast") === "high" ? "true" : "false";
+        const motion = document.documentElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false";
+        const dyslexia = document.documentElement.getAttribute("data-dyslexia") === "true" ? "true" : "false";
+
+        try {
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.set("theme", currentSettings.theme);
+            currentUrl.searchParams.set("font", scale);
+            currentUrl.searchParams.set("lang", currentSettings.lang);
+            currentUrl.searchParams.set("contrast", contrast);
+            currentUrl.searchParams.set("motion", motion);
+            currentUrl.searchParams.set("dyslexia", dyslexia);
+            window.history.replaceState(window.history.state, "", currentUrl.href);
+        } catch (error) {
+            // Leave the current URL unchanged if the browser blocks history updates.
+        }
+
+        document.querySelectorAll("a[href]").forEach((link) => {
+            const href = link.getAttribute("href");
+            if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+
+            try {
+                const url = new URL(href, window.location.href);
+                const path = url.pathname.toLowerCase();
+                if (!path.includes(".html") && !path.endsWith("/")) return;
+                url.searchParams.set("theme", currentSettings.theme);
+                url.searchParams.set("font", scale);
+                url.searchParams.set("lang", currentSettings.lang);
+                url.searchParams.set("contrast", contrast);
+                url.searchParams.set("motion", motion);
+                url.searchParams.set("dyslexia", dyslexia);
+                link.href = url.href;
+            } catch (error) {
+                // Leave unusual URLs unchanged.
+            }
+        });
+    }
+
+    function syncSharedPreferences() {
+        try {
+            localStorage.setItem("circlewise-language", currentSettings.lang);
+            localStorage.setItem("circlewise-theme", currentSettings.theme);
+            const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
+            localStorage.setItem("circlewise-font-scale", scale);
+        } catch (error) {
+            // Shared preferences are optional when storage is blocked.
+        }
+        syncPreferenceLinks();
+    }
+
     function saveSettings() {
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentSettings));
     }
@@ -230,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.documentElement.setAttribute("data-theme", currentSettings.theme);
         document.documentElement.classList.remove("text-size-sm", "text-size-md", "text-size-lg");
         document.documentElement.classList.add(`text-size-${currentSettings.size}`);
-        document.title = currentSettings.lang === "zh" ? "Arcade Atlas | 角度实验室" : "Arcade Atlas | Angle Lab";
+        document.title = currentSettings.lang === "zh" ? "CircleWise | 角度实验室" : "CircleWise | Angle Lab";
 
         elements.selLang.value = currentSettings.lang;
         elements.selTheme.value = currentSettings.theme;
@@ -244,6 +340,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         elements.btnGameMenu.title = t("btn-menu-short");
         elements.btnGameSettings.title = t("btn-settings-short");
+
+        syncSharedPreferences();
 
         if (currentSettings.sound === "off") {
             playSound("stopBGM");
@@ -269,6 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        applySharedPreferences();
         applySettings();
     }
 
@@ -448,8 +547,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const styles = getComputedStyle(document.documentElement);
         return {
             blue: styles.getPropertyValue("--lab-blue").trim() || "#5ac8fa",
-            purple: styles.getPropertyValue("--lab-purple").trim() || "#bf5af2",
-            pink: styles.getPropertyValue("--lab-pink").trim() || "#ff5f96",
+            purple: styles.getPropertyValue("--lab-purple").trim() || "#0a84ff",
+            pink: styles.getPropertyValue("--lab-pink").trim() || "#64c5ff",
             green: styles.getPropertyValue("--lab-green").trim() || "#30d158",
             red: styles.getPropertyValue("--lab-red").trim() || "#ff453a",
             orange: styles.getPropertyValue("--lab-orange").trim() || "#ff9f0a",
@@ -894,4 +993,3 @@ document.addEventListener("DOMContentLoaded", () => {
     loadSettings();
     switchScreen("start");
 });
-

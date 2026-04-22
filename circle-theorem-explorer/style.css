@@ -1,6 +1,6 @@
 .explorer-app {
   min-height: 100vh;
-  padding: calc(var(--nav-height) + var(--space-8)) var(--content-padding) var(--space-12);
+  padding: var(--space-8) var(--content-padding) var(--space-12);
   position: relative;
 }
 
@@ -8,18 +8,18 @@
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 15% 20%, rgba(41, 151, 255, 0.18), transparent 28%),
-    radial-gradient(circle at 82% 16%, rgba(191, 90, 242, 0.16), transparent 26%),
-    radial-gradient(circle at 70% 78%, rgba(255, 159, 10, 0.14), transparent 30%),
+    radial-gradient(circle at 15% 20%, rgba(10, 132, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 82% 16%, rgba(126, 207, 255, 0.17), transparent 26%),
+    radial-gradient(circle at 70% 78%, rgba(95, 182, 255, 0.14), transparent 30%),
     linear-gradient(180deg, #03060d 0%, #071220 48%, #05070b 100%);
   z-index: -1;
 }
 
 [data-theme="light"] .explorer-bg {
   background:
-    radial-gradient(circle at 12% 18%, rgba(41, 151, 255, 0.18), transparent 26%),
-    radial-gradient(circle at 84% 22%, rgba(191, 90, 242, 0.13), transparent 24%),
-    linear-gradient(180deg, #f4f8ff 0%, #eef3fb 46%, #e4edf8 100%);
+    radial-gradient(circle at 12% 18%, rgba(10, 132, 255, 0.16), transparent 26%),
+    radial-gradient(circle at 84% 22%, rgba(126, 207, 255, 0.13), transparent 24%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fb 46%, #e4edf7 100%);
 }
 
 .explorer-shell {
@@ -235,8 +235,8 @@
 
 .mobile-tab.active {
   color: var(--text-primary);
-  border-color: rgba(41, 151, 255, 0.42);
-  background: linear-gradient(135deg, rgba(41, 151, 255, 0.18), rgba(191, 90, 242, 0.12));
+  border-color: rgba(10, 132, 255, 0.42);
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.18), rgba(126, 207, 255, 0.12));
 }
 
 .theorem-button {
@@ -252,12 +252,12 @@
 .theorem-button:hover,
 .theorem-button:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(41, 151, 255, 0.45);
+  border-color: rgba(10, 132, 255, 0.45);
 }
 
 .theorem-button.active {
-  border-color: rgba(41, 151, 255, 0.55);
-  background: linear-gradient(135deg, rgba(41, 151, 255, 0.16), rgba(191, 90, 242, 0.12));
+  border-color: rgba(10, 132, 255, 0.55);
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.16), rgba(126, 207, 255, 0.12));
   box-shadow: var(--shadow-glow-blue);
 }
 
@@ -296,7 +296,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: var(--space-4);
   background:
-    radial-gradient(circle at center, rgba(41, 151, 255, 0.06), transparent 56%),
+    radial-gradient(circle at center, rgba(10, 132, 255, 0.08), transparent 56%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
   min-height: 540px;
 }
@@ -434,7 +434,7 @@
 
   .explorer-app {
     min-height: 100dvh;
-    padding-top: calc(var(--nav-height) + var(--space-3));
+    padding-top: var(--space-3);
     padding-left: var(--space-4);
     padding-right: var(--space-4);
     padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
@@ -461,7 +461,7 @@
 
   .explorer-topbar {
     position: sticky;
-    top: calc(var(--nav-height) + var(--space-2));
+    top: var(--space-2);
     z-index: 12;
     flex-direction: row;
     align-items: center;
@@ -762,7 +762,7 @@
   .settings-panel {
     padding: var(--space-4);
     position: fixed;
-    top: calc(var(--nav-height) + var(--space-3));
+    top: var(--space-4);
     left: var(--space-4);
     right: var(--space-4);
     bottom: var(--space-4);

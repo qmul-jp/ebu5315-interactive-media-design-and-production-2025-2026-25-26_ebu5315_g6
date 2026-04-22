@@ -130,14 +130,14 @@ document.addEventListener('DOMContentLoaded', () => {
             ${arcPath}
             ${line(center, a, '#4da3ff', 4)}
             ${line(center, b, '#4da3ff', 4)}
-            ${line(p, a, '#bf5af2', 4)}
-            ${line(p, b, '#bf5af2', 4)}
+            ${line(p, a, '#64c5ff', 4)}
+            ${line(p, b, '#64c5ff', 4)}
             ${angleMarker(center, a, b, { radius: 42, color: '#ff9f0a', width: 4 })}
-            ${angleMarker(p, a, b, { radius: 32, color: '#bf5af2', width: 4 })}
+            ${angleMarker(p, a, b, { radius: 32, color: '#64c5ff', width: 4 })}
             ${point(center, 'O', '#ffffff')}
             ${point(a, 'A', '#4da3ff')}
             ${point(b, 'B', '#4da3ff')}
-            ${point(p, 'P', '#bf5af2')}
+            ${point(p, 'P', '#64c5ff')}
             ${label(307, 240, `AOB = ${fmt(centreAngle)}°`, 'angle-label')}
             ${radialLabel(p, `APB = ${fmt(inscribed)}°`, 'angle-label', 50, 'inward')}
             ${label(220, 470, text({ en: 'Same arc AB', zh: '同弧 AB' }), 'diagram-caption')}
@@ -179,15 +179,15 @@ document.addEventListener('DOMContentLoaded', () => {
           svg: `
             ${baseCircle()}
             ${line(a, b, '#ff9f0a', 5)}
-            ${line(p, a, '#bf5af2', 3.5)}
-            ${line(p, b, '#bf5af2', 3.5)}
+            ${line(p, a, '#64c5ff', 3.5)}
+            ${line(p, b, '#64c5ff', 3.5)}
             ${line(q, a, '#30d158', 3.5)}
             ${line(q, b, '#30d158', 3.5)}
-            ${angleMarker(p, a, b, { radius: 28, color: '#bf5af2', width: 4 })}
+            ${angleMarker(p, a, b, { radius: 28, color: '#64c5ff', width: 4 })}
             ${angleMarker(q, a, b, { radius: 28, color: '#30d158', width: 4 })}
             ${point(a, 'A', '#4da3ff')}
             ${point(b, 'B', '#4da3ff')}
-            ${point(p, 'P', '#bf5af2')}
+            ${point(p, 'P', '#64c5ff')}
             ${point(q, 'Q', '#30d158')}
             ${radialLabel(p, `${fmt(angleP)}°`, 'angle-label', 48, 'inward')}
             ${radialLabel(q, `${fmt(angleQ)}°`, 'angle-label', 48, 'inward')}
@@ -226,12 +226,12 @@ document.addEventListener('DOMContentLoaded', () => {
           svg: `
             ${baseCircle()}
             ${line(a, b, '#ff9f0a', 5)}
-            ${line(p, a, '#bf5af2', 4)}
-            ${line(p, b, '#bf5af2', 4)}
-            ${angleMarker(p, a, b, { radius: 30, color: '#bf5af2', width: 4 })}
+            ${line(p, a, '#64c5ff', 4)}
+            ${line(p, b, '#64c5ff', 4)}
+            ${angleMarker(p, a, b, { radius: 30, color: '#64c5ff', width: 4 })}
             ${point(a, 'A', '#4da3ff')}
             ${point(b, 'B', '#4da3ff')}
-            ${point(p, 'P', '#bf5af2')}
+            ${point(p, 'P', '#64c5ff')}
             ${point(center, 'O', '#ffffff')}
             ${radialLabel(p, `${fmt(angleP)}°`, 'angle-label', 48, 'inward')}
             ${label(210, 470, text({ en: 'AB is the diameter', zh: 'AB 是直径' }), 'diagram-caption')}
@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${angleMarker(a, d, b, { radius: 26, color: '#4da3ff', width: 4 })}
             ${angleMarker(c, b, d, { radius: 26, color: '#30d158', width: 4 })}
             ${point(a, 'A', '#4da3ff')}
-            ${point(b, 'B', '#bf5af2')}
+            ${point(b, 'B', '#64c5ff')}
             ${point(c, 'C', '#30d158')}
             ${point(d, 'D', '#ff9f0a')}
             ${radialLabel(a, `${fmt(angleA)}°`, 'angle-label', 42, 'inward')}
@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${line(tangent.p1, tangent.p2, '#ff9f0a', 4)}
             ${angleMarker(t, center, tangent.p1, { radius: 24, color: '#ff9f0a', width: 4, rightAngle: true })}
             ${point(center, 'O', '#ffffff')}
-            ${point(t, 'T', '#bf5af2')}
+            ${point(t, 'T', '#64c5ff')}
             ${radialLabel(t, '90°', 'angle-label', 42, 'inward')}
             ${label(206, 470, text({ en: 'Tangent touches once', zh: '切线只接触一次' }), 'diagram-caption')}
           `
@@ -358,13 +358,13 @@ document.addEventListener('DOMContentLoaded', () => {
             ${baseCircle()}
             ${line(tangent.p1, tangent.p2, '#ff9f0a', 4)}
             ${line(a, b, '#4da3ff', 5)}
-            ${line(c, a, '#bf5af2', 3.5)}
-            ${line(c, b, '#bf5af2', 3.5)}
-            ${angleMarker(a, tangentRay, b, { radius: 24, color: '#bf5af2', width: 4 })}
-            ${angleMarker(c, a, b, { radius: 28, color: '#bf5af2', width: 4 })}
+            ${line(c, a, '#64c5ff', 3.5)}
+            ${line(c, b, '#64c5ff', 3.5)}
+            ${angleMarker(a, tangentRay, b, { radius: 24, color: '#64c5ff', width: 4 })}
+            ${angleMarker(c, a, b, { radius: 28, color: '#64c5ff', width: 4 })}
             ${point(a, 'A', '#4da3ff')}
             ${point(b, 'B', '#30d158')}
-            ${point(c, 'C', '#bf5af2')}
+            ${point(c, 'C', '#64c5ff')}
             ${radialLabel(a, `${fmt(tangentAngle)}°`, 'angle-label', 44, 'inward')}
             ${radialLabel(c, `${fmt(segmentAngle)}°`, 'angle-label', 44, 'inward')}
             ${label(164, 470, text({ en: 'Angle at tangent = angle in alternate segment', zh: '切线弦角 = 对弧上的圆周角' }), 'diagram-caption')}
@@ -408,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${line(center, m, '#4da3ff', 5)}
             ${angleMarker(m, center, a, { radius: 22, color: '#4da3ff', width: 4, rightAngle: true })}
             ${point(center, 'O', '#ffffff')}
-            ${point(a, 'A', '#bf5af2')}
+            ${point(a, 'A', '#64c5ff')}
             ${point(b, 'B', '#30d158')}
             ${point(m, 'M', '#4da3ff')}
             ${radialLabel(m, '90°', 'angle-label', 44, 'inward')}
@@ -515,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${svgArc(center, radius, angleA, angleB, '#4da3ff', 6)}
             ${svgArc(center, radius, angleC, angleD, '#30d158', 6)}
             ${line(a, c, '#ff9f0a', 4.5)}
-            ${line(b, d, '#bf5af2', 4.5)}
+            ${line(b, d, '#64c5ff', 4.5)}
             ${angleMarker(x, a, b, { radius: 24, color: '#ffffff', width: 4 })}
             ${point(a, 'A', '#4da3ff')}
             ${point(b, 'B', '#4da3ff')}
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${angleMarker(t, center, p, { radius: 20, color: '#4da3ff', width: 3.5, rightAngle: true })}
             ${angleMarker(u, center, p, { radius: 20, color: '#4da3ff', width: 3.5, rightAngle: true })}
             ${point(center, 'O', '#ffffff')}
-            ${point(p, 'P', '#bf5af2')}
+            ${point(p, 'P', '#64c5ff')}
             ${point(t, 'T', '#30d158')}
             ${point(u, 'U', '#30d158')}
             ${label((p.x + t.x) / 2 - 18, (p.y + t.y) / 2 - 10, `PT = ${fmt(pt, 1)}`, 'measure-label')}
@@ -725,16 +725,109 @@ document.addEventListener('DOMContentLoaded', () => {
     return theoremDefs.find((theorem) => theorem.id === activeTheoremId);
   }
 
+  function getUrlPreference(key) {
+    try {
+      return new URLSearchParams(window.location.search).get(key);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function getSharedPreference(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function applySharedPreferences() {
+    const lang = getUrlPreference('lang') || getSharedPreference('circlewise-language');
+    const theme = getUrlPreference('theme') || getSharedPreference('circlewise-theme');
+    const font = Number(getUrlPreference('font') || getSharedPreference('circlewise-font-scale'));
+
+    if (lang === 'en' || lang === 'zh') currentSettings.lang = lang;
+    if (theme === 'dark' || theme === 'light') currentSettings.theme = theme;
+    if (!Number.isNaN(font) && font > 0) {
+      document.documentElement.style.fontSize = `${16 * Math.min(Math.max(font, 0.9), 1.15)}px`;
+    }
+
+    const contrast = getUrlPreference('contrast') || getSharedPreference('circlewise-contrast');
+    const motion = getUrlPreference('motion') || getSharedPreference('circlewise-reduce-motion');
+    const dyslexia = getUrlPreference('dyslexia') || getSharedPreference('circlewise-dyslexia');
+
+    if (contrast === 'true') document.documentElement.setAttribute('data-contrast', 'high');
+    else document.documentElement.removeAttribute('data-contrast');
+    if (motion === 'true') document.documentElement.setAttribute('data-reduce-motion', 'true');
+    else document.documentElement.removeAttribute('data-reduce-motion');
+    if (dyslexia === 'true') document.documentElement.setAttribute('data-dyslexia', 'true');
+    else document.documentElement.removeAttribute('data-dyslexia');
+  }
+
+  function syncSharedPreferences() {
+    try {
+      localStorage.setItem('circlewise-language', currentSettings.lang);
+      localStorage.setItem('circlewise-theme', currentSettings.theme);
+    } catch (error) {
+      // Shared preferences are optional when storage is blocked.
+    }
+    syncPreferenceLinks();
+  }
+
+  function syncPreferenceLinks() {
+    const fontSize = parseFloat(document.documentElement.style.fontSize);
+    const font = Number.isNaN(fontSize) ? 1 : fontSize / 16;
+    const fontParam = String(Number(font.toFixed(2)) || 1);
+    const contrast = document.documentElement.getAttribute('data-contrast') === 'high' ? 'true' : 'false';
+    const motion = document.documentElement.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false';
+    const dyslexia = document.documentElement.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false';
+
+    try {
+      const currentUrl = new URL(window.location.href);
+      currentUrl.searchParams.set('theme', currentSettings.theme);
+      currentUrl.searchParams.set('font', fontParam);
+      currentUrl.searchParams.set('lang', currentSettings.lang);
+      currentUrl.searchParams.set('contrast', contrast);
+      currentUrl.searchParams.set('motion', motion);
+      currentUrl.searchParams.set('dyslexia', dyslexia);
+      window.history.replaceState(window.history.state, '', currentUrl.href);
+    } catch (error) {
+      // Leave the current URL unchanged if the browser blocks history updates.
+    }
+
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#') || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
+
+      try {
+        const url = new URL(href, window.location.href);
+        const path = url.pathname.toLowerCase();
+        if (!path.includes('.html') && !path.endsWith('/')) return;
+        url.searchParams.set('theme', currentSettings.theme);
+        url.searchParams.set('font', fontParam);
+        url.searchParams.set('lang', currentSettings.lang);
+        url.searchParams.set('contrast', contrast);
+        url.searchParams.set('motion', motion);
+        url.searchParams.set('dyslexia', dyslexia);
+        link.href = url.href;
+      } catch (error) {
+        // Leave unusual URLs unchanged.
+      }
+    });
+  }
+
   function loadSettings() {
     const saved = localStorage.getItem(SETTINGS_KEY);
-    if (!saved) return;
-    try {
-      const parsed = JSON.parse(saved);
-      if (parsed.lang === 'en' || parsed.lang === 'zh') currentSettings.lang = parsed.lang;
-      if (parsed.theme === 'dark' || parsed.theme === 'light') currentSettings.theme = parsed.theme;
-    } catch (error) {
-      // Ignore malformed settings.
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.lang === 'en' || parsed.lang === 'zh') currentSettings.lang = parsed.lang;
+        if (parsed.theme === 'dark' || parsed.theme === 'light') currentSettings.theme = parsed.theme;
+      } catch (error) {
+        // Ignore malformed settings.
+      }
     }
+    applySharedPreferences();
   }
 
   function saveSettings() {
@@ -781,6 +874,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('back-link').setAttribute('aria-label', t.back);
     theoremPanelToggle.hidden = !mobileMedia.matches;
 
+    syncSharedPreferences();
     applyMobileView();
     renderScene();
   }
