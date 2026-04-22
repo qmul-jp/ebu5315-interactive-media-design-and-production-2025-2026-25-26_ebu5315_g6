@@ -80,12 +80,6 @@
   </aside>
 
   <main class="main" id="main-content">
-    <nav class="game-breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html" data-i18n="breadcrumb.home">Home</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page" data-i18n="breadcrumb.game">Game</span>
-    </nav>
-
     <section class="game-hero section">
       <div class="game-hero__layout">
         <div class="game-hero__content reveal">
@@ -96,6 +90,62 @@
             <a href="#game-grid" class="btn btn--gradient btn--lg" data-i18n="hero.browse">Browse Activities</a>
             <a href="../circle-theorem-explorer/index.html" class="btn btn--ghost btn--lg" data-i18n="hero.explorer">Start with Explorer</a>
           </div>
+          <figure class="game-hero__visual card" aria-labelledby="game-hero-visual-caption">
+            <div
+              class="game-hero__diagram"
+              role="img"
+              aria-label="Animated diagram showing an inscribed-angle theorem with a highlighted circle, triangle, centre, and light game-style round indicators"
+            >
+              <svg class="game-hero-animation" viewBox="0 0 880 560" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="game-hero-grid" width="52" height="42" patternUnits="userSpaceOnUse">
+                    <path d="M52 0H0V42" class="game-hero-animation__grid-line"></path>
+                  </pattern>
+                </defs>
+
+                <rect class="game-hero-animation__paper" x="0" y="0" width="880" height="560" rx="44"></rect>
+                <rect class="game-hero-animation__grid game-hero-animation__grid--top" x="0" y="0" width="880" height="78"></rect>
+                <rect class="game-hero-animation__grid game-hero-animation__grid--bottom" x="0" y="482" width="880" height="78"></rect>
+                <path class="game-hero-animation__divider" d="M0 78H880"></path>
+                <path class="game-hero-animation__divider" d="M0 482H880"></path>
+
+                <circle class="game-hero-animation__ambient game-hero-animation__ambient--one" cx="138" cy="194" r="32"></circle>
+                <circle class="game-hero-animation__ambient game-hero-animation__ambient--two" cx="770" cy="208" r="26"></circle>
+                <circle class="game-hero-animation__ambient game-hero-animation__ambient--three" cx="122" cy="392" r="18"></circle>
+                <circle class="game-hero-animation__ambient game-hero-animation__ambient--four" cx="786" cy="384" r="40"></circle>
+
+                <g class="game-hero-animation__map">
+                  <rect class="game-hero-animation__chip game-hero-animation__chip--left" x="128" y="120" width="126" height="38" rx="19"></rect>
+                  <text class="game-hero-animation__chip-text" x="191" y="144">Round 02</text>
+                  <rect class="game-hero-animation__chip game-hero-animation__chip--right" x="612" y="118" width="142" height="38" rx="19"></rect>
+                  <text class="game-hero-animation__chip-text" x="683" y="142">Radius ⟂ Tangent</text>
+
+                  <circle class="game-hero-animation__draw game-hero-animation__draw--board" cx="400" cy="286" r="160" pathLength="1"></circle>
+                  <path class="game-hero-animation__draw game-hero-animation__draw--lane" d="M560 126V446" pathLength="1"></path>
+                  <path class="game-hero-animation__draw game-hero-animation__draw--route" d="M336 138L560 286L265 372L336 138" pathLength="1"></path>
+                  <path class="game-hero-animation__draw game-hero-animation__draw--link" d="M400 286L560 286M544 270L544 286L560 286" pathLength="1"></path>
+                  <path class="game-hero-animation__draw game-hero-animation__draw--arc" d="M560 270L544 270L544 286" pathLength="1"></path>
+
+                  <circle class="game-hero-animation__node game-hero-animation__node--one" cx="336" cy="138" r="10"></circle>
+                  <circle class="game-hero-animation__node game-hero-animation__node--two" cx="265" cy="372" r="10"></circle>
+                  <circle class="game-hero-animation__node game-hero-animation__node--three" cx="560" cy="286" r="10"></circle>
+                  <circle class="game-hero-animation__node-ring game-hero-animation__node-ring--one" cx="336" cy="138" r="22"></circle>
+                  <circle class="game-hero-animation__node-ring game-hero-animation__node-ring--two" cx="265" cy="372" r="22"></circle>
+                  <circle class="game-hero-animation__node-ring game-hero-animation__node-ring--three" cx="560" cy="286" r="22"></circle>
+
+                  <circle class="game-hero-animation__core" cx="400" cy="286" r="9"></circle>
+
+                  <text class="game-hero-animation__label" x="312" y="128">A</text>
+                  <text class="game-hero-animation__label" x="238" y="402">B</text>
+                  <text class="game-hero-animation__label" x="576" y="280">T</text>
+                  <text class="game-hero-animation__label game-hero-animation__label--center" x="418" y="274">O</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption id="game-hero-visual-caption" class="game-hero__caption">
+              Clear visuals can help you move from intuition to faster theorem recall.
+            </figcaption>
+          </figure>
           <div class="game-hero__stats" aria-label="Arcade Atlas summary">
             <article class="game-stat card">
               <span class="game-stat__value">3</span>
@@ -112,33 +162,88 @@
           </div>
         </div>
 
-        <aside class="card game-hero__mission reveal reveal-delay-1" aria-label="Suggested mission route">
-          <p class="game-hero__eyebrow" data-i18n="route.eyebrow">Suggested route</p>
-          <h2 class="heading-3" data-i18n="route.title">Build intuition, then speed.</h2>
-          <div class="game-route">
-            <div class="game-route__step">
-              <span class="game-route__index">01</span>
-              <div>
-                <strong data-i18n="route.step1.title">See it live</strong>
-                <p data-i18n="route.step1.copy">Use Circle Theorem Explorer to manipulate arcs, tangents, and cyclic shapes before answering anything.</p>
+        <div class="game-hero__side reveal reveal-delay-1">
+          <aside class="card game-hero__mission" aria-label="Suggested mission route">
+            <p class="game-hero__eyebrow" data-i18n="route.eyebrow">Suggested route</p>
+            <h2 class="heading-3" data-i18n="route.title">Build intuition, then speed.</h2>
+            <div class="game-route">
+              <div class="game-route__step">
+                <span class="game-route__index">01</span>
+                <div>
+                  <strong data-i18n="route.step1.title">See it live</strong>
+                  <p data-i18n="route.step1.copy">Use Circle Theorem Explorer to manipulate arcs, tangents, and cyclic shapes before answering anything.</p>
+                </div>
+              </div>
+              <div class="game-route__step">
+                <span class="game-route__index">02</span>
+                <div>
+                  <strong data-i18n="route.step2.title">Lock in theorem recall</strong>
+                  <p data-i18n="route.step2.copy">Move into Cyber Vault for calmer theorem questions with a timer and score rhythm.</p>
+                </div>
+              </div>
+              <div class="game-route__step">
+                <span class="game-route__index">03</span>
+                <div>
+                  <strong data-i18n="route.step3.title">Sharpen judgement</strong>
+                  <p data-i18n="route.step3.copy">Finish in Angle Lab to build quicker central-angle to inscribed-angle recognition.</p>
+                </div>
               </div>
             </div>
-            <div class="game-route__step">
-              <span class="game-route__index">02</span>
-              <div>
-                <strong data-i18n="route.step2.title">Lock in theorem recall</strong>
-                <p data-i18n="route.step2.copy">Move into Cyber Vault for calmer theorem questions with a timer and score rhythm.</p>
+            <div class="game-route__summary">
+              <p class="game-route__summary-eyebrow" data-i18n="route.outcomeEyebrow">Session outcome</p>
+              <p class="game-route__summary-copy" data-i18n="route.outcomeCopy">Follow this order to move from seeing a theorem, to naming it, to using it quickly under pressure.</p>
+            </div>
+            <div class="game-route__stats" aria-label="Route summary">
+              <article class="game-route__stat">
+                <strong class="game-route__stat-value" data-i18n="route.stat1Value">3 stages</strong>
+                <span class="game-route__stat-label" data-i18n="route.stat1Label">from concept to speed</span>
+              </article>
+              <article class="game-route__stat">
+                <strong class="game-route__stat-value" data-i18n="route.stat2Value">GCSE</strong>
+                <span class="game-route__stat-label" data-i18n="route.stat2Label">aligned practice flow</span>
+              </article>
+              <article class="game-route__stat">
+                <strong class="game-route__stat-value" data-i18n="route.stat3Value">Mixed</strong>
+                <span class="game-route__stat-label" data-i18n="route.stat3Label">visual, recall, judgement</span>
+              </article>
+            </div>
+            <div class="game-route__footer" aria-label="Learning outcomes">
+              <div class="game-route__meter" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="game-route__pills">
+                <span data-i18n="path.pill1">Visual understanding</span>
+                <span data-i18n="path.pill2">Theorem recall</span>
+                <span data-i18n="path.pill3">Quick judgement</span>
               </div>
             </div>
-            <div class="game-route__step">
-              <span class="game-route__index">03</span>
-              <div>
-                <strong data-i18n="route.step3.title">Sharpen judgement</strong>
-                <p data-i18n="route.step3.copy">Finish in Angle Lab to build quicker central-angle to inscribed-angle recognition.</p>
-              </div>
+          </aside>
+
+          <section class="card game-hero__support" aria-label="Study guidance">
+            <p class="game-hero__eyebrow">Study tip</p>
+            <h2 class="heading-3 game-hero__support-title">Pick the mode that fits your practice goal.</h2>
+            <p class="game-hero__support-copy">Start with one focus, or run the full sequence for a complete warm-up.</p>
+            <div class="game-hero__support-grid">
+              <article class="game-hero__support-item">
+                <span class="game-hero__support-kicker">Start here</span>
+                <strong>Explorer</strong>
+                <p>Best for seeing the theorem move.</p>
+              </article>
+              <article class="game-hero__support-item">
+                <span class="game-hero__support-kicker">Build recall</span>
+                <strong>Cyber Vault</strong>
+                <p>Best for calm recall and naming.</p>
+              </article>
+              <article class="game-hero__support-item">
+                <span class="game-hero__support-kicker">Finish fast</span>
+                <strong>Angle Lab</strong>
+                <p>Best for quick judgement rounds.</p>
+              </article>
             </div>
-          </div>
-        </aside>
+          </section>
+        </div>
       </div>
     </section>
 
