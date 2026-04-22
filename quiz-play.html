@@ -192,6 +192,8 @@
     const quizMode = quizSettings.mode || 'practice';
     const quizQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
     const selectedAnswers = new Array(quizQuestions.length).fill(null);
+    const practiceSubmissionResults = new Array(quizQuestions.length).fill(null);
+    const testQuestionSubmitted = new Array(quizQuestions.length).fill(false);
     const PRACTICE_TIME_LIMIT = 60;
     const TEST_TIME_LIMIT = quizQuestions.length * 60;
     const practiceTimerStates = new Array(quizQuestions.length).fill('idle');
@@ -313,6 +315,36 @@
       progressText.textContent = `${progress}%`;
     }
 
+    function setSubmitButtonState() {
+      const isPracticeRetry = quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] === 'incorrect';
+      const isPracticeCorrect = quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] === 'correct';
+      const isTestSubmitted = quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex];
+
+      btnSubmit.textContent = isPracticeRetry
+        ? quizCopy('play.retry', 'Try Again')
+        : quizCopy('play.submit', 'Submit');
+      btnSubmit.disabled = isPracticeCorrect || isTestSubmitted;
+    }
+
+    function setCurrentQuestionInputsDisabled(disabled) {
+      optionsList.querySelectorAll('input[name="answer"]').forEach((input) => {
+        input.disabled = disabled;
+      });
+    }
+
+    function clearQuestionFeedback() {
+      feedbackBox.textContent = '';
+      analysisContent.textContent = '';
+    }
+
+    function resetPracticeQuestion() {
+      selectedAnswers[currentQuestionIndex] = null;
+      practiceSubmissionResults[currentQuestionIndex] = null;
+      practiceTimerStates[currentQuestionIndex] = 'running';
+      practiceRemainingTime = PRACTICE_TIME_LIMIT;
+      renderQuestion();
+    }
+
     function isQuizFullyAnswered() {
       return quizQuestions.length > 0 && selectedAnswers.every(answer => answer !== null);
     }
@@ -378,15 +410,32 @@
         .join('');
 
       renderQuestionImage(currentQuestion);
-      analysisContent.textContent = `${quizCopy('play.mode', 'Mode')}: ${(quizSettings.mode || 'practice').replace('_', ' ')}\n${quizCopy('play.level', 'Selected level')}: ${selectedLevel}\n${quizCopy('play.questionId', 'Question ID')}: ${currentQuestion.id}`;
-      feedbackBox.textContent = '';
+      clearQuestionFeedback();
       btnLast.disabled = currentQuestionIndex === 0;
       btnNext.disabled = currentQuestionIndex === quizQuestions.length - 1;
       updateProgress();
       syncTimerForCurrentQuestion(navigationSource);
+      setSubmitButtonState();
+      setCurrentQuestionInputsDisabled(
+        (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] !== null)
+        || (quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex])
+      );
     }
 
     btnSubmit.addEventListener('click', () => {
+      if (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] === 'incorrect') {
+        resetPracticeQuestion();
+        return;
+      }
+
+      if (quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex]) {
+        return;
+      }
+
+      if (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] === 'correct') {
+        return;
+      }
+
       const selectedOption = document.querySelector('input[name="answer"]:checked');
       const currentQuestion = quizQuestions[currentQuestionIndex];
 
@@ -399,11 +448,15 @@
       updateProgress();
 
       if (quizMode === 'practice') {
+        practiceSubmissionResults[currentQuestionIndex] = selectedOption.value === currentQuestion.answer ? 'correct' : 'incorrect';
         practiceTimerStates[currentQuestionIndex] = 'submitted';
         clearCountdown();
-      } else if (isQuizFullyAnswered()) {
-        testQuizCompleted = true;
-        clearCountdown();
+      } else {
+        testQuestionSubmitted[currentQuestionIndex] = true;
+        if (isQuizFullyAnswered()) {
+          testQuizCompleted = true;
+          clearCountdown();
+        }
       }
 
       if (selectedOption.value === currentQuestion.answer) {
@@ -412,6 +465,11 @@
         feedbackBox.textContent = `× ${quizCopy('play.incorrect', 'Incorrect.')}`;
       }
       analysisContent.textContent = `${quizCopy('play.correctAnswer', 'Correct answer')}: ${currentQuestion.answer}\n\n${currentQuestion.explanation}`;
+      setSubmitButtonState();
+      setCurrentQuestionInputsDisabled(
+        (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] !== null)
+        || (quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex])
+      );
     });
 
     btnLast.addEventListener('click', () => {
