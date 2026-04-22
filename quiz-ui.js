@@ -199,6 +199,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const dropdowns = document.querySelectorAll('.quiz-dropdown');
   const a11yToggle = document.getElementById('quiz-a11y-toggle');
   const a11yPanel = document.getElementById('quiz-a11y-panel');
+  const menuToggle = document.querySelector('.quiz-menu-toggle');
+  const mobileMenu = document.getElementById('quiz-mobile-menu');
+  const mobileMenuLinks = document.querySelectorAll('#quiz-mobile-menu a');
   const contrastToggle = document.getElementById('quiz-contrast-toggle');
   const motionToggle = document.getElementById('quiz-motion-toggle');
   const dyslexiaToggle = document.getElementById('quiz-dyslexia-toggle');
@@ -274,6 +277,12 @@ document.addEventListener('DOMContentLoaded', () => {
     a11yToggle.setAttribute('aria-expanded', 'false');
   }
 
+  function closeMobileMenu() {
+    if (!menuToggle || !mobileMenu) return;
+    mobileMenu.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
   if (a11yToggle && a11yPanel) {
     a11yToggle.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -290,6 +299,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeA11yPanel();
+    });
+  }
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const willOpen = mobileMenu.hidden;
+      mobileMenu.hidden = !willOpen;
+      menuToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    mobileMenuLinks.forEach((link) => {
+      link.addEventListener('click', () => closeMobileMenu());
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMobileMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) {
+        closeMobileMenu();
+      }
     });
   }
 

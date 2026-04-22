@@ -47,8 +47,29 @@
             <path d="M9 22l3-7 3 7"></path>
           </svg>
         </button>
+        <button
+          type="button"
+          class="quiz-menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="quiz-mobile-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
+
+    <nav id="quiz-mobile-menu" class="quiz-mobile-nav" aria-label="Mobile navigation menu" hidden>
+      <div class="quiz-site-header__inner quiz-site-header__inner--mobile-nav">
+        <ul class="quiz-mobile-nav__list">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="index.html#rules" data-i18n="nav.learn">Learn</a></li>
+          <li><a href="homepage_game/game.html" data-i18n="nav.game">Game</a></li>
+          <li><a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Quiz</a></li>
+          <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <aside class="quiz-a11y-panel" id="quiz-a11y-panel" role="complementary" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings">
@@ -100,15 +121,17 @@
     </div>
   </aside>
 
-  <nav class="quiz-breadcrumb" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
-    <a href="index.html" data-i18n="breadcrumb.home">Home</a>
-    <span aria-hidden="true">/</span>
-    <a href="quiz.html" data-i18n="breadcrumb.quiz">Quiz</a>
-    <span aria-hidden="true">/</span>
-    <span aria-current="page" data-i18n="breadcrumb.playing">Playing</span>
-  </nav>
+  <div class="quiz-breadcrumb-wrapper">
+    <nav class="quiz-breadcrumb" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
+      <a href="index.html" data-i18n="breadcrumb.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="quiz.html" data-i18n="breadcrumb.quiz">Quiz</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="breadcrumb.playing">Playing</span>
+    </nav>
+  </div>
 
-  <main class="main" id="main-content">
+  <main class="main quiz-play-layout" id="main-content">
 
     <!-- Left Part-->
     <div class="sidebar-left">
