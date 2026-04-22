@@ -201,7 +201,6 @@
       try {
         const lang = new URLSearchParams(window.location.search).get('lang')
           || localStorage.getItem('circlewise-language')
-          || document.documentElement.lang
           || 'en';
         return String(lang).toLowerCase().startsWith('zh') ? 'zh' : 'en';
       } catch (error) {
@@ -462,7 +461,7 @@
       }
     }
 
-    // ---------- 生成评估报告 (准确率、速度、未掌握知识点) ----------
+    // 生成评估报告 (准确率、速度、未掌握知识点)
     function generateAssessmentHTML() {
       if (!quizQuestions.length) {
         return '<p>No data available.</p>';
@@ -549,7 +548,6 @@
 
     function openAssessmentModal() {
       updateAssessmentModalText();
-      // 填充评估内容
       assessmentBody.innerHTML = generateAssessmentHTML();
 
       assessmentModal.hidden = false;
@@ -698,16 +696,31 @@
         .join('');
 
       renderQuestionImage(currentQuestion);
-      clearQuestionFeedback();
+      
+      const isAnsweredInPractice = quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] !== null;
+      const isAnsweredInTest = quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex];
+      
+      if (isAnsweredInPractice || isAnsweredInTest) {
+        const isCorrect = isAnsweredInPractice 
+          ? practiceSubmissionResults[currentQuestionIndex] === 'correct'
+          : testQuestionCorrect[currentQuestionIndex];
+        
+        if (isCorrect) {
+          feedbackBox.textContent = `✓ ${quizCopy('play.correct', 'Correct!')}`;
+        } else {
+          feedbackBox.textContent = `× ${quizCopy('play.incorrect', 'Incorrect.')}`;
+        }
+        analysisContent.textContent = `${quizCopy('play.correctAnswer', 'Correct answer')}: ${currentQuestion.answer}\n\n${localizedContent.explanationText}`;
+      } else {
+        clearQuestionFeedback();
+      }
+      
       btnLast.disabled = currentQuestionIndex === 0;
       btnNext.disabled = currentQuestionIndex === quizQuestions.length - 1;
       updateProgress();
       syncTimerForCurrentQuestion(navigationSource);
       setSubmitButtonState();
-      setCurrentQuestionInputsDisabled(
-        (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] !== null)
-        || (quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex])
-      );
+      setCurrentQuestionInputsDisabled(isAnsweredInPractice || isAnsweredInTest);
       updateNextButtonForAssessment();
     }
 
@@ -789,6 +802,11 @@
     updateAssessmentModalText();
     renderQuestion();
     bindModalEvents();
+
+    window.renderCurrentQuestion = function() {
+      clearCountdown();
+      renderQuestion('direct');
+    };
   </script>
 
 </body>

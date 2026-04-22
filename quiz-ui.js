@@ -497,6 +497,21 @@ document.addEventListener('DOMContentLoaded', () => {
     updateSoundIcon();
     const currentTheme = root.getAttribute('data-quiz-theme') || 'light';
     applyTheme(currentTheme);
+
+    // 1. 更新当前页面 URL 中的 lang 参数，确保 quiz-play 的 getCurrentLanguage 读取到最新值
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', safeLanguage);
+      window.history.replaceState({}, '', url);
+    } catch (e) {
+      // 忽略 URL 操作错误
+    }
+
+    // 2. 如果当前在答题页面，触发题目重新渲染以同步语言
+    if (window.location.pathname.includes('quiz-play.html') && typeof window.renderCurrentQuestion === 'function') {
+      window.renderCurrentQuestion();
+    }
+
     syncPreferenceLinks();
   }
 
