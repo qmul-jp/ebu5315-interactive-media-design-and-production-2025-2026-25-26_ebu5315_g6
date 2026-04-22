@@ -160,13 +160,13 @@
     <div class="quiz-assessment-modal__overlay"></div>
     <div class="quiz-assessment-modal__container">
       <header class="quiz-assessment-modal__header">
-        <h2 id="assessment-title">Assessment</h2>
+        <h2 id="assessment-title" data-i18n="play.assessment">Assessment</h2>
       </header>
       <div class="quiz-assessment-modal__body" id="assessment-body"></div>
       <div class="quiz-assessment-modal__footer">
-        <button class="btn-solid" id="assessmentPlayAgainBtn" type="button">Play Again</button>
-        <button class="btn-outline" id="assessmentNewQuizBtn" type="button">New Quiz</button>
-        <button class="btn-outline" id="assessmentCloseBtn" type="button">Close</button>
+        <button class="btn-solid" id="assessmentPlayAgainBtn" type="button" data-i18n="play.playAgain">Play Again</button>
+        <button class="btn-outline" id="assessmentNewQuizBtn" type="button" data-i18n="play.newQuiz">New Quiz</button>
+        <button class="btn-outline" id="assessmentCloseBtn" type="button" data-i18n="play.close">Close</button>
       </div>
     </div>
   </div>
@@ -222,7 +222,10 @@
           : (question.options_en || question.options || question.options_zh || {}),
         explanationText: isZh
           ? (question.explanation_zh || question.explanation || question.explanation_en || '')
-          : (question.explanation_en || question.explanation || question.explanation_zh || '')
+          : (question.explanation_en || question.explanation || question.explanation_zh || ''),
+        knowledgePoint: isZh
+          ? (question.knowledge_point_zh || question.knowledge_point || question.knowledge_point_en || '')
+          : (question.knowledge_point_en || question.knowledge_point || question.knowledge_point_zh || '')
       };
     }
 
@@ -240,6 +243,7 @@
     let selectedAnswers = [];
     let practiceSubmissionResults = [];
     let testQuestionSubmitted = [];
+    let testQuestionCorrect = [];   // 记录测试模式每题是否正确
     const PRACTICE_TIME_LIMIT = 60;
     let TEST_TIME_LIMIT = 0;
     let practiceTimerStates = [];
@@ -248,11 +252,15 @@
     let practiceRemainingTime = PRACTICE_TIME_LIMIT;
     let testRemainingTime = TEST_TIME_LIMIT;
     let testQuizCompleted = false;
+    
+    // 记录开始答题的时间戳 (用于评估速度)
+    let quizStartTimestamp = Date.now();
 
     function resetQuizProgressState() {
       selectedAnswers = new Array(quizQuestions.length).fill(null);
       practiceSubmissionResults = new Array(quizQuestions.length).fill(null);
       testQuestionSubmitted = new Array(quizQuestions.length).fill(false);
+      testQuestionCorrect = new Array(quizQuestions.length).fill(null);
       practiceTimerStates = new Array(quizQuestions.length).fill('idle');
       TEST_TIME_LIMIT = quizQuestions.length * 60;
       currentQuestionIndex = 0;
@@ -260,6 +268,7 @@
       testRemainingTime = TEST_TIME_LIMIT;
       testQuizCompleted = false;
       clearCountdown();
+      quizStartTimestamp = Date.now();   // 重置计时起点
     }
 
     function regenerateQuizQuestions() {
@@ -444,7 +453,7 @@
 
       if (canSubmitAssessment) {
         btnNext.disabled = false;
-        btnNext.textContent = getCurrentLanguage() === 'zh' ? '完成评估' : 'Finish';
+        btnNext.textContent = quizCopy('play.finishAssessment', getCurrentLanguage() === 'zh' ? '完成评估' : 'Finish');
         btnNext.setAttribute('data-assessment-ready', 'true');
       } else {
         btnNext.disabled = isLastQuestion;
@@ -453,9 +462,95 @@
       }
     }
 
+    // ---------- 生成评估报告 (准确率、速度、未掌握知识点) ----------
+    function generateAssessmentHTML() {
+      if (!quizQuestions.length) {
+        return '<p>No data available.</p>';
+      }
+
+      const lang = getCurrentLanguage();
+      const isZh = lang === 'zh';
+      
+      // 计算正确数
+      let correctCount = 0;
+      const wrongKnowledgePoints = [];
+      
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const question = quizQuestions[i];
+        const selected = selectedAnswers[i];
+        let isCorrect = false;
+        
+        if (quizMode === 'practice') {
+          isCorrect = practiceSubmissionResults[i] === 'correct';
+        } else {
+          // 测试模式
+          isCorrect = testQuestionCorrect[i] === true;
+        }
+        
+        if (isCorrect) {
+          correctCount++;
+        } else if (selected !== null) {
+          // 答错了 (或者未选但提交了？实际必须选才能提交，所以一定有selected)
+          const kp = getLocalizedQuestionContent(question).knowledgePoint;
+          if (kp) wrongKnowledgePoints.push(kp);
+        }
+      }
+      
+      const accuracy = quizQuestions.length ? ((correctCount / quizQuestions.length) * 100).toFixed(1) : '0.0';
+      
+      // 计算耗时 (秒)
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - quizStartTimestamp) / 1000));
+      const avgSecondsPerQuestion = quizQuestions.length ? (elapsedSeconds / quizQuestions.length).toFixed(1) : '0.0';
+      
+      // 未掌握知识点 (去重)
+      const uniqueWrongKPs = [...new Set(wrongKnowledgePoints)];
+      
+      let html = `
+        <div class="assessment-summary-card">
+          <div>
+            <div style="font-weight:600; margin-bottom:6px;">${isZh ? '正确率' : 'Accuracy'}</div>
+            <div class="assessment-summary-score">${correctCount} / ${quizQuestions.length}</div>
+          </div>
+          <div class="assessment-summary-percent">${accuracy}%</div>
+        </div>
+        
+        <div style="margin: 16px 0;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span>⏱️ ${isZh ? '答题速度' : 'Speed'}</span>
+            <span><strong>${avgSecondsPerQuestion} ${isZh ? '秒/题' : 'sec/question'}</strong>  (${isZh ? '总耗时' : 'total'} ${elapsedSeconds}s)</span>
+          </div>
+        </div>
+      `;
+      
+      // 知识点掌握情况
+      if (uniqueWrongKPs.length > 0) {
+        html += `<div style="margin-top:12px;"><strong>${isZh ? '📚 未掌握知识点' : '📚 Knowledge points to review'}:</strong></div>`;
+        html += `<ul style="margin-top:8px; padding-left:20px; color: var(--quiz-text-muted);">`;
+        uniqueWrongKPs.forEach(kp => {
+          html += `<li>${kp}</li>`;
+        });
+        html += `</ul>`;
+      } else {
+        const allCorrect = correctCount === quizQuestions.length;
+        html += `<p style="margin-top:16px; color: var(--quiz-primary);">`;
+        html += allCorrect 
+          ? (isZh ? '🎉 太棒了！所有知识点都已掌握！' : '🎉 Great! You mastered all knowledge points!')
+          : (isZh ? '暂无未掌握知识点记录。' : 'No unmastered knowledge points recorded.');
+        html += `</p>`;
+      }
+      
+      html += `<div class="assessment-meta" style="margin-top:16px;">`;
+      html += `<span>${isZh ? '模式' : 'Mode'}: ${quizMode === 'practice' ? (isZh ? '练习' : 'Practice') : (isZh ? '测试' : 'Test')}</span>`;
+      html += `<span>${isZh ? '级别' : 'Level'}: ${selectedLevel}</span>`;
+      html += `</div>`;
+      
+      return html;
+    }
+
     function openAssessmentModal() {
       updateAssessmentModalText();
-      assessmentBody.innerHTML = '';
+      // 填充评估内容
+      assessmentBody.innerHTML = generateAssessmentHTML();
 
       assessmentModal.hidden = false;
       assessmentModal.classList.add('is-open');
@@ -481,19 +576,19 @@
       const closeBtn = document.getElementById('assessmentCloseBtn');
 
       if (title) {
-        title.textContent = isZh ? '评估' : 'Assessment';
+        title.textContent = quizCopy('play.assessment', isZh ? '评估' : 'Assessment');
       }
 
       if (playAgainBtn) {
-        playAgainBtn.textContent = isZh ? '再试一次' : 'Play Again';
+        playAgainBtn.textContent = quizCopy('play.playAgain', isZh ? '再试一次' : 'Play Again');
       }
 
       if (newQuizBtn) {
-        newQuizBtn.textContent = isZh ? '新测验' : 'New Quiz';
+        newQuizBtn.textContent = quizCopy('play.newQuiz', isZh ? '新测验' : 'New Quiz');
       }
 
       if (closeBtn) {
-        closeBtn.textContent = isZh ? '关闭' : 'Close';
+        closeBtn.textContent = quizCopy('play.close', isZh ? '关闭' : 'Close');
       }
     }
 
@@ -641,20 +736,23 @@
 
       selectedAnswers[currentQuestionIndex] = selectedOption.value;
       updateProgress();
+      
+      const isAnswerCorrect = selectedOption.value === currentQuestion.answer;
 
       if (quizMode === 'practice') {
-        practiceSubmissionResults[currentQuestionIndex] = selectedOption.value === currentQuestion.answer ? 'correct' : 'incorrect';
+        practiceSubmissionResults[currentQuestionIndex] = isAnswerCorrect ? 'correct' : 'incorrect';
         practiceTimerStates[currentQuestionIndex] = 'submitted';
         clearCountdown();
       } else {
         testQuestionSubmitted[currentQuestionIndex] = true;
+        testQuestionCorrect[currentQuestionIndex] = isAnswerCorrect;   // 记录正误
         if (isQuizFullyAnswered()) {
           testQuizCompleted = true;
           clearCountdown();
         }
       }
 
-      if (selectedOption.value === currentQuestion.answer) {
+      if (isAnswerCorrect) {
         feedbackBox.textContent = `✓ ${quizCopy('play.correct', 'Correct!')}`;
       } else {
         feedbackBox.textContent = `× ${quizCopy('play.incorrect', 'Incorrect.')}`;
