@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "visual-title": "Match the Same Arc",
             "visual-note": "Use the central angle shown on the circle to estimate the matching inscribed angle.",
             "control-label": "Inscribed Angle",
-            "control-copy": "Move the slider until the purple angle matches the same intercepted arc.",
+            "control-copy": "Move the slider until the blue angle matches the same intercepted arc.",
             "btn-fire": "CHECK ANGLE",
             "summary-eyebrow": "Round Complete",
             "game-over-title": "TIME UP",
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "visual-title": "匹配同弧角度",
             "visual-note": "根据图中的圆心角，估算与同一段弧对应的圆周角。",
             "control-label": "圆周角",
-            "control-copy": "拖动滑杆，直到紫色角度与同一段弧匹配。",
+            "control-copy": "拖动滑杆，直到蓝色角度与同一段弧匹配。",
             "btn-fire": "检查角度",
             "summary-eyebrow": "本轮结束",
             "game-over-title": "时间到",
@@ -547,8 +547,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const styles = getComputedStyle(document.documentElement);
         return {
             blue: styles.getPropertyValue("--lab-blue").trim() || "#5ac8fa",
-            purple: styles.getPropertyValue("--lab-purple").trim() || "#bf5af2",
-            pink: styles.getPropertyValue("--lab-pink").trim() || "#ff5f96",
+            purple: styles.getPropertyValue("--lab-purple").trim() || "#0a84ff",
+            pink: styles.getPropertyValue("--lab-pink").trim() || "#64c5ff",
             green: styles.getPropertyValue("--lab-green").trim() || "#30d158",
             red: styles.getPropertyValue("--lab-red").trim() || "#ff453a",
             orange: styles.getPropertyValue("--lab-orange").trim() || "#ff9f0a",

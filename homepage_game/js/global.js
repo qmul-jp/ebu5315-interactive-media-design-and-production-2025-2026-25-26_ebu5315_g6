@@ -337,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!themeBtn) return;
     themeBtn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
     themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     themeBtn.innerHTML = theme === 'dark' ? iconMarkup.sun : iconMarkup.moon;
   }
 
@@ -354,6 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!soundBtn) return;
     soundBtn.innerHTML = SoundManager.muted ? '🔇' : '🔊';
     soundBtn.setAttribute('aria-label', SoundManager.muted ? 'Unmute sounds' : 'Mute sounds');
+    soundBtn.setAttribute('aria-pressed', SoundManager.muted ? 'false' : 'true');
     soundBtn.classList.toggle('muted', SoundManager.muted);
     soundBtn.innerHTML = SoundManager.muted ? iconMarkup.soundOff : iconMarkup.soundOn;
   }

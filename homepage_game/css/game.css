@@ -46,7 +46,7 @@
   right: -6rem;
   width: 18rem;
   height: 18rem;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(95, 182, 255, 0.24), transparent 70%);
 }
 
 .game-hero::after {
@@ -54,7 +54,7 @@
   left: -5rem;
   width: 16rem;
   height: 16rem;
-  background: radial-gradient(circle, rgba(191, 90, 242, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgba(163, 216, 255, 0.2), transparent 70%);
 }
 
 .game-hero__layout {
@@ -75,7 +75,7 @@
   font-size: clamp(2.9rem, 6vw, 5.5rem);
   line-height: 1.04;
   letter-spacing: -0.05em;
-  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 48%, #f0abfc 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #b7dbff 48%, #7ecfff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -110,7 +110,7 @@
   justify-content: flex-start;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04)),
-    linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(192, 132, 252, 0.08));
+    linear-gradient(135deg, rgba(95, 182, 255, 0.14), rgba(126, 207, 255, 0.08));
 }
 
 .game-stat__value {
@@ -137,7 +137,7 @@
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(14, 17, 35, 0.88), rgba(14, 17, 35, 0.68)),
-    linear-gradient(140deg, rgba(124, 58, 237, 0.14), rgba(236, 72, 153, 0.08));
+    linear-gradient(140deg, rgba(95, 182, 255, 0.14), rgba(126, 207, 255, 0.08));
 }
 
 .game-hero__mission::before {
@@ -255,7 +255,7 @@
   position: absolute;
   inset: auto -20% -60% -20%;
   height: 180px;
-  background: radial-gradient(circle at center, rgba(124, 58, 237, 0.24), transparent 70%);
+  background: radial-gradient(circle at center, rgba(95, 182, 255, 0.24), transparent 70%);
   pointer-events: none;
 }
 
@@ -279,26 +279,26 @@
 
 .game-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(124, 58, 237, 0.5);
+  border-color: rgba(124, 195, 255, 0.5);
   box-shadow: var(--shadow-lg);
 }
 
 .game-card--sniper::after {
-  background: radial-gradient(circle at center, rgba(191, 90, 242, 0.24), transparent 72%);
+  background: radial-gradient(circle at center, rgba(126, 207, 255, 0.24), transparent 72%);
 }
 
 .game-card--explorer::after {
-  background: radial-gradient(circle at center, rgba(236, 72, 153, 0.22), transparent 72%);
+  background: radial-gradient(circle at center, rgba(95, 182, 255, 0.22), transparent 72%);
 }
 
 .game-card--sniper .game-card__rail::before {
   width: 84%;
-  background: linear-gradient(90deg, #a855f7 0%, #ec4899 100%);
+  background: linear-gradient(90deg, #7ecfff 0%, #0a84ff 100%);
 }
 
 .game-card--explorer .game-card__rail::before {
   width: 58%;
-  background: linear-gradient(90deg, #7c3aed 0%, #f0abfc 100%);
+  background: linear-gradient(90deg, #64c5ff 0%, #0071e3 100%);
 }
 
 .game-card__tag {
@@ -382,7 +382,7 @@
   margin-top: var(--space-8);
   padding: var(--space-8, 2rem);
   border: 1px solid var(--border-glass);
-  background: linear-gradient(180deg, rgba(124, 58, 237, 0.1), rgba(192, 132, 252, 0.07));
+  background: linear-gradient(180deg, rgba(95, 182, 255, 0.1), rgba(126, 207, 255, 0.07));
   position: relative;
   z-index: 2;
   min-height: clamp(210px, 18vw, 280px);
@@ -422,7 +422,7 @@
 [data-theme="light"] .game-hero__mission {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 255, 0.94)),
-    linear-gradient(140deg, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.06));
+    linear-gradient(140deg, rgba(95, 182, 255, 0.08), rgba(126, 207, 255, 0.06));
   border-color: rgba(148, 163, 184, 0.22);
   box-shadow: 0 24px 60px rgba(148, 163, 184, 0.18);
 }
@@ -451,7 +451,7 @@
 }
 
 [data-theme="light"] .game-hero__title {
-  background: linear-gradient(135deg, #5b8df7 0%, #7ea4ff 46%, #9f7aea 100%);
+  background: linear-gradient(135deg, #4f86e8 0%, #7ecfff 46%, #64c5ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -460,14 +460,14 @@
 [data-theme="light"] .game-card {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 255, 0.96)),
-    linear-gradient(160deg, rgba(124, 58, 237, 0.07), rgba(236, 72, 153, 0.05));
+    linear-gradient(160deg, rgba(95, 182, 255, 0.07), rgba(126, 207, 255, 0.05));
   border-color: rgba(148, 163, 184, 0.2);
   box-shadow: 0 22px 50px rgba(148, 163, 184, 0.14);
 }
 
 [data-theme="light"] .game-card:hover {
-  border-color: rgba(124, 58, 237, 0.28);
-  box-shadow: 0 26px 60px rgba(124, 58, 237, 0.16);
+  border-color: rgba(124, 195, 255, 0.28);
+  box-shadow: 0 26px 60px rgba(10, 132, 255, 0.16);
 }
 
 [data-theme="light"] .game-card__tag,
