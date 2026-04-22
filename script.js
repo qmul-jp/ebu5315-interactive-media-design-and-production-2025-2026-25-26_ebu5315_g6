@@ -1624,6 +1624,13 @@ var slideWheelState = {
   lastSwitchTime: 0,
   accumulatedDelta: 0
 };
+var slideTouchState = {
+  startX: 0,
+  startY: 0,
+  endX: 0,
+  endY: 0,
+  isTracking: false
+};
 
 function updateSlides(index) {
   if (!slides.length) {
@@ -1721,6 +1728,80 @@ if (slides.length) {
         slideWheelState.accumulatedDelta = 0;
       },
       { passive: false }
+    );
+
+    slideshowTrack.addEventListener(
+      "touchstart",
+      function (event) {
+        var touch;
+
+        if (!event.touches || event.touches.length !== 1) {
+          slideTouchState.isTracking = false;
+          return;
+        }
+
+        touch = event.touches[0];
+        slideTouchState.startX = touch.clientX;
+        slideTouchState.startY = touch.clientY;
+        slideTouchState.endX = touch.clientX;
+        slideTouchState.endY = touch.clientY;
+        slideTouchState.isTracking = true;
+      },
+      { passive: true }
+    );
+
+    slideshowTrack.addEventListener(
+      "touchmove",
+      function (event) {
+        var touch;
+
+        if (!slideTouchState.isTracking || !event.touches || event.touches.length !== 1) {
+          return;
+        }
+
+        touch = event.touches[0];
+        slideTouchState.endX = touch.clientX;
+        slideTouchState.endY = touch.clientY;
+      },
+      { passive: true }
+    );
+
+    slideshowTrack.addEventListener(
+      "touchend",
+      function () {
+        var deltaX;
+        var deltaY;
+        var now;
+
+        if (!slideTouchState.isTracking) {
+          return;
+        }
+
+        slideTouchState.isTracking = false;
+        deltaX = slideTouchState.endX - slideTouchState.startX;
+        deltaY = slideTouchState.endY - slideTouchState.startY;
+        now = Date.now();
+
+        if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) {
+          return;
+        }
+
+        if (now - slideWheelState.lastSwitchTime < 320) {
+          return;
+        }
+
+        updateSlides(currentSlideIndex + (deltaX < 0 ? 1 : -1));
+        slideWheelState.lastSwitchTime = now;
+      },
+      { passive: true }
+    );
+
+    slideshowTrack.addEventListener(
+      "touchcancel",
+      function () {
+        slideTouchState.isTracking = false;
+      },
+      { passive: true }
     );
   }
 }

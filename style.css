@@ -1373,6 +1373,7 @@ background: var(--color-surface-muted);
 position: relative;
 cursor: ns-resize;
 border-radius: var(--radius-lg);
+touch-action: pan-y;
 transition:
 box-shadow var(--transition-fast),
 transform var(--transition-fast);
