@@ -405,13 +405,10 @@ button {
 /* Hamburger */
 .nav__hamburger {
   display: none;
-  flex-direction: column;
-  gap: 5px;
+  position: relative;
   width: 36px;
   height: 36px;
   padding: var(--space-2);
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.36);
@@ -429,21 +426,34 @@ button {
     0 12px 22px rgba(0, 0, 0, 0.18);
 }
 .nav__hamburger span {
-  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 18px;
   height: 1.5px;
   background: var(--text-primary);
   border-radius: var(--radius-full);
+  transform-origin: center;
   transition: all var(--transition-base);
 }
+.nav__hamburger span:nth-child(1) {
+  transform: translate(-50%, calc(-50% - 5px));
+}
+.nav__hamburger span:nth-child(2) {
+  transform: translate(-50%, -50%);
+}
+.nav__hamburger span:nth-child(3) {
+  transform: translate(-50%, calc(-50% + 5px));
+}
 .nav__hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 .nav__hamburger.active span:nth-child(2) {
   opacity: 0;
+  transform: translate(-50%, -50%) scaleX(0.2);
 }
 .nav__hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(5px, -5px);
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 .nav__hamburger:hover,
 .nav__hamburger.active {
@@ -599,6 +609,11 @@ button {
   transition: all var(--transition-base);
   text-decoration: none;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
 }
 
 .btn--primary {
@@ -625,7 +640,10 @@ button {
 .btn--gradient {
   background: var(--accent-gradient);
   color: #fff;
-  border: none;
+  border-color: rgba(219, 240, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 24px rgba(32, 98, 177, 0.2);
 }
 .btn--gradient:hover {
   transform: scale(1.02);
@@ -637,6 +655,10 @@ button {
   background: var(--bg-glass);
   color: var(--text-primary);
   backdrop-filter: blur(20px) saturate(160%);
+  border-color: rgba(183, 220, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 10px 22px rgba(80, 121, 176, 0.12);
 }
 .btn--ghost:hover {
   background: var(--bg-glass-hover);

@@ -547,6 +547,24 @@ document.addEventListener('DOMContentLoaded', () => {
     reveals.forEach(el => observer.observe(el));
   }
 
+  const deferredAnimations = document.querySelectorAll('.game-hero__diagram--deferred');
+  if (deferredAnimations.length > 0) {
+    if ('IntersectionObserver' in window) {
+      const animationObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            animationObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+
+      deferredAnimations.forEach(el => animationObserver.observe(el));
+    } else {
+      deferredAnimations.forEach(el => el.classList.add('is-visible'));
+    }
+  }
+
   // ---- Chatbot ----
   initChatbot();
 
