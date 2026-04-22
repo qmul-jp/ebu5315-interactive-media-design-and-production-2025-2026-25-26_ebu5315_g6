@@ -634,8 +634,70 @@ function returnToMenu() {
     switchScreen("start");
 }
 
+function polygonArea(points) {
+    let area = 0;
+
+    for (let i = 0; i < points.length; i += 1) {
+        const current = points[i];
+        const next = points[(i + 1) % points.length];
+        area += current.x * next.y - next.x * current.y;
+    }
+
+    return Math.abs(area) / 2;
+}
+
+function buildBalancedAngles() {
+    const TAU = Math.PI * 2;
+    const minGap = Math.PI / 5;
+    const maxGap = Math.PI * 0.8;
+    const minArea = 1.45;
+
+    for (let attempt = 0; attempt < 120; attempt += 1) {
+        const weights = Array.from({ length: 4 }, () => 0.35 + Math.random());
+        const weightTotal = weights.reduce((sum, value) => sum + value, 0);
+        const extraGapPool = TAU - minGap * 4;
+
+        const gaps = weights.map((weight) => minGap + (weight / weightTotal) * extraGapPool);
+        if (gaps.some((gap) => gap > maxGap)) {
+            continue;
+        }
+
+        const startAngle = Math.random() * TAU;
+        let angleCursor = startAngle;
+        const angles = [startAngle];
+
+        for (let index = 0; index < 3; index += 1) {
+            angleCursor += gaps[index];
+            angles.push(angleCursor);
+        }
+
+        const normalized = angles.map((angle) => {
+            const wrapped = angle % TAU;
+            return wrapped < 0 ? wrapped + TAU : wrapped;
+        }).sort((a, b) => a - b);
+
+        const unitPoints = normalized.map((angle) => ({
+            x: Math.cos(angle),
+            y: Math.sin(angle)
+        }));
+
+        if (polygonArea(unitPoints) >= minArea) {
+            return normalized;
+        }
+    }
+
+    const fallbackStart = Math.random() * TAU;
+    return [0, 1, 2, 3]
+        .map((index) => fallbackStart + index * (TAU / 4))
+        .map((angle) => {
+            const wrapped = angle % TAU;
+            return wrapped < 0 ? wrapped + TAU : wrapped;
+        })
+        .sort((a, b) => a - b);
+}
+
 function buildLevelData() {
-    const angles = Array.from({ length: 4 }, () => Math.random() * Math.PI * 2).sort((a, b) => a - b);
+    const angles = buildBalancedAngles();
     const knownValue = Math.floor(Math.random() * 81) + 50;
     const knownIndex = Math.floor(Math.random() * 4);
     const targetIndex = (knownIndex + 2) % 4;
@@ -660,10 +722,39 @@ function renderLevel(levelData) {
     const containerSize = vaultArea.clientWidth || 320;
     const center = containerSize / 2;
     const radius = containerSize * 0.41;
+    const labelPadding = Math.max(24, containerSize * 0.08);
     const points = levelData.angles.map((angle) => ({
         x: center + radius * Math.cos(angle),
         y: center + radius * Math.sin(angle)
     }));
+
+    function placeLabel(label, point, distance) {
+        const dx = point.x - center;
+        const dy = point.y - center;
+        const length = Math.hypot(dx, dy) || 1;
+        const ux = dx / length;
+        const uy = dy / length;
+
+        let x = point.x + ux * distance;
+        let y = point.y + uy * distance;
+
+        const isOutside =
+            x < labelPadding ||
+            x > containerSize - labelPadding ||
+            y < labelPadding ||
+            y > containerSize - labelPadding;
+
+        if (isOutside) {
+            x = point.x - ux * distance;
+            y = point.y - uy * distance;
+        }
+
+        x = Math.max(labelPadding, Math.min(containerSize - labelPadding, x));
+        y = Math.max(labelPadding, Math.min(containerSize - labelPadding, y));
+
+        label.style.left = `${x}px`;
+        label.style.top = `${y}px`;
+    }
 
     quadPoly.setAttribute("points", points.map((point) => `${point.x},${point.y}`).join(" "));
 
@@ -683,8 +774,7 @@ function renderLevel(levelData) {
     const knownLabel = document.createElement("div");
     knownLabel.className = "angle-label";
     knownLabel.innerText = `${levelData.knownValue}\u00B0`;
-    knownLabel.style.left = `${knownPoint.x}px`;
-    knownLabel.style.top = `${knownPoint.y - 20}px`;
+    placeLabel(knownLabel, knownPoint, Math.max(26, containerSize * 0.09));
     labelsLayer.appendChild(knownLabel);
 
     const allDots = document.querySelectorAll(".dot");
@@ -694,8 +784,7 @@ function renderLevel(levelData) {
     const targetLabel = document.createElement("div");
     targetLabel.className = "angle-label target-label";
     targetLabel.innerText = "?";
-    targetLabel.style.left = `${targetPoint.x}px`;
-    targetLabel.style.top = `${targetPoint.y - 25}px`;
+    placeLabel(targetLabel, targetPoint, Math.max(24, containerSize * 0.085));
     labelsLayer.appendChild(targetLabel);
 }
 

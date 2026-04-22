@@ -152,6 +152,8 @@ body {
 
 .screen.active {
     display: block;
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 .panel {
@@ -345,11 +347,6 @@ body {
 
 #start-screen .menu-buttons .control-btn {
     transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
-}
-
-#start-screen .menu-buttons .control-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 28px rgba(10, 132, 255, 0.16);
 }
 
 .control-btn {
@@ -672,13 +669,6 @@ svg.connections {
     text-overflow: ellipsis;
 }
 
-.key-btn:hover {
-    transform: translateY(-1px);
-    border-color: rgba(90, 200, 250, 0.56);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-}
-
 .key-btn:active {
     transform: translateY(0);
     background: rgba(90, 200, 250, 0.22);
@@ -690,7 +680,6 @@ svg.connections {
     color: var(--lab-green);
 }
 
-.btn-decrypt:hover,
 .btn-decrypt:active {
     background: rgba(48, 209, 88, 0.14);
     border-color: rgba(48, 209, 88, 0.85);
@@ -701,7 +690,6 @@ svg.connections {
     color: var(--lab-red);
 }
 
-.btn-clear:hover,
 .btn-clear:active {
     background: rgba(255, 69, 58, 0.14);
     border-color: rgba(255, 69, 58, 0.85);
@@ -881,11 +869,6 @@ svg.connections {
     border-color: rgba(16, 38, 66, 0.2);
 }
 
-[data-theme="light"] .key-btn:hover {
-    background: rgba(10, 132, 255, 0.12);
-    border-color: rgba(10, 132, 255, 0.4);
-}
-
 [data-theme="light"] .lab-back-btn,
 [data-theme="light"] .lab-mini-btn.btn--ghost,
 [data-theme="light"] .control-btn.btn--ghost {
@@ -893,14 +876,6 @@ svg.connections {
     border: 1px solid rgba(16, 38, 66, 0.16);
     color: #16324f;
     box-shadow: 0 8px 18px rgba(16, 38, 66, 0.08);
-}
-
-[data-theme="light"] .lab-back-btn:hover,
-[data-theme="light"] .lab-mini-btn.btn--ghost:hover,
-[data-theme="light"] .control-btn.btn--ghost:hover {
-    background: rgba(10, 132, 255, 0.14);
-    border-color: rgba(10, 132, 255, 0.28);
-    color: #0b4f95;
 }
 
 [data-theme="light"] .hud.card,
@@ -1042,6 +1017,43 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     animation: none !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    #start-screen .menu-buttons .control-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 28px rgba(10, 132, 255, 0.16);
+    }
+
+    .key-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(90, 200, 250, 0.56);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-decrypt:hover {
+        background: rgba(48, 209, 88, 0.14);
+        border-color: rgba(48, 209, 88, 0.85);
+    }
+
+    .btn-clear:hover {
+        background: rgba(255, 69, 58, 0.14);
+        border-color: rgba(255, 69, 58, 0.85);
+    }
+
+    [data-theme="light"] .key-btn:hover {
+        background: rgba(10, 132, 255, 0.12);
+        border-color: rgba(10, 132, 255, 0.4);
+    }
+
+    [data-theme="light"] .lab-back-btn:hover,
+    [data-theme="light"] .lab-mini-btn.btn--ghost:hover,
+    [data-theme="light"] .control-btn.btn--ghost:hover {
+        background: rgba(10, 132, 255, 0.14);
+        border-color: rgba(10, 132, 255, 0.28);
+        color: #0b4f95;
+    }
+}
+
 @media (max-width: 980px) {
     .game-layout {
         grid-template-columns: 1fr;
@@ -1061,6 +1073,11 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
 }
 
 @media (max-width: 640px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
     #start-screen .panel--hero {
         padding-top: 0.5rem;
     }
@@ -1083,36 +1100,50 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .lab-app {
+        height: auto;
+        min-height: 100svh;
         padding:
             calc(12px + env(safe-area-inset-top, 0px))
             12px
             calc(12px + env(safe-area-inset-bottom, 0px));
-        align-items: stretch;
+        display: flex;
+        align-items: center;
         justify-content: center;
     }
 
     .lab-shell {
         border-radius: 22px;
         width: 100%;
-        height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - (var(--space-4) * 2));
+        max-width: 560px;
+        height: auto;
         min-height: 0;
+        overflow: visible;
     }
 
     #game-screen {
-        height: 100%;
-        overflow: hidden;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
         padding-bottom: 10px;
     }
 
     .panel--game {
         gap: 0.5rem;
-        height: 100%;
-        grid-template-rows: auto minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+        grid-template-rows: auto auto;
     }
 
     .lab-topbar,
     .screen {
         padding: 12px;
+    }
+
+    .screen.active {
+        display: block;
+        flex: none;
+        min-height: auto;
+        overflow: visible;
     }
 
     .card,
@@ -1166,11 +1197,11 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .hud {
-        grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-        gap: 0.22rem 0.45rem;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.18rem 0.4rem;
         position: relative;
         z-index: 8;
-        padding: 0.42rem 0.5rem;
+        padding: 0.4rem 0.5rem;
         border-radius: 12px;
         background: rgba(9, 17, 31, 0.94);
         backdrop-filter: blur(16px);
@@ -1206,17 +1237,23 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .hud__actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.24rem;
-        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.3rem;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
     }
 
     .lab-mini-btn {
-        width: 100%;
-        padding-inline: 0.45rem;
-        min-height: 26px;
-        font-size: 0.62rem;
+        width: auto;
+        min-width: 0;
+        padding: 0.36rem 0.6rem;
+        min-height: 0;
+        font-size: 0.56rem;
+        line-height: 1.1;
+        border-radius: 999px;
     }
 
     .timer-container {
@@ -1225,11 +1262,11 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
 
     .game-layout {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
         gap: 0.5rem;
         align-items: stretch;
-        min-height: 0;
-        overflow: hidden;
+        min-height: auto;
+        overflow: visible;
     }
 
     .vault-panel,
@@ -1238,15 +1275,15 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .vault-panel {
-        padding: 0.75rem;
+        padding: 0.68rem;
         min-height: 0;
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
     }
 
     .controls {
         justify-content: flex-start;
-        padding: 0.62rem;
+        padding: 0.56rem;
         position: relative;
         z-index: 7;
         border-radius: 18px;
@@ -1277,30 +1314,40 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .rules-panel {
-        padding: 0.58rem 0.68rem;
+        padding: 0.5rem 0.62rem;
     }
 
     .rules-copy {
-        display: none;
+        display: block;
+        margin-top: 0.16rem;
+        font-size: 0.68rem;
+        line-height: 1.28;
+    }
+
+    .rules-title {
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
     }
 
     .rules-hint {
-        margin-top: 0.2rem;
-        font-size: 0.66rem;
-        line-height: 1.3;
+        display: none;
     }
 
     .visual-panel {
         min-height: 0;
         height: 100%;
-        padding: 0.3rem;
+        padding: 0.24rem;
         display: grid;
         place-items: center;
     }
 
+    .visual-panel::before {
+        inset: 10px;
+    }
+
     .vault-container {
-        width: clamp(164px, 48vw, 186px);
-        height: clamp(164px, 48vw, 186px);
+        width: clamp(188px, 58vw, 240px);
+        height: clamp(188px, 58vw, 240px);
         max-width: 100%;
         max-height: 100%;
     }
@@ -1408,6 +1455,10 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
         line-height: 1.35;
     }
 
+    .rules-hint {
+        display: none;
+    }
+
     .visual-panel {
         min-height: 0;
     }
@@ -1484,12 +1535,14 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .rules-copy {
-        display: none;
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.7rem;
+        line-height: 1.28;
     }
 
     .rules-hint {
-        margin-top: 0.15rem;
-        font-size: 0.72rem;
+        display: none;
     }
 
     .visual-panel {
