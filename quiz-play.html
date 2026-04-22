@@ -156,6 +156,21 @@
 
   </main>
 
+  <div class="quiz-assessment-modal" id="assessmentModal" role="dialog" aria-modal="true" aria-labelledby="assessment-title" hidden>
+    <div class="quiz-assessment-modal__overlay"></div>
+    <div class="quiz-assessment-modal__container">
+      <header class="quiz-assessment-modal__header">
+        <h2 id="assessment-title">Assessment</h2>
+      </header>
+      <div class="quiz-assessment-modal__body" id="assessment-body"></div>
+      <div class="quiz-assessment-modal__footer">
+        <button class="btn-solid" id="assessmentPlayAgainBtn" type="button">Play Again</button>
+        <button class="btn-outline" id="assessmentNewQuizBtn" type="button">New Quiz</button>
+        <button class="btn-outline" id="assessmentCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script src="quiz-data.js"></script>
   <script>
     const quizSettings = JSON.parse(sessionStorage.getItem('quizSettings') || '{}');
@@ -175,6 +190,8 @@
     const btnLast = document.getElementById('btn-last');
     const btnNext = document.getElementById('btn-next');
     const btnSubmit = document.getElementById('btn-submit');
+    const assessmentModal = document.getElementById('assessmentModal');
+    const assessmentBody = document.getElementById('assessment-body');
 
     function quizCopy(key, fallback) {
       return window.getQuizText ? window.getQuizText(key, fallback) : fallback;
@@ -219,18 +236,53 @@
     }
 
     const quizMode = quizSettings.mode || 'practice';
-    const quizQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
-    const selectedAnswers = new Array(quizQuestions.length).fill(null);
-    const practiceSubmissionResults = new Array(quizQuestions.length).fill(null);
-    const testQuestionSubmitted = new Array(quizQuestions.length).fill(false);
+    let quizQuestions = [];
+    let selectedAnswers = [];
+    let practiceSubmissionResults = [];
+    let testQuestionSubmitted = [];
     const PRACTICE_TIME_LIMIT = 60;
-    const TEST_TIME_LIMIT = quizQuestions.length * 60;
-    const practiceTimerStates = new Array(quizQuestions.length).fill('idle');
+    let TEST_TIME_LIMIT = 0;
+    let practiceTimerStates = [];
     let currentQuestionIndex = 0;
     let countdownInterval = null;
     let practiceRemainingTime = PRACTICE_TIME_LIMIT;
     let testRemainingTime = TEST_TIME_LIMIT;
     let testQuizCompleted = false;
+
+    function resetQuizProgressState() {
+      selectedAnswers = new Array(quizQuestions.length).fill(null);
+      practiceSubmissionResults = new Array(quizQuestions.length).fill(null);
+      testQuestionSubmitted = new Array(quizQuestions.length).fill(false);
+      practiceTimerStates = new Array(quizQuestions.length).fill('idle');
+      TEST_TIME_LIMIT = quizQuestions.length * 60;
+      currentQuestionIndex = 0;
+      practiceRemainingTime = PRACTICE_TIME_LIMIT;
+      testRemainingTime = TEST_TIME_LIMIT;
+      testQuizCompleted = false;
+      clearCountdown();
+    }
+
+    function regenerateQuizQuestions() {
+      if (!questionPool.length) {
+        quizQuestions = [];
+        resetQuizProgressState();
+        return;
+      }
+
+      const currentSignature = quizQuestions.map((question) => question.id).join('|');
+      let nextQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
+
+      if (questionPool.length > totalQuestions && nextQuestions.length > 1) {
+        let attempts = 0;
+        while (attempts < 5 && nextQuestions.map((question) => question.id).join('|') === currentSignature) {
+          nextQuestions = shuffleQuestions(questionPool).slice(0, totalQuestions);
+          attempts += 1;
+        }
+      }
+
+      quizQuestions = nextQuestions;
+      resetQuizProgressState();
+    }
 
     function formatRemainingTime(totalSeconds) {
       const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
@@ -378,6 +430,113 @@
       return quizQuestions.length > 0 && selectedAnswers.every(answer => answer !== null);
     }
 
+    function updateNextButtonForAssessment() {
+      const isLastQuestion = currentQuestionIndex === quizQuestions.length - 1;
+      let canSubmitAssessment = false;
+
+      if (isLastQuestion) {
+        if (quizMode === 'practice') {
+          canSubmitAssessment = practiceSubmissionResults[currentQuestionIndex] !== null;
+        } else {
+          canSubmitAssessment = testQuestionSubmitted[currentQuestionIndex] === true;
+        }
+      }
+
+      if (canSubmitAssessment) {
+        btnNext.disabled = false;
+        btnNext.textContent = getCurrentLanguage() === 'zh' ? '完成评估' : 'Finish';
+        btnNext.setAttribute('data-assessment-ready', 'true');
+      } else {
+        btnNext.disabled = isLastQuestion;
+        btnNext.textContent = quizCopy('play.next', 'Next');
+        btnNext.removeAttribute('data-assessment-ready');
+      }
+    }
+
+    function openAssessmentModal() {
+      updateAssessmentModalText();
+      assessmentBody.innerHTML = '';
+
+      assessmentModal.hidden = false;
+      assessmentModal.classList.add('is-open');
+      document.getElementById('assessmentCloseBtn')?.focus();
+    }
+
+    function closeAssessmentModal() {
+      assessmentModal.classList.remove('is-open');
+      assessmentModal.hidden = true;
+    }
+
+    function resetQuizState() {
+      resetQuizProgressState();
+      closeAssessmentModal();
+      renderQuestion();
+    }
+
+    function updateAssessmentModalText() {
+      const isZh = getCurrentLanguage() === 'zh';
+      const title = document.getElementById('assessment-title');
+      const playAgainBtn = document.getElementById('assessmentPlayAgainBtn');
+      const newQuizBtn = document.getElementById('assessmentNewQuizBtn');
+      const closeBtn = document.getElementById('assessmentCloseBtn');
+
+      if (title) {
+        title.textContent = isZh ? '评估' : 'Assessment';
+      }
+
+      if (playAgainBtn) {
+        playAgainBtn.textContent = isZh ? '再试一次' : 'Play Again';
+      }
+
+      if (newQuizBtn) {
+        newQuizBtn.textContent = isZh ? '新测验' : 'New Quiz';
+      }
+
+      if (closeBtn) {
+        closeBtn.textContent = isZh ? '关闭' : 'Close';
+      }
+    }
+
+    function bindModalEvents() {
+      const assessmentCloseBtn = document.getElementById('assessmentCloseBtn');
+      const overlay = document.querySelector('.quiz-assessment-modal__overlay');
+      const playAgainBtn = document.getElementById('assessmentPlayAgainBtn');
+      const newQuizBtn = document.getElementById('assessmentNewQuizBtn');
+
+      [overlay].forEach((element) => {
+        if (element) {
+          element.addEventListener('click', closeAssessmentModal);
+        }
+      });
+
+      if (playAgainBtn) {
+        playAgainBtn.addEventListener('click', resetQuizState);
+      }
+
+      if (newQuizBtn) {
+        newQuizBtn.addEventListener('click', () => {
+          regenerateQuizQuestions();
+          closeAssessmentModal();
+          renderQuestion();
+        });
+      }
+
+      if (assessmentCloseBtn) {
+        assessmentCloseBtn.addEventListener('click', () => {
+          const target = window.withCircleWisePreferences
+            ? window.withCircleWisePreferences('quiz.html')
+            : 'quiz.html';
+          window.location.href = target;
+        });
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && assessmentModal.classList.contains('is-open')) {
+          closeAssessmentModal();
+        }
+      });
+    }
+
     function renderQuestionImage(currentQuestion) {
       imagePlaceholder.innerHTML = '';
 
@@ -454,6 +613,7 @@
         (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] !== null)
         || (quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex])
       );
+      updateNextButtonForAssessment();
     }
 
     btnSubmit.addEventListener('click', () => {
@@ -505,6 +665,7 @@
         (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] !== null)
         || (quizMode === 'test' && testQuestionSubmitted[currentQuestionIndex])
       );
+      updateNextButtonForAssessment();
     });
 
     btnLast.addEventListener('click', () => {
@@ -515,13 +676,21 @@
     });
 
     btnNext.addEventListener('click', () => {
+      if (btnNext.hasAttribute('data-assessment-ready')) {
+        openAssessmentModal();
+        return;
+      }
+
       if (currentQuestionIndex < quizQuestions.length - 1) {
         currentQuestionIndex += 1;
         renderQuestion('next');
       }
     });
 
+    regenerateQuizQuestions();
+    updateAssessmentModalText();
     renderQuestion();
+    bindModalEvents();
   </script>
 
 </body>
