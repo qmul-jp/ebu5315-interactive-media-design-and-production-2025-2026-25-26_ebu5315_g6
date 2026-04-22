@@ -2,6 +2,8 @@ window.QUESTION_BANK = {
   level1: [
     {
       id: "L1Q01",
+      knowledge_point_en: "Circumference Formula",
+      knowledge_point_zh: "圆的周长公式",
       question_en: "Which formula correctly calculates the circumference of a circle with radius r?",
       question_zh: "下列哪个公式能正确计算半径为 r 的圆的周长？",
       options_en: {
@@ -23,6 +25,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q02",
+      knowledge_point_en: "Circumference Calculation",
+      knowledge_point_zh: "圆的周长计算",
       question_en: "A circle has radius 7 cm. Calculate its circumference. (Use π ≈ 3.14)",
       question_zh: "一个圆的半径是 7 cm。求它的周长。（使用 π ≈ 3.14）",
       options_en: {
@@ -44,6 +48,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q03",
+      knowledge_point_en: "Area Formula",
+      knowledge_point_zh: "圆的面积公式",
       question_en: "Which formula gives the area of a circle with radius r?",
       question_zh: "下列哪个公式表示半径为 r 的圆的面积？",
       options_en: {
@@ -65,6 +71,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q04",
+      knowledge_point_en: "Area Calculation",
+      knowledge_point_zh: "圆的面积计算",
       question_en: "Find the area of a circle with diameter 10 cm. (Use π ≈ 3.14)",
       question_zh: "已知圆的直径为 10 cm，求面积。（使用 π ≈ 3.14）",
       options_en: {
@@ -86,6 +94,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q05",
+      knowledge_point_en: "Radius from Circumference",
+      knowledge_point_zh: "由周长求半径",
       question_en: "A circle has circumference 62.8 cm. What is its radius? (Use π ≈ 3.14)",
       question_zh: "一个圆的周长是 62.8 cm。它的半径是多少？（使用 π ≈ 3.14）",
       options_en: {
@@ -107,6 +117,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q06",
+      knowledge_point_en: "Radius from Area",
+      knowledge_point_zh: "由面积求半径",
       question_en: "A circle has area 113.04 cm². What is its radius? (Use π ≈ 3.14)",
       question_zh: "一个圆的面积是 113.04 cm²。它的半径是多少？（使用 π ≈ 3.14）",
       options_en: {
@@ -128,6 +140,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q07",
+      knowledge_point_en: "Diameter and Radius Relationship",
+      knowledge_point_zh: "直径与半径关系",
       question_en: "A circle's diameter is 24 cm. What is its radius?",
       question_zh: "一个圆的直径是 24 cm。它的半径是多少？",
       options_en: {
@@ -149,6 +163,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q08",
+      knowledge_point_en: "Semicircle Perimeter",
+      knowledge_point_zh: "半圆周长",
       question_en: "A semicircle has diameter 14 cm. What is its total perimeter? (Use π ≈ 3.14)",
       question_zh: "一个半圆的直径是 14 cm。它的总周长是多少？（使用 π ≈ 3.14）",
       options_en: {
@@ -170,6 +186,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q09",
+      knowledge_point_en: "Circumference Application",
+      knowledge_point_zh: "圆的周长应用",
       question_en: "A bicycle wheel has radius 35 cm. How far does it travel in one complete rotation? (Use π ≈ 3.14)",
       question_zh: "一个自行车轮半径为 35 cm。转一整圈前进多远？（使用 π ≈ 3.14）",
       options_en: {
@@ -191,6 +209,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q10",
+      knowledge_point_en: "Radius and Area Scaling",
+      knowledge_point_zh: "半径与面积变化关系",
       question_en: "Circle A has radius 3 cm. Circle B has radius 6 cm. Circle B's area is how many times larger than Circle A's?",
       question_zh: "圆 A 的半径是 3 cm，圆 B 的半径是 6 cm。圆 B 的面积是圆 A 的几倍？",
       options_en: {
@@ -212,6 +232,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q11",
+      knowledge_point_en: "Annulus Area",
+      knowledge_point_zh: "圆环面积",
       question_en: "A circular flower bed has a radius of 4 m. A 1 m-wide ring path is built around it. Find the area of the path. (Use π ≈ 3.14)",
       question_zh: "一个圆形花坛的半径是4米，周围铺一条宽1米的环形小路，求小路的面积。（使用π ≈ 3.14）",
       options_en: {
@@ -233,6 +255,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q12",
+      knowledge_point_en: "Diameter from Circumference",
+      knowledge_point_zh: "由周长求直径",
       question_en: "A circle has a circumference of 31.4 cm. Find its diameter. (Use π ≈ 3.14)",
       question_zh: "一个圆的周长是31.4厘米，求它的直径。（使用π ≈ 3.14）",
       options_en: {
@@ -254,6 +278,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q13",
+      knowledge_point_en: "Radius from Area",
+      knowledge_point_zh: "由面积求半径",
       question_en: "A circle has an area of 78.5 cm². Find its radius. (Use π ≈ 3.14)",
       question_zh: "一个圆的面积是78.5 cm²，求它的半径。（使用π ≈ 3.14）",
       options_en: {
@@ -275,6 +301,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q14",
+      knowledge_point_en: "Semicircle Perimeter",
+      knowledge_point_zh: "半圆周长",
       question_en: "A semicircle has radius 6 cm. Find its perimeter (including the diameter). (Use π ≈ 3.14)",
       question_zh: "一个半圆的半径是6 cm，求它的周长（包括直径）。（使用π ≈ 3.14）",
       options_en: {
@@ -296,6 +324,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L1Q15",
+      knowledge_point_en: "Circumference Application",
+      knowledge_point_zh: "圆的周长应用",
       question_en: "A wheel has a diameter of 70 cm. How many meters does it travel in 100 rotations? (Use π ≈ 3.14)",
       question_zh: "一个车轮的直径是70 cm，转动100圈能前进多少米？（使用π ≈ 3.14，结果保留整数）",
       options_en: {
@@ -319,6 +349,8 @@ window.QUESTION_BANK = {
   level2: [
     {
       id: "L2Q01",
+      knowledge_point_en: "Arc Length Formula",
+      knowledge_point_zh: "扇形弧长公式",
       question_en: "Which formula gives the arc length of a sector with central angle θ° and radius r?",
       question_zh: "已知扇形圆心角为 θ°、半径为 r，下列哪个是弧长公式？",
       options_en: {
@@ -340,6 +372,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q02",
+      knowledge_point_en: "Arc Length Calculation",
+      knowledge_point_zh: "扇形弧长计算",
       question_en: "A sector has central angle 120° and radius 9 cm. Find the arc length. (Leave in terms of π)",
       question_zh: "一个扇形的圆心角为 120°，半径为 9 cm。求弧长。（保留 π）",
       options_en: {
@@ -361,6 +395,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q03",
+      knowledge_point_en: "Sector Area Calculation",
+      knowledge_point_zh: "扇形面积计算",
       question_en: "Find the area of a sector with radius 12 cm and central angle 90°. (Use π ≈ 3.14)",
       question_zh: "半径为 12 cm、圆心角为 90° 的扇形面积是多少？（使用 π ≈ 3.14）",
       options_en: {
@@ -382,6 +418,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q04",
+      knowledge_point_en: "Central Angle from Arc Length",
+      knowledge_point_zh: "由弧长求圆心角",
       question_en: "A circle has radius 10 cm. An arc has length 5π cm. What is the central angle?",
       question_zh: "一个圆半径为 10 cm，某段弧长为 5π cm。该弧对应的圆心角是多少？",
       options_en: {
@@ -403,6 +441,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q05",
+      knowledge_point_en: "Inscribed Angle Theorem",
+      knowledge_point_zh: "圆周角定理",
       question_en: "A central angle subtends an arc of 80°. The inscribed angle subtending the same arc is:",
       question_zh: "一个圆心角所对弧为 80°，同弧所对的圆周角是多少？",
       options_en: {
@@ -424,6 +464,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q06",
+      knowledge_point_en: "Angle in a Semicircle",
+      knowledge_point_zh: "半圆所对圆周角",
       question_en: "Angle ABC is inscribed in a semicircle where AC is the diameter. What is ∠ABC?",
       question_zh: "在半圆中，AC 为直径，∠ABC 是圆周角。问 ∠ABC 等于多少？",
       options_en: {
@@ -445,6 +487,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q07",
+      knowledge_point_en: "Tangent-Radius Theorem",
+      knowledge_point_zh: "切线与半径垂直",
       question_en: "A tangent touches a circle at point P. The angle between the tangent and the radius OP is:",
       question_zh: "切线在点 P 与圆相切，切线与半径 OP 的夹角是多少？",
       options_en: {
@@ -466,6 +510,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q08",
+      knowledge_point_en: "Tangent Segments Theorem",
+      knowledge_point_zh: "切线长定理",
       question_en: "Two tangents PA and PB are drawn from external point P. If PA = 15 cm, what is PB?",
       question_zh: "从圆外点 P 引两条切线 PA、PB。若 PA = 15 cm，则 PB 是多少？",
       options_en: {
@@ -487,6 +533,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q09",
+      knowledge_point_en: "Distance from Center to Chord",
+      knowledge_point_zh: "弦心距",
       question_en: "A chord of length 16 cm is in a circle of radius 10 cm. What is the perpendicular distance from the centre to the chord?",
       question_zh: "半径为 10 cm 的圆中有一条长 16 cm 的弦。圆心到该弦的垂直距离是多少？",
       options_en: {
@@ -508,6 +556,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q10",
+      knowledge_point_en: "Intersecting Chords Angle Theorem",
+      knowledge_point_zh: "弦交角定理",
       question_en: "Two chords AB and CD intersect at E inside a circle. Arc AC = 60° and arc BD = 40°. Find ∠AEC.",
       question_zh: "圆内两弦 AB 与 CD 相交于 E。已知弧 AC = 60°，弧 BD = 40°，求 ∠AEC。",
       options_en: {
@@ -529,6 +579,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q11",
+      knowledge_point_en: "Central Angle from Arc Length",
+      knowledge_point_zh: "由弧长求圆心角",
       question_en: "A sector has radius 8 cm and arc length 4π cm. Find its central angle.",
       question_zh: "一个扇形的半径为8 cm，弧长为4π cm，求扇形的圆心角。",
       options_en: {
@@ -550,6 +602,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q12",
+      knowledge_point_en: "Central Angle from Sector Area",
+      knowledge_point_zh: "由扇形面积求圆心角",
       question_en: "A sector has area 20π cm² and radius 6 cm. Find its central angle.",
       question_zh: "一个扇形的面积为20π cm²，半径为6 cm，求扇形的圆心角。",
       options_en: {
@@ -571,6 +625,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q13",
+      knowledge_point_en: "Chord and Central Angle Relationship",
+      knowledge_point_zh: "弦与圆心角关系",
       question_en: "In circle O, chord AB has length equal to the radius. Find the central angle ∠AOB subtending AB.",
       question_zh: "在圆O中，弦AB的长度等于圆的半径，求弦AB所对的圆心角∠AOB的度数。",
       options_en: {
@@ -592,6 +648,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q14",
+      knowledge_point_en: "Tangent Angle and Central Angle",
+      knowledge_point_zh: "切线夹角与圆心角",
       question_en: "From external point P, two tangents touch a circle at A and B. If ∠APB = 70°, find central angle ∠AOB (O is the center).",
       question_zh: "从圆外一点P作圆的两条切线，切点分别为A和B。若∠APB = 70°，求圆心角∠AOB的度数（O为圆心）。",
       options_en: {
@@ -613,6 +671,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L2Q15",
+      knowledge_point_en: "Distance from Center to Chord",
+      knowledge_point_zh: "弦心距",
       question_en: "Given a circle O with radius 5 and distance from center to chord AB equal to 3, find the length of chord AB.",
       question_zh: "已知圆O的半径为5，弦AB的弦心距（圆心到弦的距离）为3，求弦AB的长度。",
       options_en: {
@@ -636,6 +696,8 @@ window.QUESTION_BANK = {
   level3: [
     {
       id: "L3Q01",
+      knowledge_point_en: "Cyclic Quadrilateral Properties",
+      knowledge_point_zh: "圆内接四边形性质",
       question_en: "ABCD is a cyclic quadrilateral. If ∠A = 75°, what is ∠C?",
       question_zh: "ABCD 是圆内接四边形。若 ∠A = 75°，则 ∠C 等于多少？",
       options_en: {
@@ -657,6 +719,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q02",
+      knowledge_point_en: "Alternate Segment Theorem",
+      knowledge_point_zh: "弦切角定理",
       question_en: "The angle between a tangent and a chord at A is 65°. By the alternate segment theorem, the inscribed angle in the alternate segment is:",
       question_zh: "在点 A 处，切线与弦的夹角为 65°。根据弦切角定理，另一弧上的圆周角是多少？",
       options_en: {
@@ -678,6 +742,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q03",
+      knowledge_point_en: "Intersecting Chords Theorem",
+      knowledge_point_zh: "弦交定理",
       question_en: "Chords PQ and RS intersect at T inside a circle. PT = 4, TQ = 9, RT = 6. Find TS.",
       question_zh: "圆内两弦 PQ、RS 交于 T。已知 PT = 4，TQ = 9，RT = 6，求 TS。",
       options_en: {
@@ -699,6 +765,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q04",
+      knowledge_point_en: "Tangent Length Formula",
+      knowledge_point_zh: "切线长公式",
       question_en: "External point P is 13 cm from centre O of a circle with radius 5 cm. Find the tangent length PT.",
       question_zh: "圆外点 P 到圆心 O 的距离为 13 cm，圆半径为 5 cm。求切线长 PT。",
       options_en: {
@@ -720,6 +788,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q05",
+      knowledge_point_en: "Standard Equation of a Circle",
+      knowledge_point_zh: "圆的标准方程",
       question_en: "What is the equation of a circle with centre (2, −3) and radius 4?",
       question_zh: "圆心为 (2, −3)、半径为 4 的圆，其方程是什么？",
       options_en: {
@@ -741,6 +811,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q06",
+      knowledge_point_en: "Standard Equation of a Circle",
+      knowledge_point_zh: "圆的标准方程",
       question_en: "Rewrite x² + y² + 4x − 6y − 12 = 0 in standard form. What is the radius?",
       question_zh: "将 x² + y² + 4x − 6y − 12 = 0 化为圆的标准式，半径是多少？",
       options_en: {
@@ -762,6 +834,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q07",
+      knowledge_point_en: "Cyclic Quadrilateral Properties",
+      knowledge_point_zh: "圆内接四边形性质",
       question_en: "In cyclic quadrilateral ABCD, ∠A = 2x and ∠C = x + 30°. Find x.",
       question_zh: "在圆内接四边形 ABCD 中，∠A = 2x，∠C = x + 30°，求 x。",
       options_en: {
@@ -783,6 +857,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q08",
+      knowledge_point_en: "Power of a Point Theorem",
+      knowledge_point_zh: "圆幂定理",
       question_en: "From external point P, a secant passes through A (nearer) and B (farther): PA = 4, PB = 9. What is the tangent length PT?",
       question_zh: "从圆外点 P 引一条割线，近点为 A、远点为 B。若 PA = 4，PB = 9，求切线长 PT。",
       options_en: {
@@ -804,6 +880,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q09",
+      knowledge_point_en: "Line and Circle Intersection",
+      knowledge_point_zh: "直线与圆的位置关系",
       question_en: "Does the line y = x + 3 intersect the circle x² + y² = 9?",
       question_zh: "直线 y = x + 3 与圆 x² + y² = 9 是否相交？",
       options_en: {
@@ -825,6 +903,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q10",
+      knowledge_point_en: "Inscribed Angle Theorem",
+      knowledge_point_zh: "圆周角定理",
       question_en: "O is the centre. Central angle AOB = 100°. Point C lies on the major arc. Find ∠ACB.",
       question_zh: "O 为圆心，圆心角 ∠AOB = 100°。点 C 在大弧上，求 ∠ACB。",
       options_en: {
@@ -846,6 +926,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q11",
+      knowledge_point_en: "Standard Equation of a Circle",
+      knowledge_point_zh: "圆的标准方程",
       question_en: "Given circle C: x² + y² − 6x + 4y − 12 = 0, find its center and radius.",
       question_zh: "圆C的方程为 x² + y² - 6x + 4y - 12 = 0，求圆心坐标和半径。",
       options_en: {
@@ -867,6 +949,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q12",
+      knowledge_point_en: "Equation of a Tangent Line",
+      knowledge_point_zh: "圆的切线方程",
       question_en: "Point P(4, 3) lies on circle x² + y² = 25. Find the tangent line at P.",
       question_zh: "点P(4, 3)在圆 x² + y² = 25 上，求过点P的圆的切线方程。",
       options_en: {
@@ -888,6 +972,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q13",
+      knowledge_point_en: "Position Relationship between Two Circles",
+      knowledge_point_zh: "两圆位置关系",
       question_en: "The circles x² + y² = 16 and (x − 5)² + y² = 9 have what positional relationship?",
       question_zh: "两圆的方程分别为 x² + y² = 16 和 (x - 5)² + y² = 9，它们的位置关系是？",
       options_en: {
@@ -909,6 +995,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q14",
+      knowledge_point_en: "Power of a Point Theorem",
+      knowledge_point_zh: "圆幂定理",
       question_en: "From an external point P, draw secants PAB and PCD. If PA = 6, AB = 4, and PC = 5, find PD (order: P-A-B and P-C-D).",
       question_zh: "从圆外一点P引割线PAB和PCD。若PA = 6，AB = 4，PC = 5，求PD的长度（点顺序为P-A-B和P-C-D）。",
       options_en: {
@@ -930,6 +1018,8 @@ window.QUESTION_BANK = {
     },
     {
       id: "L3Q15",
+      knowledge_point_en: "Cyclic Quadrilateral Properties",
+      knowledge_point_zh: "圆内接四边形性质",
       question_en: "In cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 3 : 4. Find ∠D.",
       question_zh: "在圆内接四边形ABCD中，∠A : ∠B : ∠C = 2 : 3 : 4，求∠D的度数。",
       options_en: {
