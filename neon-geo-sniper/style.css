@@ -161,10 +161,13 @@ body {
 
 .screen.active {
     display: block;
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 #game-screen {
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 #game-screen.active {
@@ -228,9 +231,9 @@ body {
 }
 
 .panel--game {
-    height: 100%;
+    height: auto;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
     gap: var(--space-5);
     min-height: 0;
 }
@@ -429,7 +432,7 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
     gap: var(--space-5);
-    min-height: 0;
+    min-height: auto;
 }
 
 .visual-panel,
@@ -822,13 +825,27 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
 }
 
 @media (max-width: 640px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
     .lab-app {
+        height: auto;
+        min-height: 100svh;
         padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .lab-shell {
-        height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1.5rem);
+        width: 100%;
+        max-width: 560px;
+        height: auto;
+        min-height: 0;
         border-radius: 20px;
+        overflow: visible;
     }
 
     .lab-topbar {
@@ -879,11 +896,17 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     #game-screen {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
         padding: 0.55rem;
     }
 
     .panel--game {
         gap: 0.45rem;
+        height: auto;
+        min-height: 0;
+        grid-template-rows: auto auto;
     }
 
     .hud {
@@ -912,7 +935,10 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .game-grid {
+        grid-template-columns: 1fr;
         gap: 0.45rem;
+        min-height: auto;
+        overflow: visible;
     }
 
     .visual-panel,
@@ -968,7 +994,6 @@ html[data-reduce-motion="true"] #start-screen .menu-buttons {
     }
 
     .lab-shell {
-        height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1rem);
         border-radius: 16px;
     }
 
