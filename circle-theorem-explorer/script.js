@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const settingsBackdrop = document.getElementById('settings-backdrop');
   const languageSelect = document.getElementById('language-select');
   const themeSelect = document.getElementById('theme-select');
+  const eyeCareSelect = document.getElementById('eye-care-select');
+  const colorblindSelect = document.getElementById('colorblind-select');
   const stagePanel = document.querySelector('.stage-panel');
   const theoremPanel = document.querySelector('.theorem-panel');
   const theoremPanelToggle = document.getElementById('theorem-panel-toggle');
@@ -29,9 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeTheoremId = 'centre-angle';
   let mobileView = 'diagram';
   let theoremPanelOpen = false;
+  let currentFontScale = 1;
   let currentSettings = {
     lang: 'en',
-    theme: 'dark'
+    theme: 'dark',
+    eyeCare: false,
+    colorBlind: false
   };
 
   const uiText = {
@@ -44,6 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
       settingsTitle: 'Settings',
       language: 'Language',
       theme: 'Theme',
+      eyeCare: 'Eye Care Mode',
+      colorBlind: 'Colour-blind Mode',
+      modeOn: 'On',
+      modeOff: 'Off',
       themeDark: 'Dark',
       themeLight: 'Light',
       heroEyebrow: 'Interactive GCSE Circle Geometry',
@@ -93,6 +102,11 @@ document.addEventListener('DOMContentLoaded', () => {
       tabNotes: '说明'
     }
   };
+
+  uiText.zh.eyeCare = '\u62a4\u773c\u6a21\u5f0f';
+  uiText.zh.colorBlind = '\u8272\u76f2\u6a21\u5f0f';
+  uiText.zh.modeOn = '\u5f00\u542f';
+  uiText.zh.modeOff = '\u5173\u95ed';
 
   const theoremDefs = [
     {
@@ -640,6 +654,18 @@ document.addEventListener('DOMContentLoaded', () => {
     saveSettings();
   });
 
+  eyeCareSelect.addEventListener('change', (event) => {
+    currentSettings.eyeCare = event.target.value === 'on';
+    applySettings();
+    saveSettings();
+  });
+
+  colorblindSelect.addEventListener('change', (event) => {
+    currentSettings.colorBlind = event.target.value === 'on';
+    applySettings();
+    saveSettings();
+  });
+
   theoremPanelToggle.addEventListener('click', () => {
     theoremPanelOpen = !theoremPanelOpen;
     syncTheoremPanel();
@@ -687,7 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `).join('');
 
-    svgEl.innerHTML = output.svg;
+    svgEl.innerHTML = applySvgTheme(output.svg);
   }
 
   function renderControls(theorem, state) {
@@ -715,7 +741,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="value-card__value">${item.value}</span>
           </div>
         `).join('');
-        svgEl.innerHTML = output.svg;
+        svgEl.innerHTML = applySvgTheme(output.svg);
       });
       controlListEl.appendChild(wrapper);
     });
@@ -734,6 +760,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getSharedPreference(key) {
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.readStorageValue === 'function') {
+      return window.CircleWiseSettings.readStorageValue(key);
+    }
     try {
       return localStorage.getItem(key);
     } catch (error) {
@@ -744,17 +773,19 @@ document.addEventListener('DOMContentLoaded', () => {
   function applySharedPreferences() {
     const lang = getUrlPreference('lang') || getSharedPreference('circlewise-language');
     const theme = getUrlPreference('theme') || getSharedPreference('circlewise-theme');
-    const font = Number(getUrlPreference('font') || getSharedPreference('circlewise-font-scale'));
+    const fontScale = getUrlPreference('font') || getSharedPreference('circlewise-font-scale');
 
     if (lang === 'en' || lang === 'zh') currentSettings.lang = lang;
     if (theme === 'dark' || theme === 'light') currentSettings.theme = theme;
-    if (!Number.isNaN(font) && font > 0) {
-      document.documentElement.style.fontSize = `${16 * Math.min(Math.max(font, 0.9), 1.15)}px`;
+    if (fontScale !== null && typeof fontScale !== 'undefined' && fontScale !== '') {
+      currentFontScale = Math.min(Math.max(Number(fontScale) || 1, 0.9), 1.15);
     }
 
     const contrast = getUrlPreference('contrast') || getSharedPreference('circlewise-contrast');
     const motion = getUrlPreference('motion') || getSharedPreference('circlewise-reduce-motion');
     const dyslexia = getUrlPreference('dyslexia') || getSharedPreference('circlewise-dyslexia');
+    const eyeCare = getUrlPreference('eyecare') || getSharedPreference('circlewise-eye-care') || getSharedPreference('circlewise-eyecare');
+    const colorBlind = getUrlPreference('colorblind') || getSharedPreference('circlewise-color-blind') || getSharedPreference('circlewise-colorblind');
 
     if (contrast === 'true') document.documentElement.setAttribute('data-contrast', 'high');
     else document.documentElement.removeAttribute('data-contrast');
@@ -762,34 +793,53 @@ document.addEventListener('DOMContentLoaded', () => {
     else document.documentElement.removeAttribute('data-reduce-motion');
     if (dyslexia === 'true') document.documentElement.setAttribute('data-dyslexia', 'true');
     else document.documentElement.removeAttribute('data-dyslexia');
+    currentSettings.eyeCare = eyeCare === 'true';
+    currentSettings.colorBlind = colorBlind === 'true';
   }
 
   function syncSharedPreferences() {
-    try {
-      localStorage.setItem('circlewise-language', currentSettings.lang);
-      localStorage.setItem('circlewise-theme', currentSettings.theme);
-    } catch (error) {
-      // Shared preferences are optional when storage is blocked.
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.saveSettings === 'function') {
+      window.CircleWiseSettings.saveSettings({
+        language: currentSettings.lang,
+        theme: currentSettings.theme,
+        fontScale: currentFontScale,
+        eyeCare: currentSettings.eyeCare,
+        colorBlind: currentSettings.colorBlind
+      });
+    } else {
+      try {
+        localStorage.setItem('circlewise-language', currentSettings.lang);
+        localStorage.setItem('circlewise-theme', currentSettings.theme);
+        localStorage.setItem('circlewise-font-scale', String(currentFontScale));
+        localStorage.setItem('circlewise-eye-care', currentSettings.eyeCare ? 'true' : 'false');
+        localStorage.setItem('circlewise-eyecare', currentSettings.eyeCare ? 'true' : 'false');
+        localStorage.setItem('circlewise-color-blind', currentSettings.colorBlind ? 'true' : 'false');
+        localStorage.setItem('circlewise-colorblind', currentSettings.colorBlind ? 'true' : 'false');
+      } catch (error) {
+        // Shared preferences are optional when storage is blocked.
+      }
     }
     syncPreferenceLinks();
   }
 
   function syncPreferenceLinks() {
-    const fontSize = parseFloat(document.documentElement.style.fontSize);
-    const font = Number.isNaN(fontSize) ? 1 : fontSize / 16;
-    const fontParam = String(Number(font.toFixed(2)) || 1);
     const contrast = document.documentElement.getAttribute('data-contrast') === 'high' ? 'true' : 'false';
     const motion = document.documentElement.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false';
     const dyslexia = document.documentElement.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false';
+    const eyeCare = currentSettings.eyeCare ? 'true' : 'false';
+    const colorBlind = currentSettings.colorBlind ? 'true' : 'false';
+    const fontScale = String(currentFontScale);
 
     try {
       const currentUrl = new URL(window.location.href);
       currentUrl.searchParams.set('theme', currentSettings.theme);
-      currentUrl.searchParams.set('font', fontParam);
       currentUrl.searchParams.set('lang', currentSettings.lang);
+      currentUrl.searchParams.set('font', fontScale);
       currentUrl.searchParams.set('contrast', contrast);
       currentUrl.searchParams.set('motion', motion);
       currentUrl.searchParams.set('dyslexia', dyslexia);
+      currentUrl.searchParams.set('eyecare', eyeCare);
+      currentUrl.searchParams.set('colorblind', colorBlind);
       window.history.replaceState(window.history.state, '', currentUrl.href);
     } catch (error) {
       // Leave the current URL unchanged if the browser blocks history updates.
@@ -804,11 +854,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const path = url.pathname.toLowerCase();
         if (!path.includes('.html') && !path.endsWith('/')) return;
         url.searchParams.set('theme', currentSettings.theme);
-        url.searchParams.set('font', fontParam);
         url.searchParams.set('lang', currentSettings.lang);
+        url.searchParams.set('font', fontScale);
         url.searchParams.set('contrast', contrast);
         url.searchParams.set('motion', motion);
         url.searchParams.set('dyslexia', dyslexia);
+        url.searchParams.set('eyecare', eyeCare);
+        url.searchParams.set('colorblind', colorBlind);
         link.href = url.href;
       } catch (error) {
         // Leave unusual URLs unchanged.
@@ -823,6 +875,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const parsed = JSON.parse(saved);
         if (parsed.lang === 'en' || parsed.lang === 'zh') currentSettings.lang = parsed.lang;
         if (parsed.theme === 'dark' || parsed.theme === 'light') currentSettings.theme = parsed.theme;
+        if (typeof parsed.fontScale !== 'undefined') {
+          currentFontScale = Math.min(Math.max(Number(parsed.fontScale) || 1, 0.9), 1.15);
+        }
+        currentSettings.eyeCare = parsed.eyeCare === true;
+        currentSettings.colorBlind = parsed.colorBlind === true;
       } catch (error) {
         // Ignore malformed settings.
       }
@@ -831,16 +888,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function saveSettings() {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentSettings));
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(Object.assign({}, currentSettings, {
+      fontScale: currentFontScale
+    })));
   }
 
   function applySettings() {
     const t = uiText[currentSettings.lang];
     document.documentElement.lang = currentSettings.lang === 'zh' ? 'zh-CN' : 'en';
     document.documentElement.setAttribute('data-theme', currentSettings.theme);
+    document.documentElement.style.fontSize = `${16 * currentFontScale}px`;
+    if (currentSettings.eyeCare) document.documentElement.setAttribute('data-eye-care', 'true');
+    else document.documentElement.removeAttribute('data-eye-care');
+    if (currentSettings.colorBlind) document.documentElement.setAttribute('data-colorblind', 'true');
+    else document.documentElement.removeAttribute('data-colorblind');
     document.title = t.title;
     languageSelect.value = currentSettings.lang;
     themeSelect.value = currentSettings.theme;
+    eyeCareSelect.value = currentSettings.eyeCare ? 'on' : 'off';
+    colorblindSelect.value = currentSettings.colorBlind ? 'on' : 'off';
 
     document.getElementById('breadcrumb-current').textContent = t.breadcrumb;
     document.getElementById('settings-toggle').textContent = t.settingsBtn;
@@ -849,8 +915,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('settings-title').textContent = t.settingsTitle;
     document.getElementById('language-label').textContent = t.language;
     document.getElementById('theme-label').textContent = t.theme;
+    document.getElementById('eye-care-label').textContent = t.eyeCare;
+    document.getElementById('colorblind-label').textContent = t.colorBlind;
     themeSelect.options[0].textContent = t.themeDark;
     themeSelect.options[1].textContent = t.themeLight;
+    eyeCareSelect.options[0].textContent = t.modeOff;
+    eyeCareSelect.options[1].textContent = t.modeOn;
+    colorblindSelect.options[0].textContent = t.modeOff;
+    colorblindSelect.options[1].textContent = t.modeOn;
     document.getElementById('hero-eyebrow').textContent = t.heroEyebrow;
     document.getElementById('hero-title').textContent = t.heroTitle;
     document.getElementById('hero-text').textContent = t.heroText;
@@ -936,6 +1008,26 @@ document.addEventListener('DOMContentLoaded', () => {
     return pointFrom(center, radius, angle);
   }
 
+  function applySvgTheme(svgMarkup) {
+    const colorMap = {
+      '#4da3ff': 'var(--explorer-diagram-primary)',
+      '#64c5ff': 'var(--explorer-diagram-secondary)',
+      '#30d158': 'var(--explorer-diagram-tertiary)',
+      '#ff9f0a': 'var(--explorer-diagram-highlight)',
+      '#ffffff': 'var(--explorer-diagram-neutral)',
+      'rgba(41,151,255,0.10)': 'var(--explorer-diagram-surface)',
+      'rgba(68, 78, 96, 0.42)': 'var(--explorer-diagram-outline)',
+      'rgba(255,255,255,0.18)': 'var(--explorer-diagram-outline)',
+      'rgba(41,151,255,0.08)': 'var(--explorer-diagram-inner-fill)',
+      'rgba(255,255,255,0.55)': 'var(--explorer-diagram-outer-fill)',
+      'rgba(255,255,255,0.02)': 'var(--explorer-diagram-outer-fill)',
+      'rgba(5, 7, 11, 0.88)': 'var(--explorer-diagram-label-stroke)',
+      'rgba(255, 255, 255, 0.96)': 'var(--explorer-diagram-label-stroke)'
+    };
+
+    return Object.keys(colorMap).reduce((markup, key) => markup.split(key).join(colorMap[key]), svgMarkup);
+  }
+
   function pointFrom(origin, distanceValue, angle) {
     const radians = (angle * Math.PI) / 180;
     return {
@@ -1015,7 +1107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </radialGradient>
       </defs>
       <circle cx="${center.x}" cy="${center.y}" r="${radius}" fill="url(#disc-gradient)" stroke="${outerStroke}" stroke-width="2.5"/>
-      <circle cx="${center.x}" cy="${center.y}" r="3.5" fill="#ffffff"/>
+      <circle cx="${center.x}" cy="${center.y}" r="3.5" fill="var(--explorer-diagram-neutral)"/>
     `;
   }
 

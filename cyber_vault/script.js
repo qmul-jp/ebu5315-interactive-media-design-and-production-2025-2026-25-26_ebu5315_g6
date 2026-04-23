@@ -12,6 +12,10 @@ const i18n = {
         sound: "Sound",
         sound_on: "On",
         sound_off: "Off",
+        eye_care: "Eye Care Mode",
+        color_blind: "Colour-blind Mode",
+        toggle_on: "On",
+        toggle_off: "Off",
         theme: "Theme",
         theme_dark: "Dark",
         theme_light: "Light",
@@ -57,6 +61,10 @@ const i18n = {
         sound: "\u97f3\u6548",
         sound_on: "\u5f00\u542f",
         sound_off: "\u5173\u95ed",
+        eye_care: "\u62a4\u773c\u6a21\u5f0f",
+        color_blind: "\u8272\u76f2\u6a21\u5f0f",
+        toggle_on: "\u5f00\u542f",
+        toggle_off: "\u5173\u95ed",
         theme: "\u4e3b\u9898",
         theme_dark: "\u6df1\u8272",
         theme_light: "\u6d45\u8272",
@@ -95,7 +103,9 @@ const DEFAULT_SETTINGS = {
     lang: "en",
     size: "md",
     theme: "dark",
-    sound: "on"
+    sound: "on",
+    eyeCare: false,
+    colorBlind: false
 };
 
 let currentSettings = { ...DEFAULT_SETTINGS };
@@ -113,6 +123,8 @@ const selLang = document.getElementById("sel-lang");
 const selSize = document.getElementById("sel-size");
 const selTheme = document.getElementById("sel-theme");
 const selSound = document.getElementById("sel-sound");
+const selEyeCare = document.getElementById("sel-eye-care");
+const selColorblind = document.getElementById("sel-colorblind");
 const btnClearData = document.getElementById("btn-clear-data");
 const confirmModal = document.getElementById("confirm-modal");
 const btnModalCancel = document.getElementById("btn-modal-cancel");
@@ -234,7 +246,9 @@ function clearSavedData() {
 
     currentSettings = {
         ...DEFAULT_SETTINGS,
-        lang: preservedLang
+        lang: preservedLang,
+        eyeCare: false,
+        colorBlind: false
     };
 
     normalizeSettings();
@@ -242,6 +256,8 @@ function clearSavedData() {
     selSize.value = currentSettings.size;
     selTheme.value = currentSettings.theme;
     selSound.value = currentSettings.sound;
+    selEyeCare.value = currentSettings.eyeCare ? "on" : "off";
+    selColorblind.value = currentSettings.colorBlind ? "on" : "off";
     applySettings();
 
     closeConfirmModal();
@@ -339,6 +355,16 @@ function initMenu() {
         }
     });
 
+    selEyeCare.addEventListener("change", (event) => {
+        currentSettings.eyeCare = event.target.value === "on";
+        applySettings();
+    });
+
+    selColorblind.addEventListener("change", (event) => {
+        currentSettings.colorBlind = event.target.value === "on";
+        applySettings();
+    });
+
     loadSettings();
     window.addEventListener("keydown", handleKeyboardInput);
     window.addEventListener("resize", scheduleLevelRerender);
@@ -361,6 +387,9 @@ function normalizeSettings() {
     if (!["on", "off"].includes(currentSettings.sound)) {
         currentSettings.sound = DEFAULT_SETTINGS.sound;
     }
+
+    currentSettings.eyeCare = currentSettings.eyeCare === true;
+    currentSettings.colorBlind = currentSettings.colorBlind === true;
 }
 
 function openSettings(fromScreen) {
@@ -397,6 +426,9 @@ function getUrlPreference(key) {
 }
 
 function getSharedPreference(key) {
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.readStorageValue === "function") {
+        return window.CircleWiseSettings.readStorageValue(key);
+    }
     try {
         return localStorage.getItem(key);
     } catch {
@@ -406,23 +438,36 @@ function getSharedPreference(key) {
 
 function fontSizeFromScale(value) {
     const scale = Number(value);
-    if (scale >= 1.12) return "lg";
+    if (scale >= 1.05) return "lg";
     if (scale <= 0.95) return "sm";
     return "md";
+}
+
+function scaleFromFontSize(size) {
+    if (size === "lg") return 1.1;
+    if (size === "sm") return 0.9;
+    return 1;
 }
 
 function applySharedPreferences() {
     const lang = getUrlPreference("lang") || getSharedPreference("circlewise-language");
     const theme = getUrlPreference("theme") || getSharedPreference("circlewise-theme");
-    const font = getUrlPreference("font") || getSharedPreference("circlewise-font-scale");
+    const sharedFontScale = getUrlPreference("font") || getSharedPreference("circlewise-font-scale");
 
     if (lang === "en" || lang === "zh") currentSettings.lang = lang;
     if (theme === "dark" || theme === "light") currentSettings.theme = theme;
-    if (font) currentSettings.size = fontSizeFromScale(font);
+    if (sharedFontScale !== null && typeof sharedFontScale !== "undefined" && sharedFontScale !== "") {
+        currentSettings.size = fontSizeFromScale(sharedFontScale);
+    }
+    const sharedMuted = getSharedPreference("circlewise-sound-muted");
+    if (sharedMuted === "true") currentSettings.sound = "off";
+    if (sharedMuted === "false") currentSettings.sound = "on";
 
     const contrast = getUrlPreference("contrast") || getSharedPreference("circlewise-contrast");
     const motion = getUrlPreference("motion") || getSharedPreference("circlewise-reduce-motion");
     const dyslexia = getUrlPreference("dyslexia") || getSharedPreference("circlewise-dyslexia");
+    const eyeCare = getUrlPreference("eyecare") || getSharedPreference("circlewise-eye-care") || getSharedPreference("circlewise-eyecare");
+    const colorBlind = getUrlPreference("colorblind") || getSharedPreference("circlewise-color-blind") || getSharedPreference("circlewise-colorblind");
 
     if (motion === "true") document.documentElement.setAttribute("data-reduce-motion", "true");
     else document.documentElement.removeAttribute("data-reduce-motion");
@@ -430,35 +475,58 @@ function applySharedPreferences() {
     else document.documentElement.removeAttribute("data-contrast");
     if (dyslexia === "true") document.documentElement.setAttribute("data-dyslexia", "true");
     else document.documentElement.removeAttribute("data-dyslexia");
+    currentSettings.eyeCare = eyeCare === "true";
+    currentSettings.colorBlind = colorBlind === "true";
 }
 
 function syncSharedPreferences() {
-    try {
-        localStorage.setItem("circlewise-language", currentSettings.lang);
-        localStorage.setItem("circlewise-theme", currentSettings.theme);
-        const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
-        localStorage.setItem("circlewise-font-scale", scale);
-    } catch {
-        // Shared preferences are optional when storage is blocked.
+    const fontScale = scaleFromFontSize(currentSettings.size);
+
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.saveSettings === "function") {
+        window.CircleWiseSettings.saveSettings({
+            language: currentSettings.lang,
+            theme: currentSettings.theme,
+            fontScale: fontScale,
+            soundMuted: currentSettings.sound !== "on",
+            eyeCare: currentSettings.eyeCare,
+            colorBlind: currentSettings.colorBlind
+        });
+    } else {
+        try {
+            localStorage.setItem("circlewise-language", currentSettings.lang);
+            localStorage.setItem("circlewise-theme", currentSettings.theme);
+            localStorage.setItem("circlewise-font-scale", String(fontScale));
+            localStorage.setItem("circlewise-sound-muted", currentSettings.sound === "on" ? "false" : "true");
+            localStorage.setItem("circlewise-eye-care", currentSettings.eyeCare ? "true" : "false");
+            localStorage.setItem("circlewise-eyecare", currentSettings.eyeCare ? "true" : "false");
+            localStorage.setItem("circlewise-color-blind", currentSettings.colorBlind ? "true" : "false");
+            localStorage.setItem("circlewise-colorblind", currentSettings.colorBlind ? "true" : "false");
+        } catch {
+            // Shared preferences are optional when storage is blocked.
+        }
     }
 
     syncPreferenceLinks();
 }
 
 function syncPreferenceLinks() {
-    const scale = currentSettings.size === "lg" ? "1.15" : currentSettings.size === "sm" ? "0.9" : "1";
     const contrast = document.documentElement.getAttribute("data-contrast") === "high" ? "true" : "false";
     const motion = document.documentElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false";
     const dyslexia = document.documentElement.getAttribute("data-dyslexia") === "true" ? "true" : "false";
+    const eyeCare = currentSettings.eyeCare ? "true" : "false";
+    const colorBlind = currentSettings.colorBlind ? "true" : "false";
+    const fontScale = String(scaleFromFontSize(currentSettings.size));
 
     try {
         const currentUrl = new URL(window.location.href);
         currentUrl.searchParams.set("theme", currentSettings.theme);
-        currentUrl.searchParams.set("font", scale);
         currentUrl.searchParams.set("lang", currentSettings.lang);
+        currentUrl.searchParams.set("font", fontScale);
         currentUrl.searchParams.set("contrast", contrast);
         currentUrl.searchParams.set("motion", motion);
         currentUrl.searchParams.set("dyslexia", dyslexia);
+        currentUrl.searchParams.set("eyecare", eyeCare);
+        currentUrl.searchParams.set("colorblind", colorBlind);
         window.history.replaceState(window.history.state, "", currentUrl.href);
     } catch {
         // Leave the current URL unchanged if the browser blocks history updates.
@@ -473,11 +541,13 @@ function syncPreferenceLinks() {
             const path = url.pathname.toLowerCase();
             if (!path.includes(".html") && !path.endsWith("/")) return;
             url.searchParams.set("theme", currentSettings.theme);
-            url.searchParams.set("font", scale);
             url.searchParams.set("lang", currentSettings.lang);
+            url.searchParams.set("font", fontScale);
             url.searchParams.set("contrast", contrast);
             url.searchParams.set("motion", motion);
             url.searchParams.set("dyslexia", dyslexia);
+            url.searchParams.set("eyecare", eyeCare);
+            url.searchParams.set("colorblind", colorBlind);
             link.href = url.href;
         } catch {
             // Leave unusual URLs unchanged.
@@ -520,8 +590,13 @@ function applySettings() {
 
     document.documentElement.classList.remove("text-size-sm", "text-size-md", "text-size-lg");
     document.documentElement.classList.add(`text-size-${currentSettings.size}`);
+    document.documentElement.style.fontSize = `${16 * scaleFromFontSize(currentSettings.size)}px`;
     document.documentElement.setAttribute("data-theme", currentSettings.theme);
     document.documentElement.lang = currentSettings.lang === "zh" ? "zh-CN" : "en";
+    if (currentSettings.eyeCare) document.documentElement.setAttribute("data-eye-care", "true");
+    else document.documentElement.removeAttribute("data-eye-care");
+    if (currentSettings.colorBlind) document.documentElement.setAttribute("data-colorblind", "true");
+    else document.documentElement.removeAttribute("data-colorblind");
     syncSharedPreferences();
 }
 

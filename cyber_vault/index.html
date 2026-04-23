@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-page-id="cyber-vault">
 
 <head>
     <meta charset="UTF-8">
@@ -8,6 +8,8 @@
     <title>Arcade Atlas | Cyber Vault</title>
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="style.css">
+    <script src="../settings-config.js"></script>
+    <script src="../settings-service.js"></script>
 </head>
 
 <body>
@@ -90,6 +92,22 @@
                             <select id="sel-sound" class="cyber-select">
                                 <option value="on" data-i18n="sound_on">On</option>
                                 <option value="off" data-i18n="sound_off">Off</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="sel-eye-care" data-i18n="eye_care">Eye Care Mode</label>
+                            <select id="sel-eye-care" class="cyber-select">
+                                <option value="off" data-i18n="toggle_off">Off</option>
+                                <option value="on" data-i18n="toggle_on">On</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="sel-colorblind" data-i18n="color_blind">Colour-blind Mode</label>
+                            <select id="sel-colorblind" class="cyber-select">
+                                <option value="off" data-i18n="toggle_off">Off</option>
+                                <option value="on" data-i18n="toggle_on">On</option>
                             </select>
                         </div>
 

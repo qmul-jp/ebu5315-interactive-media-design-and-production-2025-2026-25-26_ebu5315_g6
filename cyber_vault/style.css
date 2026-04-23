@@ -33,6 +33,70 @@
     --lab-red: #dc2626;
 }
 
+[data-contrast="high"] {
+    --lab-bg: linear-gradient(180deg, #000000 0%, #050505 100%);
+    --lab-grid: rgba(255, 255, 255, 0.18);
+    --lab-panel: rgba(0, 0, 0, 0.94);
+    --lab-panel-strong: rgba(0, 0, 0, 0.98);
+    --lab-border: rgba(255, 255, 255, 0.72);
+    --lab-cyan: #8fdcff;
+    --lab-violet: #5fb6ff;
+    --lab-green: #7dff9b;
+    --lab-orange: #ffd449;
+    --lab-red: #ff6b6b;
+}
+
+[data-theme="light"][data-contrast="high"] {
+    --lab-bg: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+    --lab-grid: rgba(0, 0, 0, 0.16);
+    --lab-panel: rgba(255, 255, 255, 0.98);
+    --lab-panel-strong: rgba(255, 255, 255, 1);
+    --lab-border: rgba(0, 0, 0, 0.72);
+    --lab-cyan: #005fcc;
+    --lab-violet: #005fcc;
+    --lab-green: #0f8f3c;
+    --lab-orange: #9a5b00;
+    --lab-red: #b10000;
+}
+
+[data-theme="light"][data-eye-care="true"]:not([data-contrast="high"]) {
+    --lab-bg: radial-gradient(circle at top, rgba(143, 203, 139, 0.2), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(199, 219, 171, 0.16), transparent 28%),
+        linear-gradient(180deg, #f2f6e8 0%, #edf3e1 55%, #f7fbf0 100%);
+    --lab-grid: rgba(79, 138, 91, 0.08);
+    --lab-panel: rgba(251, 253, 245, 0.82);
+    --lab-panel-strong: rgba(251, 253, 245, 0.94);
+    --lab-border: rgba(177, 198, 147, 0.24);
+    --lab-cyan: #4f8a5b;
+    --lab-violet: #366c46;
+    --lab-green: #4f8a5b;
+    --lab-orange: #c7a24a;
+    --lab-red: #b48a2c;
+}
+
+[data-theme="dark"][data-eye-care="true"]:not([data-contrast="high"]) {
+    --lab-bg: radial-gradient(circle at top, rgba(120, 156, 104, 0.2), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(159, 211, 139, 0.16), transparent 28%),
+        linear-gradient(180deg, #121814 0%, #172018 52%, #0f1510 100%);
+    --lab-grid: rgba(159, 211, 139, 0.08);
+    --lab-panel: rgba(26, 36, 28, 0.82);
+    --lab-panel-strong: rgba(18, 24, 20, 0.94);
+    --lab-border: rgba(126, 155, 120, 0.22);
+    --lab-cyan: #9fd38b;
+    --lab-violet: #6ca85f;
+    --lab-green: #9fd38b;
+    --lab-orange: #d8c57b;
+    --lab-red: #d8c57b;
+}
+
+[data-colorblind="true"] {
+    --lab-cyan: #0a84ff;
+    --lab-violet: #005fcc;
+    --lab-green: #ffd60a;
+    --lab-orange: #ffd60a;
+    --lab-red: #ffd60a;
+}
+
 html.text-size-sm {
     font-size: 14px;
 }
