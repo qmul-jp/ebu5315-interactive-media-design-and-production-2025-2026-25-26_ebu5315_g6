@@ -11,122 +11,70 @@
 <body>
   <a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 
-  <header class="quiz-site-header">
-    <div class="quiz-site-header__inner">
-      <a class="quiz-brand" href="index.html" aria-label="CircleWise homepage" data-i18n-aria-label="common.brandAria">
-        <span class="quiz-brand__mark" aria-hidden="true">○</span>
-        <span data-i18n="common.brandName">CircleWise</span>
+  <nav class="nav" role="navigation" aria-label="Main navigation" data-i18n-aria-label="common.navMain">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="CircleWise homepage" data-i18n-aria-label="common.brandAria">
+        <span class="nav__logo-icon">◯</span><span data-i18n="common.brandName">CircleWise</span>
       </a>
-
-      <nav class="quiz-nav" aria-label="Main navigation" data-i18n-aria-label="common.navMain">
-        <a href="index.html" data-i18n="nav.home">Home</a>
-        <a href="index.html#rules" data-i18n="nav.learn">Learn</a>
-        <a href="homepage_game/game.html" data-i18n="nav.game">Game</a>
-        <a href="quiz.html" class="active" aria-current="page" data-i18n="nav.quiz">Quiz</a>
-        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
-
-      <div class="quiz-tools" aria-label="Accessibility tools" data-i18n-aria-label="common.a11yTools">
-        <button type="button" class="quiz-tool-button quiz-tool-button--icon" id="quiz-sound-toggle" aria-label="Toggle sound" data-i18n-aria-label="common.toggleSound">
-          <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 14h3l4 4V6L8 10H5z"></path>
-            <path d="M16 9a5 5 0 0 1 0 6"></path>
-            <path d="M18.5 6.5a8.5 8.5 0 0 1 0 11"></path>
-          </svg>
-        </button>
-        <button type="button" class="quiz-tool-button quiz-tool-button--icon" data-quiz-theme-toggle aria-pressed="false" aria-label="Dark Mode" data-i18n-aria-label="tools.dark">
-          <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
-          </svg>
-        </button>
-        <button type="button" class="quiz-tool-button quiz-tool-button--icon" id="quiz-a11y-toggle" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings" aria-expanded="false">
-          <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="5" r="2.5"></circle>
-            <path d="M5 9.5h14"></path>
-            <path d="M12 9.5v5"></path>
-            <path d="M9 22l3-7 3 7"></path>
-          </svg>
-        </button>
-        <button
-          type="button"
-          class="quiz-menu-toggle"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="quiz-mobile-menu"
-        >
+      <ul class="nav__links">
+        <li><a href="index.html" class="nav__link" data-i18n="nav.home">Home</a></li>
+        <li><a href="index.html#rules" class="nav__link" data-i18n="nav.learn">Learn</a></li>
+        <li><a href="homepage_game/game.html" class="nav__link" data-i18n="nav.game">Game</a></li>
+        <li><a href="quiz.html" class="nav__link nav__link--active" id="nav-quiz" aria-current="page" data-i18n="nav.quiz">Quiz</a></li>
+        <li><a href="index.html#contact" class="nav__link" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="nav__actions" aria-label="Accessibility tools" data-i18n-aria-label="common.a11yTools">
+        <button class="nav__btn" id="sound-toggle" aria-label="Toggle sound" data-i18n-aria-label="common.toggleSound"></button>
+        <button class="nav__btn" id="theme-toggle" data-quiz-theme-toggle aria-label="Dark Mode" data-i18n-aria-label="tools.dark"></button>
+        <button class="nav__btn" id="a11y-toggle" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings" aria-expanded="false"></button>
+        <div class="nav__hamburger" id="nav-hamburger" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0">
           <span></span><span></span><span></span>
-        </button>
+        </div>
       </div>
     </div>
+  </nav>
 
-    <nav id="quiz-mobile-menu" class="quiz-mobile-nav" aria-label="Mobile navigation menu" hidden>
-      <div class="quiz-site-header__inner quiz-site-header__inner--mobile-nav">
-        <ul class="quiz-mobile-nav__list">
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li><a href="index.html#rules" data-i18n="nav.learn">Learn</a></li>
-          <li><a href="homepage_game/game.html" data-i18n="nav.game">Game</a></li>
-          <li><a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Quiz</a></li>
-          <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-  </header>
+  <div class="nav__mobile" id="nav-mobile" role="navigation" aria-label="Mobile navigation" data-i18n-aria-label="common.navMain">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="index.html#rules" data-i18n="nav.learn">Learn</a>
+    <a href="homepage_game/game.html" data-i18n="nav.game">Game</a>
+    <a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Quiz</a>
+    <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+  </div>
 
-  <aside class="quiz-a11y-panel" id="quiz-a11y-panel" role="complementary" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings">
-    <h2 class="quiz-a11y-panel__title" data-i18n="a11y.title">Accessibility</h2>
-    <div class="quiz-a11y-panel__group">
-      <span class="quiz-a11y-panel__label" data-i18n="tools.language">Language</span>
-      <div class="quiz-a11y-buttons">
-        <button type="button" class="quiz-a11y-button" data-language="en" aria-pressed="true">EN</button>
-        <button type="button" class="quiz-a11y-button" data-language="zh" aria-pressed="false">中文</button>
+  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings">
+    <h2 class="a11y-panel__title" data-i18n="a11y.title">Accessibility</h2>
+    <div class="a11y-panel__group">
+      <span class="a11y-panel__label" data-i18n="tools.language">Language</span>
+      <div class="a11y-font-btns">
+        <button class="a11y-font-btn active" data-language="en" aria-pressed="true">EN</button>
+        <button class="a11y-font-btn" data-language="zh" aria-pressed="false">中文</button>
       </div>
     </div>
-    <div class="quiz-a11y-panel__group">
-      <span class="quiz-a11y-panel__label" data-i18n="tools.text">Text</span>
-      <div class="quiz-a11y-buttons">
-        <button type="button" class="quiz-a11y-button quiz-a11y-button--small" data-quiz-font="decrease" aria-label="Decrease text size" data-i18n-aria-label="common.decreaseText">A</button>
-        <button type="button" class="quiz-a11y-button" data-quiz-font="reset" aria-label="Reset text size" data-i18n-aria-label="common.resetText">A</button>
-        <button type="button" class="quiz-a11y-button quiz-a11y-button--large" data-quiz-font="increase" aria-label="Increase text size" data-i18n-aria-label="common.increaseText">A</button>
+    <div class="a11y-panel__group">
+      <span class="a11y-panel__label" data-i18n="tools.text">Text</span>
+      <div class="a11y-font-btns">
+        <button class="a11y-font-btn active" data-size="normal" aria-pressed="true">A</button>
+        <button class="a11y-font-btn" data-size="large" style="font-size:1.15em" aria-pressed="false">A</button>
+        <button class="a11y-font-btn" data-size="x-large" style="font-size:1.3em" aria-pressed="false">A</button>
       </div>
     </div>
-    <div class="quiz-a11y-panel__group">
-      <div class="quiz-a11y-panel__toggle">
-        <span class="quiz-a11y-panel__label" data-i18n="a11y.contrast">High Contrast</span>
-        <label class="quiz-toggle">
-          <input type="checkbox" id="quiz-contrast-toggle">
-          <span class="quiz-toggle__track"></span>
-          <span class="quiz-toggle__thumb"></span>
-        </label>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.contrast">High Contrast</span>
+        <label class="toggle"><input type="checkbox" id="contrast-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
-    <div class="quiz-a11y-panel__group">
-      <div class="quiz-a11y-panel__toggle">
-        <span class="quiz-a11y-panel__label" data-i18n="a11y.colorBlind">Colour-blind Support</span>
-        <label class="quiz-toggle">
-          <input type="checkbox" id="quiz-colorblind-toggle">
-          <span class="quiz-toggle__track"></span>
-          <span class="quiz-toggle__thumb"></span>
-        </label>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.motion">Reduce Motion</span>
+        <label class="toggle"><input type="checkbox" id="motion-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
-    <div class="quiz-a11y-panel__group">
-      <div class="quiz-a11y-panel__toggle">
-        <span class="quiz-a11y-panel__label" data-i18n="a11y.motion">Reduce Motion</span>
-        <label class="quiz-toggle">
-          <input type="checkbox" id="quiz-motion-toggle">
-          <span class="quiz-toggle__track"></span>
-          <span class="quiz-toggle__thumb"></span>
-        </label>
-      </div>
-    </div>
-    <div class="quiz-a11y-panel__group">
-      <div class="quiz-a11y-panel__toggle">
-        <span class="quiz-a11y-panel__label" data-i18n="a11y.dyslexia">Dyslexia-friendly Font</span>
-        <label class="quiz-toggle">
-          <input type="checkbox" id="quiz-dyslexia-toggle">
-          <span class="quiz-toggle__track"></span>
-          <span class="quiz-toggle__thumb"></span>
-        </label>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.dyslexia">Dyslexia-friendly Font</span>
+        <label class="toggle"><input type="checkbox" id="dyslexia-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
   </aside>

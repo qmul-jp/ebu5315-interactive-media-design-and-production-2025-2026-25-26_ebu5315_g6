@@ -319,36 +319,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const languageKey = 'circlewise-language';
   const oldThemeKey = 'circlewise-quiz-theme';
   const oldFontKey = 'circlewise-quiz-font-scale';
-  const themeButtons = document.querySelectorAll('[data-quiz-theme-toggle]');
-  const soundToggle = document.getElementById('quiz-sound-toggle');
-  const fontButtons = document.querySelectorAll('[data-quiz-font]');
+  const themeButtons = document.querySelectorAll('[data-quiz-theme-toggle], #theme-toggle');
+  const soundToggle = document.getElementById('sound-toggle') || document.getElementById('quiz-sound-toggle');
+  const fontButtons = document.querySelectorAll('[data-quiz-font], .a11y-font-btn[data-size]');
   const languageButtons = document.querySelectorAll('[data-language]');
   const dropdowns = document.querySelectorAll('.quiz-dropdown');
-  const a11yToggle = document.getElementById('quiz-a11y-toggle');
-  const a11yPanel = document.getElementById('quiz-a11y-panel');
-  const menuToggle = document.querySelector('.quiz-menu-toggle');
-  const mobileMenu = document.getElementById('quiz-mobile-menu');
-  const mobileMenuLinks = document.querySelectorAll('#quiz-mobile-menu a');
-  const contrastToggle = document.getElementById('quiz-contrast-toggle');
-  const motionToggle = document.getElementById('quiz-motion-toggle');
-  const dyslexiaToggle = document.getElementById('quiz-dyslexia-toggle');
+  const a11yToggle = document.getElementById('a11y-toggle') || document.getElementById('quiz-a11y-toggle');
+  const a11yPanel = document.getElementById('a11y-panel') || document.getElementById('quiz-a11y-panel');
+  const menuToggle = document.getElementById('nav-hamburger') || document.querySelector('.quiz-menu-toggle') || document.querySelector('.menu-toggle');
+  const mobileMenu = document.getElementById('nav-mobile') || document.getElementById('quiz-mobile-menu') || document.getElementById('mobile-menu');
+  const mobileMenuLinks = document.querySelectorAll('#nav-mobile a, #quiz-mobile-menu a, #mobile-menu a');
+  const contrastToggle = document.getElementById('contrast-toggle') || document.getElementById('quiz-contrast-toggle');
+  const motionToggle = document.getElementById('motion-toggle') || document.getElementById('quiz-motion-toggle');
+  const dyslexiaToggle = document.getElementById('dyslexia-toggle') || document.getElementById('quiz-dyslexia-toggle');
   const colorblindToggle = document.getElementById('quiz-colorblind-toggle');
   const navIconMarkup = {
     soundOn: `
-      <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 14h3l4 4V6L8 10H5z"></path>
         <path d="M16 9a5 5 0 0 1 0 6"></path>
         <path d="M18.5 6.5a8.5 8.5 0 0 1 0 11"></path>
       </svg>
     `,
     soundOff: `
-      <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 14h3l4 4V6L8 10H5z"></path>
-        <path class="quiz-tool-icon-accent" d="M6 6l12 12"></path>
+        <path class="header-icon-accent" d="M6 6l12 12"></path>
       </svg>
     `,
     sun: `
-      <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4"></circle>
         <path d="M12 2v3"></path>
         <path d="M12 19v3"></path>
@@ -361,8 +361,16 @@ document.addEventListener('DOMContentLoaded', () => {
       </svg>
     `,
     moon: `
-      <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
+      </svg>
+    `,
+    accessibility: `
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="5" r="2.5"></circle>
+        <path d="M5 9.5h14"></path>
+        <path d="M12 9.5v5"></path>
+        <path d="M9 22l3-7 3 7"></path>
       </svg>
     `
   };
@@ -399,14 +407,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const trigger = event.target.closest('button, a, label');
     if (!trigger) return;
 
-    if (trigger.id === 'quiz-sound-toggle') return;
+    if (trigger.id === 'quiz-sound-toggle' || trigger.id === 'sound-toggle') return;
     window.CircleWiseSound.click();
   });
 
   document.addEventListener('pointerenter', (event) => {
     if (!window.CircleWiseSound || window.CircleWiseSound.muted) return;
 
-    const trigger = event.target.closest('button, .quiz-a11y-button, .quiz-tool-button, .quiz-nav a, .quiz-mobile-nav a');
+    const trigger = event.target.closest('button, .quiz-a11y-button, .quiz-tool-button, .quiz-nav a, .quiz-mobile-nav a, .a11y-font-btn, .nav__btn, .nav__link, .nav__mobile a, .header-icon-button, .site-nav__link, .mobile-nav a');
     if (!trigger) return;
     window.CircleWiseSound.hover();
   }, true);
@@ -419,11 +427,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeMobileMenu() {
     if (!menuToggle || !mobileMenu) return;
-    mobileMenu.hidden = true;
+    mobileMenu.classList.remove('active');
+    if (mobileMenu.id === 'mobile-menu') {
+      mobileMenu.hidden = true;
+    }
+    menuToggle.classList.remove('is-active');
+    menuToggle.classList.remove('active');
     menuToggle.setAttribute('aria-expanded', 'false');
   }
 
   if (a11yToggle && a11yPanel) {
+    a11yToggle.innerHTML = navIconMarkup.accessibility;
     a11yToggle.addEventListener('click', (event) => {
       event.stopPropagation();
       const willOpen = !a11yPanel.classList.contains('active');
@@ -444,8 +458,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', () => {
-      const willOpen = mobileMenu.hidden;
-      mobileMenu.hidden = !willOpen;
+      const isHomeMenu = mobileMenu.id === 'mobile-menu';
+      const willOpen = isHomeMenu ? mobileMenu.hidden : !mobileMenu.classList.contains('active');
+      mobileMenu.classList.toggle('active', willOpen);
+      if (isHomeMenu) {
+        mobileMenu.hidden = !willOpen;
+      }
+      menuToggle.classList.toggle('is-active', willOpen);
+      menuToggle.classList.toggle('active', willOpen);
+      menuToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    menuToggle.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      const isHomeMenu = mobileMenu.id === 'mobile-menu';
+      const willOpen = isHomeMenu ? mobileMenu.hidden : !mobileMenu.classList.contains('active');
+      mobileMenu.classList.toggle('active', willOpen);
+      if (isHomeMenu) {
+        mobileMenu.hidden = !willOpen;
+      }
+      menuToggle.classList.toggle('is-active', willOpen);
+      menuToggle.classList.toggle('active', willOpen);
       menuToggle.setAttribute('aria-expanded', String(willOpen));
     });
 
@@ -458,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 760) {
+      if (window.innerWidth > 768) {
         closeMobileMenu();
       }
     });
@@ -548,6 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyTheme(theme) {
     const nextTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-quiz-theme', nextTheme);
+    root.setAttribute('data-theme', nextTheme);
     try {
       localStorage.setItem(themeKey, nextTheme);
     } catch (error) {
@@ -579,8 +614,23 @@ document.addEventListener('DOMContentLoaded', () => {
       // Preferences are optional; the quiz still works if storage is blocked.
     }
 
+    document.querySelectorAll('.a11y-font-btn[data-size]').forEach((button) => {
+      const size = button.getAttribute('data-size');
+      const isActive = (size === 'normal' && safeScale < 1.07)
+        || (size === 'large' && safeScale >= 1.07 && safeScale < 1.14)
+        || (size === 'x-large' && safeScale >= 1.14)
+        || (size === 'decrease' && safeScale < 1)
+        || (size === 'increase' && safeScale > 1);
+      button.classList.toggle('active', isActive);
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+
     fontButtons.forEach((button) => {
       const action = button.dataset.quizFont;
+      if (!action) {
+        return;
+      }
       const isActive = (action === 'reset' && safeScale === 1)
         || (action === 'decrease' && safeScale < 1)
         || (action === 'increase' && safeScale > 1);
@@ -674,6 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     languageButtons.forEach((button) => {
       const isActive = button.getAttribute('data-language') === safeLanguage;
+      button.classList.toggle('active', isActive);
       button.classList.toggle('is-active', isActive);
       button.setAttribute('aria-pressed', String(isActive));
     });
@@ -746,6 +797,25 @@ document.addEventListener('DOMContentLoaded', () => {
   languageButtons.forEach((button) => {
     button.addEventListener('click', () => {
       applyTranslations(button.getAttribute('data-language') || 'en');
+    });
+  });
+
+  document.querySelectorAll('.a11y-font-btn[data-size]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const size = button.getAttribute('data-size');
+      if (size === 'x-large') {
+        applyFontScale(1.15);
+      } else if (size === 'large') {
+        applyFontScale(1.08);
+      } else if (size === 'increase') {
+        const current = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
+        applyFontScale(current + 0.1);
+      } else if (size === 'decrease') {
+        const current = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
+        applyFontScale(current - 0.1);
+      } else {
+        applyFontScale(1);
+      }
     });
   });
 
