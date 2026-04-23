@@ -1,3 +1,30 @@
+const sharedSettingsApi = window.CircleWiseSettings || null;
+
+function readStoredPreference(key) {
+  if (sharedSettingsApi && typeof sharedSettingsApi.readStorageValue === 'function') {
+    return sharedSettingsApi.readStorageValue(key);
+  }
+
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeStoredPreference(key, value) {
+  if (sharedSettingsApi && typeof sharedSettingsApi.writeStorageValue === 'function') {
+    sharedSettingsApi.writeStorageValue(key, value);
+    return;
+  }
+
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    // Ignore storage errors; runtime state still works.
+  }
+}
+
 const CircleWiseSound = (() => {
   let audioContext = null;
   let isMuted = false;
@@ -18,9 +45,9 @@ const CircleWiseSound = (() => {
   }
 
   try {
-    const storedMuted = localStorage.getItem('circlewise-sound-muted');
+    const storedMuted = readStoredPreference('circlewise-sound-muted');
     if (storedMuted !== null) isMuted = storedMuted === 'true';
-    const storedVolume = localStorage.getItem('circlewise-sound-volume');
+    const storedVolume = readStoredPreference('circlewise-sound-volume');
     if (storedVolume !== null) {
       volume = Math.max(0, Math.min(1, parseFloat(storedVolume) || 0.3));
     }
@@ -86,28 +113,16 @@ const CircleWiseSound = (() => {
     },
     toggle() {
       isMuted = !isMuted;
-      try {
-        localStorage.setItem('circlewise-sound-muted', isMuted ? 'true' : 'false');
-      } catch (error) {
-        // Ignore storage errors; runtime mute state still works.
-      }
+      writeStoredPreference('circlewise-sound-muted', isMuted ? 'true' : 'false');
       return isMuted;
     },
     setMuted(nextMuted) {
       isMuted = Boolean(nextMuted);
-      try {
-        localStorage.setItem('circlewise-sound-muted', isMuted ? 'true' : 'false');
-      } catch (error) {
-        // Ignore storage errors; runtime mute state still works.
-      }
+      writeStoredPreference('circlewise-sound-muted', isMuted ? 'true' : 'false');
     },
     setVolume(nextVolume) {
       volume = Math.max(0, Math.min(1, Number(nextVolume) || 0));
-      try {
-        localStorage.setItem('circlewise-sound-volume', String(volume));
-      } catch (error) {
-        // Ignore storage errors; runtime volume still works.
-      }
+      writeStoredPreference('circlewise-sound-volume', String(volume));
     },
     get muted() {
       return isMuted;
@@ -129,7 +144,7 @@ const quizTranslations = {
     'common.brandAria': 'CircleWise homepage',
     'common.navMain': 'Main navigation',
     'common.a11yTools': 'Accessibility tools',
-    'common.a11ySettings': 'Accessibility settings',
+    'common.a11ySettings': 'Accessibility and reading preferences',
     'common.breadcrumbAria': 'Breadcrumb',
     'common.decreaseText': 'Decrease text size',
     'common.resetText': 'Reset text size',
@@ -152,7 +167,8 @@ const quizTranslations = {
     'a11y.contrast': 'High Contrast',
     'a11y.motion': 'Reduce Motion',
     'a11y.dyslexia': 'Dyslexia-friendly Font',
-    'a11y.colorBlind': 'Colour-blind Support',
+    'a11y.eyeCare': 'Eye Care Mode',
+    'a11y.colorBlind': 'Colour-blind Mode',
     'breadcrumb.home': 'Home',
     'breadcrumb.quiz': 'Quiz',
     'breadcrumb.playing': 'Playing',
@@ -194,7 +210,8 @@ const quizTranslations = {
     'play.selectFirst': 'Please select an answer first.',
     'play.correct': 'Correct!',
     'play.incorrect': 'Incorrect.',
-    'play.correctAnswer': 'Correct answer'
+    'play.correctAnswer': 'Correct answer',
+    'play.finishAssessment': 'Finish'
   },
   zh: {
     'common.brandName': 'CircleWise',
@@ -213,10 +230,10 @@ const quizTranslations = {
     'common.switchToLight': '切换到浅色模式',
     'common.switchToDark': '切换到深色模式',
     'nav.home': '首页',
-    'nav.learn': '学习',
+    'nav.learn': '学习内容',
     'nav.game': '游戏',
     'nav.quiz': '测验',
-    'nav.contact': '联系',
+    'nav.contact': '联系我们',
     'tools.language': '语言',
     'tools.text': '字号',
     'tools.dark': '深色模式',
@@ -225,7 +242,8 @@ const quizTranslations = {
     'a11y.contrast': '高对比度',
     'a11y.motion': '减少动画',
     'a11y.dyslexia': '阅读友好字体',
-    'a11y.colorBlind': '色觉辅助',
+    'a11y.eyeCare': '护眼模式',
+    'a11y.colorBlind': '色盲模式',
     'breadcrumb.home': '首页',
     'breadcrumb.quiz': '测验',
     'breadcrumb.playing': '答题中',
@@ -246,13 +264,14 @@ const quizTranslations = {
     'quiz.aiSoon': '敬请期待！',
     'play.timeLeft': '剩余时间',
     'play.pageTitle': 'CircleWise | 答题',
-    'play.metaDescription': '互动式圆几何答题页面，包含计时、反馈与解析。',
+    'play.metaDescription': '交互式圆几何答题页面，包含计时、反馈与解析。',
     'play.quit': '退出',
     'play.loading': '题目加载中...',
     'play.last': '上一题',
     'play.submit': '提交',
     'play.retry': '重新作答',
     'play.next': '下一题',
+    'play.finishAssessment': '完成评估',
     'play.analysis': '解析：',
     'play.noQuestion': '暂无题目',
     'play.noQuestions': '当前级别还没有可用题目。',
@@ -274,7 +293,10 @@ const quizTranslations = {
 window.getQuizText = function getQuizText(key, fallback) {
   let language = 'en';
   try {
-    language = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('circlewise-language') || 'en';
+    language = new URLSearchParams(window.location.search).get('lang')
+      || (sharedSettingsApi && typeof sharedSettingsApi.getSetting === 'function' ? sharedSettingsApi.getSetting('language') : null)
+      || readStoredPreference('circlewise-language')
+      || 'en';
   } catch (error) {
     language = 'en';
   }
@@ -282,34 +304,10 @@ window.getQuizText = function getQuizText(key, fallback) {
 };
 
 window.withCircleWisePreferences = function withCircleWisePreferences(target) {
-  try {
-    const root = document.documentElement;
-    const url = new URL(target, window.location.href);
-    const params = new URLSearchParams(window.location.search);
-    const theme = root.getAttribute('data-quiz-theme')
-      || params.get('theme')
-      || localStorage.getItem('circlewise-theme')
-      || 'light';
-    const font = getComputedStyle(root).getPropertyValue('--quiz-font-scale').trim()
-      || params.get('font')
-      || localStorage.getItem('circlewise-font-scale')
-      || '1';
-    const language = params.get('lang')
-      || localStorage.getItem('circlewise-language')
-      || document.documentElement.lang
-      || 'en';
-
-    url.searchParams.set('theme', theme === 'dark' ? 'dark' : 'light');
-    url.searchParams.set('font', String(Number(Number(font).toFixed(2)) || 1));
-    url.searchParams.set('lang', language === 'zh' ? 'zh' : 'en');
-    url.searchParams.set('contrast', root.getAttribute('data-contrast') === 'high' ? 'true' : 'false');
-    url.searchParams.set('motion', root.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false');
-    url.searchParams.set('dyslexia', root.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false');
-    url.searchParams.set('colorblind', root.getAttribute('data-colorblind') === 'true' ? 'true' : 'false');
-    return url.href;
-  } catch (error) {
-    return target;
+  if (sharedSettingsApi && typeof sharedSettingsApi.buildUrl === 'function') {
+    return sharedSettingsApi.buildUrl(target);
   }
+  return target;
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -332,7 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const contrastToggle = document.getElementById('contrast-toggle') || document.getElementById('quiz-contrast-toggle');
   const motionToggle = document.getElementById('motion-toggle') || document.getElementById('quiz-motion-toggle');
   const dyslexiaToggle = document.getElementById('dyslexia-toggle') || document.getElementById('quiz-dyslexia-toggle');
-  const colorblindToggle = document.getElementById('quiz-colorblind-toggle');
+  const eyeCareToggle = document.getElementById('eye-care-toggle') || document.getElementById('quiz-eye-care-toggle');
+  const colorblindToggle = document.getElementById('colorblind-toggle') || document.getElementById('quiz-colorblind-toggle');
   const navIconMarkup = {
     soundOn: `
       <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -385,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? window.getQuizText('common.unmuteSounds', 'Unmute sounds')
       : window.getQuizText('common.muteSounds', 'Mute sounds');
     soundToggle.innerHTML = soundMuted ? navIconMarkup.soundOff : navIconMarkup.soundOn;
-    soundToggle.setAttribute('aria-pressed', String(soundMuted));
+    soundToggle.setAttribute('aria-pressed', String(!soundMuted));
     soundToggle.setAttribute('aria-label', soundLabel);
     soundToggle.setAttribute('title', soundLabel);
   }
@@ -469,19 +468,21 @@ document.addEventListener('DOMContentLoaded', () => {
       menuToggle.setAttribute('aria-expanded', String(willOpen));
     });
 
-    menuToggle.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      const isHomeMenu = mobileMenu.id === 'mobile-menu';
-      const willOpen = isHomeMenu ? mobileMenu.hidden : !mobileMenu.classList.contains('active');
-      mobileMenu.classList.toggle('active', willOpen);
-      if (isHomeMenu) {
-        mobileMenu.hidden = !willOpen;
-      }
-      menuToggle.classList.toggle('is-active', willOpen);
-      menuToggle.classList.toggle('active', willOpen);
-      menuToggle.setAttribute('aria-expanded', String(willOpen));
-    });
+    if (menuToggle.tagName !== 'BUTTON') {
+      menuToggle.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        const isHomeMenu = mobileMenu.id === 'mobile-menu';
+        const willOpen = isHomeMenu ? mobileMenu.hidden : !mobileMenu.classList.contains('active');
+        mobileMenu.classList.toggle('active', willOpen);
+        if (isHomeMenu) {
+          mobileMenu.hidden = !willOpen;
+        }
+        menuToggle.classList.toggle('is-active', willOpen);
+        menuToggle.classList.toggle('active', willOpen);
+        menuToggle.setAttribute('aria-expanded', String(willOpen));
+      });
+    }
 
     mobileMenuLinks.forEach((link) => {
       link.addEventListener('click', () => closeMobileMenu());
@@ -492,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth > 1100) {
         closeMobileMenu();
       }
     });
@@ -549,45 +550,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function syncPreferenceLinks() {
-    const theme = root.getAttribute('data-quiz-theme') === 'dark' ? 'dark' : 'light';
-    const font = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
-
-    document.querySelectorAll('a[href]').forEach((link) => {
-      const originalHref = link.getAttribute('href');
-      if (!originalHref || originalHref.startsWith('#') || /^(https?:|mailto:|tel:|javascript:)/i.test(originalHref)) {
-        return;
-      }
-
-      try {
-        const url = new URL(originalHref, window.location.href);
-        const path = url.pathname.toLowerCase();
-        if (!path.includes('.html') && !path.endsWith('/')) {
-          return;
-        }
-
-        url.searchParams.set('theme', theme);
-        url.searchParams.set('font', String(Number(font.toFixed(2))));
-        url.searchParams.set('lang', currentLanguage);
-        url.searchParams.set('contrast', root.getAttribute('data-contrast') === 'high' ? 'true' : 'false');
-        url.searchParams.set('motion', root.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false');
-        url.searchParams.set('dyslexia', root.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false');
-        url.searchParams.set('colorblind', root.getAttribute('data-colorblind') === 'true' ? 'true' : 'false');
-        link.href = url.href;
-      } catch (error) {
-        // Leave unusual URLs unchanged.
-      }
-    });
+    if (sharedSettingsApi && typeof sharedSettingsApi.applyMainNavigation === 'function') {
+      sharedSettingsApi.applyMainNavigation('quiz');
+    }
   }
 
   function applyTheme(theme) {
     const nextTheme = theme === 'dark' ? 'dark' : 'light';
     root.setAttribute('data-quiz-theme', nextTheme);
     root.setAttribute('data-theme', nextTheme);
-    try {
-      localStorage.setItem(themeKey, nextTheme);
-    } catch (error) {
-      // Preferences are optional; the quiz still works if storage is blocked.
-    }
+    writeStoredPreference(themeKey, nextTheme);
 
     themeButtons.forEach((button) => {
       const isDark = nextTheme === 'dark';
@@ -607,20 +579,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyFontScale(scale) {
     const safeScale = Math.min(Math.max(Number(scale) || 1, 0.9), 1.15);
-    root.style.setProperty('--quiz-font-scale', safeScale.toFixed(2));
-    try {
-      localStorage.setItem(fontKey, String(safeScale));
-    } catch (error) {
-      // Preferences are optional; the quiz still works if storage is blocked.
-    }
+    const roundedScale = Number(safeScale.toFixed(2));
+    root.style.setProperty('--quiz-font-scale', roundedScale.toFixed(2));
+    writeStoredPreference(fontKey, String(roundedScale));
 
     document.querySelectorAll('.a11y-font-btn[data-size]').forEach((button) => {
       const size = button.getAttribute('data-size');
-      const isActive = (size === 'normal' && safeScale < 1.07)
-        || (size === 'large' && safeScale >= 1.07 && safeScale < 1.14)
-        || (size === 'x-large' && safeScale >= 1.14)
-        || (size === 'decrease' && safeScale < 1)
-        || (size === 'increase' && safeScale > 1);
+      const isActive = (size === 'normal' && roundedScale === 1)
+        || (size === 'decrease' && roundedScale < 1)
+        || (size === 'increase' && roundedScale > 1);
       button.classList.toggle('active', isActive);
       button.classList.toggle('is-active', isActive);
       button.setAttribute('aria-pressed', String(isActive));
@@ -643,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function readStoredBoolean(key, param) {
     try {
-      return (readUrlPreference(param) || localStorage.getItem(key)) === 'true';
+      return (readUrlPreference(param) || readStoredPreference(key)) === 'true';
     } catch (error) {
       return readUrlPreference(param) === 'true';
     }
@@ -656,11 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (enabled) root.setAttribute(attribute, value);
       else root.removeAttribute(attribute);
       toggle.checked = enabled;
-      try {
-        localStorage.setItem(key, enabled ? 'true' : 'false');
-      } catch (error) {
-        // Optional preference.
-      }
+      writeStoredPreference(key, enabled ? 'true' : 'false');
       syncPreferenceLinks();
     };
 
@@ -670,10 +633,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function ensureColorBlindStorageCompatibility() {
     try {
-      const legacy = localStorage.getItem('circlewise-colorblind');
-      const standard = localStorage.getItem('circlewise-color-blind');
+      const legacy = readStoredPreference('circlewise-colorblind');
+      const standard = readStoredPreference('circlewise-color-blind');
       if (standard === null && legacy !== null) {
-        localStorage.setItem('circlewise-color-blind', legacy);
+        writeStoredPreference('circlewise-color-blind', legacy);
       }
     } catch (error) {
       // Ignore storage access failures.
@@ -684,11 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const safeLanguage = quizTranslations[language] ? language : 'en';
     currentLanguage = safeLanguage;
     document.documentElement.lang = safeLanguage === 'zh' ? 'zh' : 'en';
-    try {
-      localStorage.setItem(languageKey, safeLanguage);
-    } catch (error) {
-      // Language still applies on the current page if storage is blocked.
-    }
+    writeStoredPreference(languageKey, safeLanguage);
 
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       const key = element.getAttribute('data-i18n');
@@ -724,6 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     languageButtons.forEach((button) => {
       const isActive = button.getAttribute('data-language') === safeLanguage;
+      button.textContent = button.getAttribute('data-language') === 'zh' ? '中文' : 'EN';
       button.classList.toggle('active', isActive);
       button.classList.toggle('is-active', isActive);
       button.setAttribute('aria-pressed', String(isActive));
@@ -754,9 +714,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let savedFontScale = 1;
   let savedLanguage = 'en';
   try {
-    savedTheme = readUrlPreference('theme') || localStorage.getItem(themeKey) || localStorage.getItem(oldThemeKey) || savedTheme;
-    savedFontScale = Number(readUrlPreference('font') || localStorage.getItem(fontKey) || localStorage.getItem(oldFontKey)) || savedFontScale;
-    savedLanguage = readUrlPreference('lang') || localStorage.getItem(languageKey) || savedLanguage;
+    const storedSettings = sharedSettingsApi && typeof sharedSettingsApi.getAllSettings === 'function'
+      ? sharedSettingsApi.getAllSettings()
+      : null;
+    savedTheme = readUrlPreference('theme') || (storedSettings && storedSettings.theme) || readStoredPreference(themeKey) || readStoredPreference(oldThemeKey) || savedTheme;
+    savedFontScale = Number(readUrlPreference('font') || (storedSettings && storedSettings.fontScale) || readStoredPreference(fontKey) || readStoredPreference(oldFontKey)) || savedFontScale;
+    savedLanguage = readUrlPreference('lang') || (storedSettings && storedSettings.language) || readStoredPreference(languageKey) || savedLanguage;
   } catch (error) {
     savedTheme = 'light';
     savedFontScale = 1;
@@ -770,6 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindBooleanPreference(contrastToggle, 'circlewise-contrast', 'contrast', 'data-contrast', 'high');
   bindBooleanPreference(motionToggle, 'circlewise-reduce-motion', 'motion', 'data-reduce-motion', 'true');
   bindBooleanPreference(dyslexiaToggle, 'circlewise-dyslexia', 'dyslexia', 'data-dyslexia', 'true');
+  bindBooleanPreference(eyeCareToggle, 'circlewise-eye-care', 'eyecare', 'data-eye-care', 'true');
   bindBooleanPreference(colorblindToggle, 'circlewise-color-blind', 'colorblind', 'data-colorblind', 'true');
 
   themeButtons.forEach((button) => {
@@ -781,7 +745,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   fontButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const action = button.dataset.quizFont;
+      const action = button.dataset.quizFont || button.dataset.size;
       const current = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
 
       if (action === 'increase') {
@@ -800,28 +764,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('.a11y-font-btn[data-size]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const size = button.getAttribute('data-size');
-      if (size === 'x-large') {
-        applyFontScale(1.15);
-      } else if (size === 'large') {
-        applyFontScale(1.08);
-      } else if (size === 'increase') {
-        const current = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
-        applyFontScale(current + 0.1);
-      } else if (size === 'decrease') {
-        const current = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
-        applyFontScale(current - 0.1);
-      } else {
-        applyFontScale(1);
-      }
-    });
-  });
-
   window.addEventListener('storage', (event) => {
     if (event.key === themeKey) applyTheme(event.newValue || 'light');
     if (event.key === fontKey) applyFontScale(event.newValue || 1);
     if (event.key === languageKey) applyTranslations(event.newValue || 'en');
   });
 });
+
