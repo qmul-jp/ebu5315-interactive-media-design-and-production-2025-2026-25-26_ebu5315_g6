@@ -1,3 +1,127 @@
+const CircleWiseSound = (() => {
+  let audioContext = null;
+  let isMuted = false;
+  let volume = 0.3;
+
+  function getContext() {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioContext;
+  }
+
+  function resumeContext() {
+    const context = getContext();
+    if (context.state === 'suspended') {
+      context.resume();
+    }
+  }
+
+  try {
+    const storedMuted = localStorage.getItem('circlewise-sound-muted');
+    if (storedMuted !== null) isMuted = storedMuted === 'true';
+    const storedVolume = localStorage.getItem('circlewise-sound-volume');
+    if (storedVolume !== null) {
+      volume = Math.max(0, Math.min(1, parseFloat(storedVolume) || 0.3));
+    }
+  } catch (error) {
+    isMuted = false;
+    volume = 0.3;
+  }
+
+  function tone(frequency, duration, type = 'sine', multiplier = 1) {
+    if (isMuted) return;
+
+    resumeContext();
+    const context = getContext();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, context.currentTime);
+    gain.gain.setValueAtTime(volume * multiplier, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start(context.currentTime);
+    oscillator.stop(context.currentTime + duration);
+  }
+
+  function init() {
+    const unlock = () => {
+      resumeContext();
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+
+    document.addEventListener('click', unlock);
+    document.addEventListener('touchstart', unlock);
+    document.addEventListener('keydown', unlock);
+  }
+
+  return {
+    click() {
+      tone(800, 0.08, 'sine', 0.4);
+    },
+    hover() {
+      tone(600, 0.05, 'sine', 0.15);
+    },
+    success() {
+      tone(523.25, 0.15, 'sine', 0.5);
+      setTimeout(() => tone(659.25, 0.15, 'sine', 0.5), 100);
+      setTimeout(() => tone(783.99, 0.2, 'sine', 0.5), 200);
+    },
+    error() {
+      tone(200, 0.3, 'square', 0.3);
+      setTimeout(() => tone(150, 0.3, 'square', 0.3), 150);
+    },
+    notification() {
+      tone(880, 0.1, 'sine', 0.4);
+      setTimeout(() => tone(1108.73, 0.15, 'sine', 0.4), 120);
+    },
+    pop() {
+      tone(1200, 0.05, 'sine', 0.5);
+    },
+    toggle() {
+      isMuted = !isMuted;
+      try {
+        localStorage.setItem('circlewise-sound-muted', isMuted ? 'true' : 'false');
+      } catch (error) {
+        // Ignore storage errors; runtime mute state still works.
+      }
+      return isMuted;
+    },
+    setMuted(nextMuted) {
+      isMuted = Boolean(nextMuted);
+      try {
+        localStorage.setItem('circlewise-sound-muted', isMuted ? 'true' : 'false');
+      } catch (error) {
+        // Ignore storage errors; runtime mute state still works.
+      }
+    },
+    setVolume(nextVolume) {
+      volume = Math.max(0, Math.min(1, Number(nextVolume) || 0));
+      try {
+        localStorage.setItem('circlewise-sound-volume', String(volume));
+      } catch (error) {
+        // Ignore storage errors; runtime volume still works.
+      }
+    },
+    get muted() {
+      return isMuted;
+    },
+    get currentVolume() {
+      return volume;
+    },
+    init
+  };
+})();
+
+window.CircleWiseSound = CircleWiseSound;
+CircleWiseSound.init();
+
 const quizTranslations = {
   en: {
     'common.brandName': 'CircleWise',
@@ -28,6 +152,7 @@ const quizTranslations = {
     'a11y.contrast': 'High Contrast',
     'a11y.motion': 'Reduce Motion',
     'a11y.dyslexia': 'Dyslexia-friendly Font',
+    'a11y.colorBlind': 'Colour-blind Support',
     'breadcrumb.home': 'Home',
     'breadcrumb.quiz': 'Quiz',
     'breadcrumb.playing': 'Playing',
@@ -100,6 +225,7 @@ const quizTranslations = {
     'a11y.contrast': '高对比度',
     'a11y.motion': '减少动画',
     'a11y.dyslexia': '阅读友好字体',
+    'a11y.colorBlind': '色觉辅助',
     'breadcrumb.home': '首页',
     'breadcrumb.quiz': '测验',
     'breadcrumb.playing': '答题中',
@@ -179,6 +305,7 @@ window.withCircleWisePreferences = function withCircleWisePreferences(target) {
     url.searchParams.set('contrast', root.getAttribute('data-contrast') === 'high' ? 'true' : 'false');
     url.searchParams.set('motion', root.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false');
     url.searchParams.set('dyslexia', root.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false');
+    url.searchParams.set('colorblind', root.getAttribute('data-colorblind') === 'true' ? 'true' : 'false');
     return url.href;
   } catch (error) {
     return target;
@@ -205,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const contrastToggle = document.getElementById('quiz-contrast-toggle');
   const motionToggle = document.getElementById('quiz-motion-toggle');
   const dyslexiaToggle = document.getElementById('quiz-dyslexia-toggle');
+  const colorblindToggle = document.getElementById('quiz-colorblind-toggle');
   const navIconMarkup = {
     soundOn: `
       <svg class="quiz-tool-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -241,11 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let soundMuted = false;
   let currentLanguage = 'en';
 
-  try {
-    soundMuted = localStorage.getItem('circlewise-sound-muted') === 'true';
-  } catch (error) {
-    soundMuted = false;
-  }
+  soundMuted = Boolean(window.CircleWiseSound?.muted);
 
   function updateSoundIcon() {
     if (!soundToggle) return;
@@ -261,15 +385,31 @@ document.addEventListener('DOMContentLoaded', () => {
   if (soundToggle) {
     updateSoundIcon();
     soundToggle.addEventListener('click', () => {
-      soundMuted = !soundMuted;
-      try {
-        localStorage.setItem('circlewise-sound-muted', soundMuted ? 'true' : 'false');
-      } catch (error) {
-        // Sound preference is optional.
+      soundMuted = window.CircleWiseSound ? window.CircleWiseSound.toggle() : !soundMuted;
+      if (!soundMuted && window.CircleWiseSound) {
+        window.CircleWiseSound.click();
       }
       updateSoundIcon();
     });
   }
+
+  document.addEventListener('click', (event) => {
+    if (!window.CircleWiseSound || window.CircleWiseSound.muted) return;
+
+    const trigger = event.target.closest('button, a, label');
+    if (!trigger) return;
+
+    if (trigger.id === 'quiz-sound-toggle') return;
+    window.CircleWiseSound.click();
+  });
+
+  document.addEventListener('pointerenter', (event) => {
+    if (!window.CircleWiseSound || window.CircleWiseSound.muted) return;
+
+    const trigger = event.target.closest('button, .quiz-a11y-button, .quiz-tool-button, .quiz-nav a, .quiz-mobile-nav a');
+    if (!trigger) return;
+    window.CircleWiseSound.hover();
+  }, true);
 
   function closeA11yPanel() {
     if (!a11yToggle || !a11yPanel) return;
@@ -397,6 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
         url.searchParams.set('contrast', root.getAttribute('data-contrast') === 'high' ? 'true' : 'false');
         url.searchParams.set('motion', root.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false');
         url.searchParams.set('dyslexia', root.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false');
+        url.searchParams.set('colorblind', root.getAttribute('data-colorblind') === 'true' ? 'true' : 'false');
         link.href = url.href;
       } catch (error) {
         // Leave unusual URLs unchanged.
@@ -475,6 +616,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     apply(readStoredBoolean(key, param));
     toggle.addEventListener('change', () => apply(toggle.checked));
+  }
+
+  function ensureColorBlindStorageCompatibility() {
+    try {
+      const legacy = localStorage.getItem('circlewise-colorblind');
+      const standard = localStorage.getItem('circlewise-color-blind');
+      if (standard === null && legacy !== null) {
+        localStorage.setItem('circlewise-color-blind', legacy);
+      }
+    } catch (error) {
+      // Ignore storage access failures.
+    }
   }
 
   function applyTranslations(language) {
@@ -562,9 +715,11 @@ document.addEventListener('DOMContentLoaded', () => {
   applyTheme(savedTheme);
   applyFontScale(savedFontScale);
   applyTranslations(savedLanguage);
+  ensureColorBlindStorageCompatibility();
   bindBooleanPreference(contrastToggle, 'circlewise-contrast', 'contrast', 'data-contrast', 'high');
   bindBooleanPreference(motionToggle, 'circlewise-reduce-motion', 'motion', 'data-reduce-motion', 'true');
   bindBooleanPreference(dyslexiaToggle, 'circlewise-dyslexia', 'dyslexia', 'data-dyslexia', 'true');
+  bindBooleanPreference(colorblindToggle, 'circlewise-color-blind', 'colorblind', 'data-colorblind', 'true');
 
   themeButtons.forEach((button) => {
     button.addEventListener('click', () => {
