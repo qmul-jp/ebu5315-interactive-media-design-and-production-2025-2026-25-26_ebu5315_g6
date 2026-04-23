@@ -3138,3 +3138,110 @@ box-shadow:
 0 18px 34px rgba(10, 132, 255, 0.18),
 inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
+
+html[data-eye-care="true"]:not([data-contrast="high"]) body {
+--color-bg: #f3f6ea;
+--color-surface: #fbfdf5;
+--color-surface-muted: #eef4df;
+--color-surface-elevated: #f8fbf0;
+--color-border: #cfdabc;
+--color-border-strong: #afbf94;
+--color-border-soft: rgba(127, 149, 95, 0.24);
+--color-border-faint: rgba(127, 149, 95, 0.16);
+--color-border-card: rgba(165, 188, 132, 0.42);
+--color-text: #243124;
+--color-text-soft: #4f624c;
+--color-text-muted: #6d7f69;
+--color-heading: #1f2b1d;
+--color-primary: #4f8a5b;
+--color-primary-hover: #3d7248;
+--color-primary-soft: rgba(79, 138, 91, 0.14);
+--color-secondary: #e8f0dc;
+--color-success: #3f8152;
+--color-warning: #7d6f28;
+--color-utility-bg: rgba(251, 253, 245, 0.9);
+--color-header-bg: rgba(243, 246, 234, 0.92);
+--color-mobile-nav-bg: rgba(249, 252, 241, 0.95);
+--color-footer-bg: #edf2e2;
+--color-focus-ring: rgba(79, 138, 91, 0.14);
+--color-focus-outline: rgba(79, 138, 91, 0.34);
+--color-selection: rgba(79, 138, 91, 0.14);
+--gradient-placeholder: linear-gradient(135deg, #fbfdf6 0%, #f1f6e6 100%);
+--gradient-contact-support: linear-gradient(180deg, #fbfdf6 0%, #f2f7e8 100%);
+--gradient-sponsored: linear-gradient(180deg, #fbfdf6 0%, #f0f6e4 100%);
+background:
+radial-gradient(circle at 10% 8%, rgba(188, 214, 151, 0.26) 0, transparent 28%),
+radial-gradient(circle at 82% 12%, rgba(205, 226, 177, 0.22) 0, transparent 25%),
+radial-gradient(circle at 50% 44%, rgba(219, 233, 196, 0.18) 0, transparent 30%),
+linear-gradient(180deg, #f3f6ea 0%, #eef4e2 24%, #f8fbf1 58%, #fdfef9 100%);
+}
+
+html[data-eye-care="true"]:not([data-contrast="high"]) body.dark-mode {
+--color-bg: #121814;
+--color-surface: #1a241c;
+--color-surface-muted: #212d23;
+--color-surface-elevated: #1d281f;
+--color-border: #314133;
+--color-border-strong: #475b47;
+--color-border-soft: rgba(126, 155, 120, 0.22);
+--color-border-faint: rgba(126, 155, 120, 0.16);
+--color-border-card: rgba(126, 155, 120, 0.34);
+--color-text: #d8e5d2;
+--color-text-soft: #b7c8b1;
+--color-text-muted: #95a88f;
+--color-heading: #eef7ea;
+--color-primary: #9fd38b;
+--color-primary-hover: #c1e5ab;
+--color-primary-soft: rgba(159, 211, 139, 0.18);
+--color-secondary: #263326;
+--color-success: #9fd38b;
+--color-warning: #d2c47a;
+--color-utility-bg: rgba(20, 28, 21, 0.9);
+--color-header-bg: rgba(18, 24, 20, 0.92);
+--color-mobile-nav-bg: rgba(18, 26, 19, 0.95);
+--color-footer-bg: #10170f;
+--color-focus-ring: rgba(159, 211, 139, 0.18);
+--color-focus-outline: rgba(159, 211, 139, 0.42);
+--color-selection: rgba(159, 211, 139, 0.2);
+--gradient-placeholder: linear-gradient(135deg, #202a1f 0%, #263322 100%);
+--gradient-contact-support: linear-gradient(180deg, #1a241c 0%, #212d22 100%);
+--gradient-sponsored: linear-gradient(180deg, #182219 0%, #202b20 100%);
+background:
+radial-gradient(circle at 10% 8%, rgba(120, 156, 104, 0.22) 0, transparent 28%),
+radial-gradient(circle at 82% 12%, rgba(104, 133, 96, 0.16) 0, transparent 25%),
+radial-gradient(circle at 50% 44%, rgba(93, 122, 87, 0.18) 0, transparent 30%),
+linear-gradient(180deg, #121814 0%, #161f17 22%, #10170f 56%, #0e140d 100%);
+}
+
+html[data-colorblind="true"] {
+--color-primary: #0a84ff;
+--color-primary-hover: #006fdc;
+--color-primary-soft: rgba(10, 132, 255, 0.14);
+--color-success: #0a84ff;
+--color-warning: #8d6e00;
+}
+
+html[data-colorblind="true"] .a11y-font-btn:hover,
+html[data-colorblind="true"] .a11y-font-btn.is-active,
+html[data-colorblind="true"] .a11y-font-btn.active {
+background-image:
+linear-gradient(135deg, #59bcff 0%, #0a84ff 58%, #0071e3 100%),
+repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0 7px, rgba(255, 255, 255, 0) 7px 14px);
+box-shadow:
+0 0 0 3px rgba(10, 132, 255, 0.24),
+inset 0 0 0 2px rgba(255, 255, 255, 0.92);
+}
+
+html[data-colorblind="true"] .toggle input:checked + .toggle__track {
+background-image:
+linear-gradient(135deg, #82d3ff 0%, #0a84ff 55%, #0071e3 100%),
+repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0 6px, rgba(255, 255, 255, 0) 6px 12px);
+box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+html[data-colorblind="true"] .button--primary,
+html[data-colorblind="true"] .site-nav__link.is-current::after {
+background-image:
+linear-gradient(135deg, #59bcff 0%, #0a84ff 58%, #0071e3 100%),
+repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 7px, rgba(255, 255, 255, 0) 7px 14px);
+}

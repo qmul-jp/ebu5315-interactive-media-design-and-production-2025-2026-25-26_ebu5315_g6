@@ -8,6 +8,8 @@ var storageKeys = {
   contrast: "circlewise-contrast",
   motion: "circlewise-reduce-motion",
   dyslexia: "circlewise-dyslexia",
+  eyeCare: "circlewise-eye-care",
+  colorBlind: "circlewise-color-blind",
   audioAssist: "circlewise-audio-assist",
   soundMuted: "ch_sound_muted",
   soundVolume: "ch_sound_volume"
@@ -16,6 +18,9 @@ var storageKeys = {
 var feedbackCounter = 0;
 
 function safeGetItem(key) {
+  if (window.CircleWiseSettings && typeof window.CircleWiseSettings.readStorageValue === "function") {
+    return window.CircleWiseSettings.readStorageValue(key);
+  }
   try {
     return localStorage.getItem(key);
   } catch (error) {
@@ -24,6 +29,10 @@ function safeGetItem(key) {
 }
 
 function safeSetItem(key, value) {
+  if (window.CircleWiseSettings && typeof window.CircleWiseSettings.writeStorageValue === "function") {
+    window.CircleWiseSettings.writeStorageValue(key, value);
+    return;
+  }
   try {
     localStorage.setItem(key, value);
   } catch (error) {
@@ -186,6 +195,8 @@ var translations = {
     "a11y.contrast": "High Contrast",
     "a11y.motion": "Reduce Motion",
     "a11y.dyslexia": "Dyslexia-friendly Font",
+    "a11y.eyeCare": "Eye Care Mode",
+    "a11y.colorBlind": "Colour-blind Mode",
 
     "brand.name": "CircleWise",
 
@@ -373,6 +384,8 @@ var translations = {
     "a11y.contrast": "高对比度",
     "a11y.motion": "减少动画",
     "a11y.dyslexia": "阅读友好字体",
+    "a11y.eyeCare": "护眼模式",
+    "a11y.colorBlind": "色盲模式",
 
     "brand.name": "CircleWise",
 
@@ -686,6 +699,8 @@ var fontIncreaseButton = safeQuery("#font-increase");
 var contrastToggle = safeQuery("#contrast-toggle");
 var motionToggle = safeQuery("#motion-toggle");
 var dyslexiaToggle = safeQuery("#dyslexia-toggle");
+var eyeCareToggle = safeQuery("#eye-care-toggle");
+var colorBlindToggle = safeQuery("#colorblind-toggle");
 
 function applyStaticSemanticText() {
   var brandLink = safeQuery(".site-brand");
@@ -791,6 +806,14 @@ function applyStaticSemanticText() {
   if (dyslexiaToggle) {
     dyslexiaToggle.setAttribute("aria-label", getText("a11y.dyslexia"));
     dyslexiaToggle.setAttribute("title", getText("a11y.dyslexia"));
+  }
+  if (eyeCareToggle) {
+    eyeCareToggle.setAttribute("aria-label", getText("a11y.eyeCare"));
+    eyeCareToggle.setAttribute("title", getText("a11y.eyeCare"));
+  }
+  if (colorBlindToggle) {
+    colorBlindToggle.setAttribute("aria-label", getText("a11y.colorBlind"));
+    colorBlindToggle.setAttribute("title", getText("a11y.colorBlind"));
   }
 }
 
@@ -1318,26 +1341,8 @@ function updateThemeMetaColor() {
 }
 
 function syncPreferenceLinks() {
-  if (!rootElement) {
-    return;
-  }
-
-  var theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
-  var font = parseFloat(rootElement.style.fontSize) / 16;
-  if (isNaN(font)) {
-    font = fontScaleConfig.default;
-  }
-
-  try {
-    var currentUrl = new URL(window.location.href);
-    currentUrl.searchParams.set("theme", theme);
-    currentUrl.searchParams.set("font", String(Number(font.toFixed(2))));
-    currentUrl.searchParams.set("lang", currentLanguage);
-    currentUrl.searchParams.set("contrast", rootElement.getAttribute("data-contrast") === "high" ? "true" : "false");
-    currentUrl.searchParams.set("motion", rootElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false");
-    currentUrl.searchParams.set("dyslexia", rootElement.getAttribute("data-dyslexia") === "true" ? "true" : "false");
-    window.history.replaceState(window.history.state, "", currentUrl.href);
-  } catch (error) {
+  if (window.CircleWiseSettings && typeof window.CircleWiseSettings.applyMainNavigation === "function") {
+    window.CircleWiseSettings.applyMainNavigation("home");
   }
 }
 
@@ -1681,6 +1686,8 @@ function bindBinaryPreference(toggle, key, param, attribute, attributeValue) {
 bindBinaryPreference(contrastToggle, storageKeys.contrast, "contrast", "data-contrast", "high");
 bindBinaryPreference(motionToggle, storageKeys.motion, "motion", "data-reduce-motion", "true");
 bindBinaryPreference(dyslexiaToggle, storageKeys.dyslexia, "dyslexia", "data-dyslexia", "true");
+bindBinaryPreference(eyeCareToggle, storageKeys.eyeCare, "eyecare", "data-eye-care", "true");
+bindBinaryPreference(colorBlindToggle, storageKeys.colorBlind, "colorblind", "data-colorblind", "true");
 
 if (fontDecreaseButton) {
   fontDecreaseButton.addEventListener("click", function () {
