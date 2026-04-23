@@ -215,6 +215,14 @@
     const btnSubmit = document.getElementById('btn-submit');
     const assessmentModal = document.getElementById('assessmentModal');
     const assessmentBody = document.getElementById('assessment-body');
+    const quizSound = window.CircleWiseSound || null;
+
+    function playQuizSound(type) {
+      if (!quizSound || typeof quizSound[type] !== 'function') {
+        return;
+      }
+      quizSound[type]();
+    }
 
     function quizCopy(key, fallback) {
       return window.getQuizText ? window.getQuizText(key, fallback) : fallback;
@@ -572,6 +580,7 @@
     function openAssessmentModal() {
       updateAssessmentModalText();
       assessmentBody.innerHTML = generateAssessmentHTML();
+      playQuizSound('notification');
 
       assessmentModal.hidden = false;
       assessmentModal.classList.add('is-open');
@@ -749,6 +758,7 @@
 
     btnSubmit.addEventListener('click', () => {
       if (quizMode === 'practice' && practiceSubmissionResults[currentQuestionIndex] === 'incorrect') {
+        playQuizSound('pop');
         resetPracticeQuestion();
         return;
       }
@@ -767,6 +777,7 @@
 
       if (!selectedOption) {
         feedbackBox.textContent = quizCopy('play.selectFirst', 'Please select an answer first.');
+        playQuizSound('error');
         return;
       }
 
@@ -790,8 +801,10 @@
 
       if (isAnswerCorrect) {
         feedbackBox.textContent = `✓ ${quizCopy('play.correct', 'Correct!')}`;
+        playQuizSound('success');
       } else {
         feedbackBox.textContent = `× ${quizCopy('play.incorrect', 'Incorrect.')}`;
+        playQuizSound('error');
       }
       analysisContent.textContent = `${quizCopy('play.correctAnswer', 'Correct answer')}: ${currentQuestion.answer}\n\n${localizedContent.explanationText}`;
       setSubmitButtonState();
@@ -804,6 +817,7 @@
 
     btnLast.addEventListener('click', () => {
       if (currentQuestionIndex > 0) {
+        playQuizSound('pop');
         currentQuestionIndex -= 1;
         renderQuestion('last');
       }
@@ -816,6 +830,7 @@
       }
 
       if (currentQuestionIndex < quizQuestions.length - 1) {
+        playQuizSound('pop');
         currentQuestionIndex += 1;
         renderQuestion('next');
       }

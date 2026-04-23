@@ -1,3 +1,127 @@
+const CircleWiseSound = (() => {
+  let audioContext = null;
+  let isMuted = false;
+  let volume = 0.3;
+
+  function getContext() {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioContext;
+  }
+
+  function resumeContext() {
+    const context = getContext();
+    if (context.state === 'suspended') {
+      context.resume();
+    }
+  }
+
+  try {
+    const storedMuted = localStorage.getItem('circlewise-sound-muted');
+    if (storedMuted !== null) isMuted = storedMuted === 'true';
+    const storedVolume = localStorage.getItem('circlewise-sound-volume');
+    if (storedVolume !== null) {
+      volume = Math.max(0, Math.min(1, parseFloat(storedVolume) || 0.3));
+    }
+  } catch (error) {
+    isMuted = false;
+    volume = 0.3;
+  }
+
+  function tone(frequency, duration, type = 'sine', multiplier = 1) {
+    if (isMuted) return;
+
+    resumeContext();
+    const context = getContext();
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, context.currentTime);
+    gain.gain.setValueAtTime(volume * multiplier, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + duration);
+
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start(context.currentTime);
+    oscillator.stop(context.currentTime + duration);
+  }
+
+  function init() {
+    const unlock = () => {
+      resumeContext();
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+
+    document.addEventListener('click', unlock);
+    document.addEventListener('touchstart', unlock);
+    document.addEventListener('keydown', unlock);
+  }
+
+  return {
+    click() {
+      tone(800, 0.08, 'sine', 0.4);
+    },
+    hover() {
+      tone(600, 0.05, 'sine', 0.15);
+    },
+    success() {
+      tone(523.25, 0.15, 'sine', 0.5);
+      setTimeout(() => tone(659.25, 0.15, 'sine', 0.5), 100);
+      setTimeout(() => tone(783.99, 0.2, 'sine', 0.5), 200);
+    },
+    error() {
+      tone(200, 0.3, 'square', 0.3);
+      setTimeout(() => tone(150, 0.3, 'square', 0.3), 150);
+    },
+    notification() {
+      tone(880, 0.1, 'sine', 0.4);
+      setTimeout(() => tone(1108.73, 0.15, 'sine', 0.4), 120);
+    },
+    pop() {
+      tone(1200, 0.05, 'sine', 0.5);
+    },
+    toggle() {
+      isMuted = !isMuted;
+      try {
+        localStorage.setItem('circlewise-sound-muted', isMuted ? 'true' : 'false');
+      } catch (error) {
+        // Ignore storage errors; runtime mute state still works.
+      }
+      return isMuted;
+    },
+    setMuted(nextMuted) {
+      isMuted = Boolean(nextMuted);
+      try {
+        localStorage.setItem('circlewise-sound-muted', isMuted ? 'true' : 'false');
+      } catch (error) {
+        // Ignore storage errors; runtime mute state still works.
+      }
+    },
+    setVolume(nextVolume) {
+      volume = Math.max(0, Math.min(1, Number(nextVolume) || 0));
+      try {
+        localStorage.setItem('circlewise-sound-volume', String(volume));
+      } catch (error) {
+        // Ignore storage errors; runtime volume still works.
+      }
+    },
+    get muted() {
+      return isMuted;
+    },
+    get currentVolume() {
+      return volume;
+    },
+    init
+  };
+})();
+
+window.CircleWiseSound = CircleWiseSound;
+CircleWiseSound.init();
+
 const quizTranslations = {
   en: {
     'common.brandName': 'CircleWise',
@@ -241,11 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let soundMuted = false;
   let currentLanguage = 'en';
 
-  try {
-    soundMuted = localStorage.getItem('circlewise-sound-muted') === 'true';
-  } catch (error) {
-    soundMuted = false;
-  }
+  soundMuted = Boolean(window.CircleWiseSound?.muted);
 
   function updateSoundIcon() {
     if (!soundToggle) return;
@@ -261,15 +381,31 @@ document.addEventListener('DOMContentLoaded', () => {
   if (soundToggle) {
     updateSoundIcon();
     soundToggle.addEventListener('click', () => {
-      soundMuted = !soundMuted;
-      try {
-        localStorage.setItem('circlewise-sound-muted', soundMuted ? 'true' : 'false');
-      } catch (error) {
-        // Sound preference is optional.
+      soundMuted = window.CircleWiseSound ? window.CircleWiseSound.toggle() : !soundMuted;
+      if (!soundMuted && window.CircleWiseSound) {
+        window.CircleWiseSound.click();
       }
       updateSoundIcon();
     });
   }
+
+  document.addEventListener('click', (event) => {
+    if (!window.CircleWiseSound || window.CircleWiseSound.muted) return;
+
+    const trigger = event.target.closest('button, a, label');
+    if (!trigger) return;
+
+    if (trigger.id === 'quiz-sound-toggle') return;
+    window.CircleWiseSound.click();
+  });
+
+  document.addEventListener('pointerenter', (event) => {
+    if (!window.CircleWiseSound || window.CircleWiseSound.muted) return;
+
+    const trigger = event.target.closest('button, .quiz-a11y-button, .quiz-tool-button, .quiz-nav a, .quiz-mobile-nav a');
+    if (!trigger) return;
+    window.CircleWiseSound.hover();
+  }, true);
 
   function closeA11yPanel() {
     if (!a11yToggle || !a11yPanel) return;
