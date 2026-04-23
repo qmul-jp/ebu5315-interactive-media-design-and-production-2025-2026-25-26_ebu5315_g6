@@ -983,107 +983,93 @@ input {
 }
 
 .hero-animation__grid {
-  opacity: 1;
-  animation: heroFadeIn 0.45s ease-out 0.1s both;
+  opacity: 0.92;
+  animation: heroFadeIn 0.5s ease-out 0.08s both;
 }
 
-.hero-animation__grid-line {
-  fill: none;
-  stroke: var(--quiz-border-soft);
-  stroke-width: 1;
+.hero-animation__grid-dot {
+  fill: var(--quiz-border-soft);
 }
 
-.hero-animation__divider {
-  fill: none;
-  stroke: var(--quiz-border-soft);
+.hero-animation__halo {
+  opacity: 0;
+  animation: heroFadeIn 0.6s ease-out 0.22s both;
+}
+
+.hero-animation__axis {
+  stroke: var(--quiz-border-strong);
   stroke-width: 2;
-  opacity: 1;
-  animation: heroFadeIn 0.45s ease-out 0.2s both;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: heroFadeIn 0.45s ease-out 0.5s both;
 }
 
-.hero-animation__outer {
-  fill: transparent;
-  stroke-width: 4;
-  opacity: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: heroCirclePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.hero-animation__outer--one {
-  stroke: #8ac3ff;
-  animation-delay: 0.45s;
-}
-
-.hero-animation__outer--two {
-  stroke: #b8dbff;
-  animation-delay: 0.7s;
-}
-
-.hero-animation__outer--three {
-  stroke: #b8dbff;
-  animation-delay: 0.95s;
-}
-
-.hero-animation__outer--four {
-  stroke: #0a84ff;
-  animation-delay: 1.2s;
-}
-
-.hero-animation__draw {
+.hero-animation__trace {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: heroDraw 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  stroke-dashoffset: 1;
+  animation: heroDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero-animation__draw--circle,
-.hero-animation__draw--chord {
+.hero-animation__trace--main {
   stroke: #0a84ff;
   stroke-width: 6;
+  animation-delay: 0.76s;
+  animation-duration: 1.08s;
 }
 
-.hero-animation__draw--circle {
-  animation-delay: 1.35s;
-  animation-duration: 1.05s;
-}
-
-.hero-animation__draw--triangle {
-  stroke: #7bbcff;
-  stroke-width: 6;
-  animation-delay: 2.05s;
-  animation-duration: 1.05s;
-}
-
-.hero-animation__draw--chord {
-  animation-delay: 2.65s;
-}
-
-.hero-animation__draw--radius,
-.hero-animation__draw--arc {
+.hero-animation__trace--orbit {
   stroke: #b8dbff;
-  stroke-width: 5;
-  animation-delay: 3.05s;
+  stroke-width: 4;
+  stroke-dasharray: 0.07 0.05;
+  animation-delay: 1.2s;
 }
 
-.hero-animation__draw--arc:last-of-type {
+.hero-animation__trace--secant,
+.hero-animation__trace--tangent {
   stroke: #7bbcff;
-  animation-delay: 3.3s;
+  stroke-width: 5;
+  animation-delay: 1.75s;
+}
+
+.hero-animation__trace--tangent {
+  animation-delay: 1.98s;
+}
+
+.hero-animation__trace--radius {
+  stroke: #0a84ff;
+  stroke-width: 5;
+  animation-delay: 2.3s;
+}
+
+.hero-animation__trace--angle {
+  stroke: #b8dbff;
+  stroke-width: 4;
+  animation-delay: 2.56s;
+}
+
+.hero-animation__radii-rotor {
+  transform-box: view-box;
+  transform-origin: 440px 286px;
+  opacity: 0;
+  animation:
+    heroFadeIn 0.45s ease-out 2.86s both,
+    heroRadiusSpin 11s linear 3.12s infinite;
 }
 
 .hero-animation__dot,
 .hero-animation__label {
-  opacity: 1;
-  animation: heroFadeIn 0.45s ease-out 3.65s both;
+  opacity: 0;
+  animation: heroFadeIn 0.5s ease-out 2.7s both;
 }
 
-.hero-animation__dot--blue {
+.hero-animation__dot--strong {
   fill: #0a84ff;
 }
 
-.hero-animation__dot--green {
+.hero-animation__dot--soft {
   fill: #7bbcff;
 }
 
@@ -1094,38 +1080,42 @@ input {
   font-weight: 800;
 }
 
-.hero-animation__label--center {
-  font-size: 28px;
+.hero-animation__label--counter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    heroFadeIn 0.5s ease-out 2.7s both,
+    heroLabelCounterSpin 11s linear 3.12s infinite;
 }
 
 :root[data-quiz-theme="dark"] .hero-animation__paper {
   fill: rgba(18, 30, 46, 0.92);
 }
 
-:root[data-quiz-theme="dark"] .hero-animation__outer--one,
-:root[data-quiz-theme="dark"] .hero-animation__draw--triangle,
-:root[data-quiz-theme="dark"] .hero-animation__draw--arc:last-of-type {
+:root[data-quiz-theme="dark"] .hero-animation__halo {
+  opacity: 0.75;
+}
+
+:root[data-quiz-theme="dark"] .hero-animation__trace--secant,
+:root[data-quiz-theme="dark"] .hero-animation__trace--tangent {
   stroke: #8cc8ff;
 }
 
-:root[data-quiz-theme="dark"] .hero-animation__outer--two,
-:root[data-quiz-theme="dark"] .hero-animation__outer--three,
-:root[data-quiz-theme="dark"] .hero-animation__draw--radius,
-:root[data-quiz-theme="dark"] .hero-animation__draw--arc {
+:root[data-quiz-theme="dark"] .hero-animation__trace--orbit,
+:root[data-quiz-theme="dark"] .hero-animation__trace--angle {
   stroke: #b7d9ff;
 }
 
-:root[data-quiz-theme="dark"] .hero-animation__outer--four,
-:root[data-quiz-theme="dark"] .hero-animation__draw--circle,
-:root[data-quiz-theme="dark"] .hero-animation__draw--chord {
+:root[data-quiz-theme="dark"] .hero-animation__trace--main,
+:root[data-quiz-theme="dark"] .hero-animation__trace--radius {
   stroke: #56a8ff;
 }
 
-:root[data-quiz-theme="dark"] .hero-animation__dot--blue {
+:root[data-quiz-theme="dark"] .hero-animation__dot--strong {
   fill: #56a8ff;
 }
 
-:root[data-quiz-theme="dark"] .hero-animation__dot--green {
+:root[data-quiz-theme="dark"] .hero-animation__dot--soft {
   fill: #8cc8ff;
 }
 
@@ -1187,6 +1177,26 @@ input {
   }
 }
 
+@keyframes heroRadiusSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroLabelCounterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
 @keyframes heroFadeIn {
   from {
     opacity: 0;
@@ -1198,14 +1208,20 @@ input {
 }
 
 :root[data-reduce-motion="true"] .hero-animation__grid,
-:root[data-reduce-motion="true"] .hero-animation__divider,
-:root[data-reduce-motion="true"] .hero-animation__outer,
-:root[data-reduce-motion="true"] .hero-animation__draw,
+:root[data-reduce-motion="true"] .hero-animation__halo,
+:root[data-reduce-motion="true"] .hero-animation__axis,
+:root[data-reduce-motion="true"] .hero-animation__trace,
+:root[data-reduce-motion="true"] .hero-animation__radii-rotor,
 :root[data-reduce-motion="true"] .hero-animation__dot,
 :root[data-reduce-motion="true"] .hero-animation__label {
   animation: none;
   opacity: 1;
   stroke-dashoffset: 0;
+  transform: none;
+}
+
+:root[data-reduce-motion="true"] .hero-animation__label--counter {
+  animation: none;
   transform: none;
 }
 
