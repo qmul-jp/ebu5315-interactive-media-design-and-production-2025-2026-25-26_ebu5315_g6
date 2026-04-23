@@ -1382,6 +1382,10 @@ input {
     min-height: auto;
   }
 
+  .quiz-play-layout {
+    gap: 0.75rem;
+  }
+
   .sidebar-left,
   .sidebar-right {
     border: 0;
@@ -1390,6 +1394,23 @@ input {
 
   .sidebar-left {
     border-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.75rem;
+  }
+
+  .quiz-play-layout .sidebar-left > div {
+    min-width: 0;
+  }
+
+  .quiz-play-layout .sidebar-left .btn-quit {
+    width: auto;
+    min-width: 5.6rem;
+    padding: 0.52rem 0.95rem;
+    font-size: 0.88rem;
+    align-self: end;
+    white-space: nowrap;
   }
 }
 
@@ -1456,5 +1477,13 @@ input {
   .quiz-assessment-modal__footer .btn-outline {
     width: 100%;
     flex: 1 0 100%;
+  }
+
+  .quiz-play-layout .sidebar-left .btn-quit {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 5.25rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
   }
 }
