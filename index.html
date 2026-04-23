@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-id="home">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,8 @@
   <title>CircleWise | GCSE Circle Geometry</title>
 
   <link rel="stylesheet" href="style.css" />
+  <script src="settings-config.js" defer></script>
+  <script src="settings-service.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -31,28 +33,29 @@
                 href="index.html"
                 class="site-nav__link is-current"
                 aria-current="page"
+                data-nav-key="home"
                 data-i18n="nav.home"
               >
                 Home
               </a>
             </li>
             <li class="site-nav__item">
-              <a href="#rules" class="site-nav__link" data-i18n="nav.learn">
+              <a href="#rules" class="site-nav__link" data-nav-key="learn" data-i18n="nav.learn">
                 Learn
               </a>
             </li>
             <li class="site-nav__item">
-              <a href="homepage_game/game.html" class="site-nav__link" data-i18n="nav.game">
+              <a href="homepage_game/game.html" class="site-nav__link" data-nav-key="game" data-i18n="nav.game">
                 Game
               </a>
             </li>
             <li class="site-nav__item">
-              <a href="quiz.html" class="site-nav__link" data-i18n="nav.quiz">
+              <a href="quiz.html" class="site-nav__link" data-nav-key="quiz" data-i18n="nav.quiz">
                 Quiz
               </a>
             </li>
             <li class="site-nav__item">
-              <a href="#contact" class="site-nav__link" data-i18n="nav.contact">
+              <a href="#contact" class="site-nav__link" data-nav-key="contact" data-i18n="nav.contact">
                 Contact
               </a>
             </li>
@@ -98,11 +101,11 @@
       <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation menu" hidden>
         <div class="container">
           <ul class="mobile-nav__list">
-            <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
-            <li><a href="#rules" data-i18n="nav.learn">Learn</a></li>
-            <li><a href="homepage_game/game.html" data-i18n="nav.game">Game</a></li>
-            <li><a href="quiz.html" data-i18n="nav.quiz">Quiz</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="index.html" aria-current="page" data-nav-key="home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#rules" data-nav-key="learn" data-i18n="nav.learn">Learn</a></li>
+            <li><a href="homepage_game/game.html" data-nav-key="game" data-i18n="nav.game">Game</a></li>
+            <li><a href="quiz.html" data-nav-key="quiz" data-i18n="nav.quiz">Quiz</a></li>
+            <li><a href="#contact" data-nav-key="contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </div>
       </nav>
@@ -151,6 +154,26 @@
         <span class="a11y-panel__label" data-i18n="a11y.dyslexia">Dyslexia-friendly Font</span>
         <label class="toggle">
           <input type="checkbox" id="dyslexia-toggle">
+          <span class="toggle__track"></span>
+          <span class="toggle__thumb"></span>
+        </label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.eyeCare">Eye Care Mode</span>
+        <label class="toggle">
+          <input type="checkbox" id="eye-care-toggle">
+          <span class="toggle__track"></span>
+          <span class="toggle__thumb"></span>
+        </label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.colorBlind">Colour-blind Mode</span>
+        <label class="toggle">
+          <input type="checkbox" id="colorblind-toggle">
           <span class="toggle__track"></span>
           <span class="toggle__thumb"></span>
         </label>

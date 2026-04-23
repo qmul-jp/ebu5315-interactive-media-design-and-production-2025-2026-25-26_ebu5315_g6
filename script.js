@@ -6,6 +6,7 @@ var storageKeys = {
   fontScale: "circlewise-font-scale",
   language: "circlewise-language",
   contrast: "circlewise-contrast",
+  colorBlind: "circlewise-color-blind",
   motion: "circlewise-reduce-motion",
   dyslexia: "circlewise-dyslexia",
   audioAssist: "circlewise-audio-assist",
@@ -92,6 +93,8 @@ function mergeDescribedBy(element, id) {
 }
 
 function applyInlineFeedbackStyles(element, type, isSummary) {
+  var isColorBlindMode = rootElement && rootElement.getAttribute("data-colorblind") === "true";
+
   if (!element) {
     return;
   }
@@ -112,6 +115,17 @@ function applyInlineFeedbackStyles(element, type, isSummary) {
     : "transparent";
   element.style.color = type === "error" ? "#b00020" : "#146c2e";
   element.style.borderColor = type === "error" ? "rgba(176, 0, 32, 0.25)" : "rgba(20, 108, 46, 0.25)";
+
+  if (isColorBlindMode) {
+    element.style.fontWeight = isSummary ? "700" : "600";
+
+    if (isSummary) {
+      element.style.border = "2px solid";
+      element.style.borderLeft = type === "error" ? "0.4rem double currentColor" : "0.4rem dashed currentColor";
+      element.style.backgroundImage =
+        "repeating-linear-gradient(135deg, rgba(15, 23, 32, 0.04) 0 8px, transparent 8px 16px)";
+    }
+  }
 }
 
 function clearInlineFeedbackStyles(element) {
@@ -552,10 +566,12 @@ var translations = {
 };
 
 Object.assign(translations.en, {
+  "a11y.colorBlind": "Colour-blind Support",
   "semantic.audioAssistEnable": "Turn on audio assist",
   "semantic.audioAssistDisable": "Turn off audio assist",
   "semantic.soundEffectsEnable": "Turn on sound effects",
   "semantic.soundEffectsDisable": "Turn off sound effects",
+  "semantic.colorBlindToggle": "Colour-blind support",
   "audio.assistOn": "Audio assist is on. Use Tab to hear buttons, links, and form fields. Click a card to hear a short explanation.",
   "audio.assistOff": "Audio assist is off.",
   "audio.assistUnsupported": "Audio assist is not available in this browser.",
@@ -573,10 +589,12 @@ Object.assign(translations.en, {
 });
 
 Object.assign(translations.zh, {
+  "a11y.colorBlind": "\u8272\u89c9\u8f85\u52a9",
   "semantic.audioAssistEnable": "\u6253\u5f00\u8bed\u97f3\u8f85\u52a9",
   "semantic.audioAssistDisable": "\u5173\u95ed\u8bed\u97f3\u8f85\u52a9",
   "semantic.soundEffectsEnable": "\u6253\u5f00\u97f3\u6548",
   "semantic.soundEffectsDisable": "\u5173\u95ed\u97f3\u6548",
+  "semantic.colorBlindToggle": "\u8272\u89c9\u8f85\u52a9",
   "audio.assistOn": "\u8bed\u97f3\u8f85\u52a9\u5df2\u5f00\u542f\u3002\u4f60\u53ef\u4ee5\u7528 Tab \u952e\u542c\u53d6\u6309\u94ae\u3001\u94fe\u63a5\u548c\u8868\u5355\u9879\uff0c\u70b9\u51fb\u5361\u7247\u53ef\u4ee5\u542c\u7b80\u77ed\u8bb2\u89e3\u3002",
   "audio.assistOff": "\u8bed\u97f3\u8f85\u52a9\u5df2\u5173\u95ed\u3002",
   "audio.assistUnsupported": "\u5f53\u524d\u6d4f\u89c8\u5668\u4e0d\u652f\u6301\u8bed\u97f3\u8f85\u52a9\u3002",
@@ -684,6 +702,7 @@ var fontDecreaseButton = safeQuery("#font-decrease");
 var fontResetButton = safeQuery("#font-reset");
 var fontIncreaseButton = safeQuery("#font-increase");
 var contrastToggle = safeQuery("#contrast-toggle");
+var colorBlindToggle = safeQuery("#colorblind-toggle");
 var motionToggle = safeQuery("#motion-toggle");
 var dyslexiaToggle = safeQuery("#dyslexia-toggle");
 
@@ -783,6 +802,10 @@ function applyStaticSemanticText() {
   if (contrastToggle) {
     contrastToggle.setAttribute("aria-label", getText("a11y.contrast"));
     contrastToggle.setAttribute("title", getText("a11y.contrast"));
+  }
+  if (colorBlindToggle) {
+    colorBlindToggle.setAttribute("aria-label", getText("semantic.colorBlindToggle"));
+    colorBlindToggle.setAttribute("title", getText("semantic.colorBlindToggle"));
   }
   if (motionToggle) {
     motionToggle.setAttribute("aria-label", getText("a11y.motion"));
@@ -1334,6 +1357,7 @@ function syncPreferenceLinks() {
     currentUrl.searchParams.set("font", String(Number(font.toFixed(2))));
     currentUrl.searchParams.set("lang", currentLanguage);
     currentUrl.searchParams.set("contrast", rootElement.getAttribute("data-contrast") === "high" ? "true" : "false");
+    currentUrl.searchParams.set("colorblind", rootElement.getAttribute("data-colorblind") === "true" ? "true" : "false");
     currentUrl.searchParams.set("motion", rootElement.getAttribute("data-reduce-motion") === "true" ? "true" : "false");
     currentUrl.searchParams.set("dyslexia", rootElement.getAttribute("data-dyslexia") === "true" ? "true" : "false");
     window.history.replaceState(window.history.state, "", currentUrl.href);
@@ -1679,6 +1703,7 @@ function bindBinaryPreference(toggle, key, param, attribute, attributeValue) {
 }
 
 bindBinaryPreference(contrastToggle, storageKeys.contrast, "contrast", "data-contrast", "high");
+bindBinaryPreference(colorBlindToggle, storageKeys.colorBlind, "colorblind", "data-colorblind", "true");
 bindBinaryPreference(motionToggle, storageKeys.motion, "motion", "data-reduce-motion", "true");
 bindBinaryPreference(dyslexiaToggle, storageKeys.dyslexia, "dyslexia", "data-dyslexia", "true");
 
@@ -2530,7 +2555,6 @@ if (contactForm && contactNameInput && contactEmailInput && contactMessageInput)
     isFormValid = validateContactForm();
 
     if (!isFormValid) {
-      SoundManager.error();
       showFormMessage(contactForm, "contact.error.summary", "error");
 
       if (contactNameInput && contactNameInput.getAttribute("aria-invalid") === "true") {
@@ -2548,7 +2572,6 @@ if (contactForm && contactNameInput && contactEmailInput && contactMessageInput)
     clearFieldError(contactEmailInput);
     clearFieldError(contactMessageInput);
     showFormMessage(contactForm, "contact.success", "success");
-    SoundManager.success();
   });
 }
 
