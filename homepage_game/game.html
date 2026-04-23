@@ -52,7 +52,7 @@
       </div>
     </div>
     <div class="a11y-panel__group">
-      <span class="a11y-panel__label" data-i18n="a11y.font">Font Size</span>
+      <span class="a11y-panel__label" data-i18n="a11y.font">Text</span>
       <div class="a11y-font-btns">
         <button class="a11y-font-btn active" data-size="normal">A</button>
         <button class="a11y-font-btn" data-size="large" style="font-size:1.15em">A</button>
@@ -75,6 +75,17 @@
       <div class="a11y-panel__toggle">
         <span class="a11y-panel__label" data-i18n="a11y.dyslexia">Dyslexia-friendly Font</span>
         <label class="toggle"><input type="checkbox" id="dyslexia-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <div class="a11y-panel__toggle-copy">
+          <span class="a11y-panel__label" data-i18n="a11y.blind">Blind Mode</span>
+          <span class="a11y-panel__hint" data-i18n="a11y.blindHint">Coming soon</span>
+        </div>
+        <label class="toggle toggle--disabled" aria-disabled="true">
+          <input type="checkbox" id="blind-toggle" disabled><span class="toggle__track"></span><span class="toggle__thumb"></span>
+        </label>
       </div>
     </div>
   </aside>

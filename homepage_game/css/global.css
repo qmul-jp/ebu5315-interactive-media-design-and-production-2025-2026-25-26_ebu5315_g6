@@ -750,51 +750,72 @@ button {
   position: fixed;
   top: var(--nav-height);
   right: 0;
-  width: 320px;
+  width: 20rem;
+  max-width: calc(100vw - 1rem);
   max-height: calc(100vh - var(--nav-height));
   overflow-y: auto;
-  background: var(--bg-card);
-  border-left: 1px solid var(--border-glass);
-  border-bottom: 1px solid var(--border-glass);
-  border-radius: 0 0 0 var(--radius-lg);
-  padding: var(--space-6);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(246, 250, 255, 0.62) 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.58);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 0 0 0 1rem;
+  padding: 2rem 1.55rem;
   transform: translateX(100%);
   transition: transform var(--transition-base);
   z-index: var(--z-modal);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    0 22px 54px rgba(42, 83, 135, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 .a11y-panel.active {
   transform: translateX(0);
 }
 .a11y-panel__title {
-  font-family: var(--font-display);
+  font-family: inherit;
   font-weight: 700;
-  font-size: var(--font-size-lg);
-  margin-bottom: var(--space-6);
-  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
+  line-height: 1.15;
+  margin-bottom: 2rem;
+  color: #1a2233;
 }
 .a11y-panel__group {
-  margin-bottom: var(--space-6);
+  margin-bottom: 2rem;
 }
 .a11y-panel__label {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: var(--space-3);
+  font-family: inherit;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: #5f6b7a;
+  margin-bottom: 1rem;
   display: block;
 }
 .a11y-panel__toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) 0;
+  gap: 1rem;
+}
+.a11y-panel__toggle .a11y-panel__label {
+  margin-bottom: 0;
+}
+.a11y-panel__toggle-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+.a11y-panel__hint {
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  color: #7b8794;
 }
 
 /* Toggle switch */
 .toggle {
   position: relative;
-  width: 48px;
-  height: 28px;
+  width: 3.8rem;
+  height: 2.2rem;
+  flex: 0 0 auto;
   cursor: pointer;
 }
 .toggle input {
@@ -819,29 +840,38 @@ button {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 24px;
-  height: 24px;
+  width: 1.95rem;
+  height: 1.95rem;
   background: #fff;
   border-radius: 50%;
   transition: transform var(--transition-fast);
   pointer-events: none;
 }
 .toggle input:checked ~ .toggle__thumb {
-  transform: translateX(20px);
+  transform: translateX(1.55rem);
+}
+.toggle--disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
 }
 
 /* Font size buttons */
 .a11y-font-btns {
   display: flex;
-  gap: var(--space-2);
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 .a11y-font-btn {
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
-  border: 1px solid var(--border-glass);
-  color: var(--text-primary);
-  font-weight: 600;
+  font-family: inherit;
+  min-width: 5.15rem;
+  min-height: 4.2rem;
+  padding: 0.8rem 1.05rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.54);
+  border: 1px solid rgba(211, 226, 242, 0.84);
+  color: #1f2e43;
+  font-size: var(--font-size-lg);
+  font-weight: 800;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -850,6 +880,30 @@ button {
   background: var(--accent-blue);
   color: #fff;
   border-color: var(--accent-blue);
+}
+
+[data-theme="dark"] .a11y-panel {
+  background: linear-gradient(180deg, rgba(14, 26, 43, 0.78) 0%, rgba(10, 21, 35, 0.7) 100%);
+  border-color: rgba(129, 174, 219, 0.18);
+  box-shadow:
+    0 24px 62px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(186, 224, 255, 0.08);
+}
+[data-theme="dark"] .a11y-panel__hint {
+  color: rgba(186, 208, 234, 0.72);
+}
+[data-theme="dark"] .a11y-font-btn {
+  background: rgba(17, 31, 50, 0.58);
+  border-color: rgba(129, 174, 219, 0.18);
+}
+[data-theme="dark"] .a11y-panel__title {
+  color: #f4f9ff;
+}
+[data-theme="dark"] .a11y-panel__label {
+  color: #aabed3;
+}
+[data-theme="dark"] .a11y-font-btn {
+  color: #f4f9ff;
 }
 
 /* ---- Chatbot ---- */
