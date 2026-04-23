@@ -1,3 +1,94 @@
+:root {
+  --explorer-bg:
+    radial-gradient(circle at 15% 20%, rgba(10, 132, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 82% 16%, rgba(126, 207, 255, 0.17), transparent 26%),
+    radial-gradient(circle at 70% 78%, rgba(95, 182, 255, 0.14), transparent 30%),
+    linear-gradient(180deg, #03060d 0%, #071220 48%, #05070b 100%);
+  --explorer-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  --explorer-card-surface: rgba(255, 255, 255, 0.05);
+  --explorer-backdrop: rgba(3, 6, 13, 0.5);
+  --explorer-diagram-primary: #4da3ff;
+  --explorer-diagram-secondary: #64c5ff;
+  --explorer-diagram-tertiary: #30d158;
+  --explorer-diagram-highlight: #ff9f0a;
+  --explorer-diagram-neutral: #ffffff;
+  --explorer-diagram-surface: rgba(41, 151, 255, 0.1);
+  --explorer-diagram-outline: rgba(255, 255, 255, 0.18);
+  --explorer-diagram-inner-fill: rgba(41, 151, 255, 0.1);
+  --explorer-diagram-outer-fill: rgba(255, 255, 255, 0.02);
+  --explorer-diagram-label-stroke: rgba(5, 7, 11, 0.88);
+}
+
+[data-theme="light"] {
+  --explorer-bg:
+    radial-gradient(circle at 12% 18%, rgba(10, 132, 255, 0.16), transparent 26%),
+    radial-gradient(circle at 84% 22%, rgba(126, 207, 255, 0.13), transparent 24%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fb 46%, #e4edf7 100%);
+  --explorer-diagram-outline: rgba(68, 78, 96, 0.42);
+  --explorer-diagram-inner-fill: rgba(41, 151, 255, 0.08);
+  --explorer-diagram-outer-fill: rgba(255, 255, 255, 0.55);
+  --explorer-diagram-label-stroke: rgba(255, 255, 255, 0.96);
+}
+
+[data-contrast="high"] {
+  --explorer-bg: linear-gradient(180deg, #000000 0%, #050505 100%);
+  --explorer-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+  --explorer-card-surface: rgba(255, 255, 255, 0.12);
+  --explorer-backdrop: rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="light"][data-contrast="high"] {
+  --explorer-bg: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%);
+  --explorer-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.94));
+  --explorer-card-surface: rgba(255, 255, 255, 0.96);
+  --explorer-backdrop: rgba(255, 255, 255, 0.82);
+}
+
+[data-theme="light"][data-eye-care="true"]:not([data-contrast="high"]) {
+  --explorer-bg:
+    radial-gradient(circle at 12% 18%, rgba(143, 203, 139, 0.2), transparent 26%),
+    radial-gradient(circle at 84% 22%, rgba(199, 219, 171, 0.16), transparent 24%),
+    linear-gradient(180deg, #f2f6e8 0%, #edf3e1 46%, #f7fbf0 100%);
+  --explorer-surface: linear-gradient(160deg, rgba(251, 253, 245, 0.9), rgba(241, 247, 230, 0.76));
+  --explorer-card-surface: rgba(251, 253, 245, 0.72);
+  --explorer-backdrop: rgba(242, 246, 232, 0.6);
+  --explorer-diagram-primary: #4f8a5b;
+  --explorer-diagram-secondary: #8fcb8b;
+  --explorer-diagram-tertiary: #6ca85f;
+  --explorer-diagram-highlight: #c7a24a;
+  --explorer-diagram-surface: rgba(143, 203, 139, 0.16);
+  --explorer-diagram-outline: rgba(125, 151, 104, 0.32);
+  --explorer-diagram-inner-fill: rgba(143, 203, 139, 0.14);
+  --explorer-diagram-outer-fill: rgba(251, 253, 245, 0.7);
+}
+
+[data-theme="dark"][data-eye-care="true"]:not([data-contrast="high"]) {
+  --explorer-bg:
+    radial-gradient(circle at 15% 20%, rgba(120, 156, 104, 0.2), transparent 28%),
+    radial-gradient(circle at 82% 16%, rgba(159, 211, 139, 0.15), transparent 26%),
+    radial-gradient(circle at 70% 78%, rgba(108, 168, 95, 0.14), transparent 30%),
+    linear-gradient(180deg, #121814 0%, #172018 48%, #0f1510 100%);
+  --explorer-surface: linear-gradient(160deg, rgba(30, 39, 31, 0.76), rgba(18, 24, 20, 0.52));
+  --explorer-card-surface: rgba(191, 220, 181, 0.08);
+  --explorer-backdrop: rgba(18, 24, 20, 0.72);
+  --explorer-diagram-primary: #9fd38b;
+  --explorer-diagram-secondary: #c2e4a8;
+  --explorer-diagram-tertiary: #6ca85f;
+  --explorer-diagram-highlight: #d8c57b;
+  --explorer-diagram-surface: rgba(159, 211, 139, 0.16);
+  --explorer-diagram-outline: rgba(126, 155, 120, 0.28);
+  --explorer-diagram-inner-fill: rgba(159, 211, 139, 0.14);
+  --explorer-diagram-outer-fill: rgba(191, 220, 181, 0.04);
+}
+
+[data-colorblind="true"] {
+  --explorer-diagram-primary: #0a84ff;
+  --explorer-diagram-secondary: #5fb6ff;
+  --explorer-diagram-tertiary: #ffd60a;
+  --explorer-diagram-highlight: #ffd60a;
+  --explorer-diagram-surface: rgba(10, 132, 255, 0.12);
+}
+
 .explorer-app {
   min-height: 100vh;
   padding: var(--space-8) var(--content-padding) var(--space-12);
@@ -7,19 +98,8 @@
 .explorer-bg {
   position: fixed;
   inset: 0;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(10, 132, 255, 0.2), transparent 28%),
-    radial-gradient(circle at 82% 16%, rgba(126, 207, 255, 0.17), transparent 26%),
-    radial-gradient(circle at 70% 78%, rgba(95, 182, 255, 0.14), transparent 30%),
-    linear-gradient(180deg, #03060d 0%, #071220 48%, #05070b 100%);
+  background: var(--explorer-bg);
   z-index: -1;
-}
-
-[data-theme="light"] .explorer-bg {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(10, 132, 255, 0.16), transparent 26%),
-    radial-gradient(circle at 84% 22%, rgba(126, 207, 255, 0.13), transparent 24%),
-    linear-gradient(180deg, #f8fbff 0%, #eef4fb 46%, #e4edf7 100%);
 }
 
 .explorer-shell {
@@ -34,7 +114,7 @@
 .theorem-panel,
 .stage-panel {
   border: 1px solid var(--border-glass);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  background: var(--explorer-surface);
   backdrop-filter: blur(22px);
 }
 
@@ -81,7 +161,7 @@
   padding: var(--space-6);
   border-radius: var(--radius-2xl);
   border: 1px solid var(--border-glass);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  background: var(--explorer-surface);
 }
 
 .settings-panel__header {
@@ -98,7 +178,7 @@
 .settings-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(3, 6, 13, 0.5);
+  background: var(--explorer-backdrop);
   backdrop-filter: blur(8px);
   z-index: 18;
 }
@@ -113,7 +193,7 @@
 .setting-card {
   border-radius: var(--radius-xl);
   padding: var(--space-5);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--explorer-card-surface);
   border: 1px solid var(--border-glass);
 }
 
@@ -384,7 +464,7 @@
   font-size: 18px;
   font-weight: 700;
   paint-order: stroke;
-  stroke: rgba(5, 7, 11, 0.88);
+  stroke: var(--explorer-diagram-label-stroke);
   stroke-width: 5px;
   stroke-linejoin: round;
 }
@@ -395,15 +475,9 @@
   font-size: 16px;
   font-weight: 600;
   paint-order: stroke;
-  stroke: rgba(5, 7, 11, 0.88);
+  stroke: var(--explorer-diagram-label-stroke);
   stroke-width: 5px;
   stroke-linejoin: round;
-}
-
-[data-theme="light"] .point-label,
-[data-theme="light"] .angle-label,
-[data-theme="light"] .measure-label {
-  stroke: rgba(255, 255, 255, 0.96);
 }
 
 .diagram-caption {

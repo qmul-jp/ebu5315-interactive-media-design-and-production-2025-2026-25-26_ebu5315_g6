@@ -6,20 +6,20 @@
 document.addEventListener('DOMContentLoaded', () => {
   const iconMarkup = {
     soundOn: `
-      <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 14h3l4 4V6L8 10H5z"></path>
         <path d="M16 9a5 5 0 0 1 0 6"></path>
         <path d="M18.5 6.5a8.5 8.5 0 0 1 0 11"></path>
       </svg>
     `,
     soundOff: `
-      <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 14h3l4 4V6L8 10H5z"></path>
-        <path class="nav__icon-accent" d="M6 6l12 12"></path>
+        <path class="header-icon-accent" d="M6 6l12 12"></path>
       </svg>
     `,
     sun: `
-      <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4"></circle>
         <path d="M12 2v3"></path>
         <path d="M12 19v3"></path>
@@ -32,12 +32,12 @@ document.addEventListener('DOMContentLoaded', () => {
       </svg>
     `,
     moon: `
-      <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
       </svg>
     `,
     accessibility: `
-      <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="5" r="2.5"></circle>
         <path d="M5 9.5h14"></path>
         <path d="M12 9.5v5"></path>
@@ -52,7 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     language: 'circlewise-language',
     contrast: 'circlewise-contrast',
     motion: 'circlewise-reduce-motion',
-    dyslexia: 'circlewise-dyslexia'
+    dyslexia: 'circlewise-dyslexia',
+    eyeCare: 'circlewise-eye-care',
+    colorBlind: 'circlewise-color-blind'
   };
 
   const gameTranslations = {
@@ -67,9 +69,21 @@ document.addEventListener('DOMContentLoaded', () => {
       'a11y.title': 'Accessibility',
       'a11y.language': 'Language',
       'a11y.font': 'Font Size',
+      'utility.language': 'Language',
+      'utility.textSize': 'Text',
       'a11y.contrast': 'High Contrast',
       'a11y.motion': 'Reduce Motion',
       'a11y.dyslexia': 'Dyslexia-friendly Font',
+      'a11y.eyeCare': 'Eye Care Mode',
+      'a11y.colorBlind': 'Colour-blind Mode',
+      'theme.dark': 'Dark Mode',
+      'theme.light': 'Light Mode',
+      'semantic.soundEffectsEnable': 'Turn on sound effects',
+      'semantic.soundEffectsDisable': 'Turn off sound effects',
+      'semantic.menuOpen': 'Open navigation menu',
+      'semantic.menuClose': 'Close navigation menu',
+      'semantic.a11yOpen': 'Open accessibility and reading preferences',
+      'semantic.a11yClose': 'Close accessibility and reading preferences',
       'breadcrumb.home': 'Home',
       'breadcrumb.game': 'Game',
       'hero.eyebrow': 'Interactive Practice',
@@ -139,19 +153,31 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.note': 'Accessible, focused, and free to play.'
     },
     zh: {
+      'utility.language': '\u8bed\u8a00',
+      'utility.textSize': '\u6587\u5b57',
+      'theme.dark': '\u6df1\u8272\u6a21\u5f0f',
+      'theme.light': '\u6d45\u8272\u6a21\u5f0f',
+      'semantic.soundEffectsEnable': '\u6253\u5f00\u97f3\u6548',
+      'semantic.soundEffectsDisable': '\u5173\u95ed\u97f3\u6548',
+      'semantic.menuOpen': '\u6253\u5f00\u5bfc\u822a\u83dc\u5355',
+      'semantic.menuClose': '\u5173\u95ed\u5bfc\u822a\u83dc\u5355',
+      'semantic.a11yOpen': '\u6253\u5f00\u8f85\u52a9\u529f\u80fd\u4e0e\u9605\u8bfb\u504f\u597d',
+      'semantic.a11yClose': '\u5173\u95ed\u8f85\u52a9\u529f\u80fd\u4e0e\u9605\u8bfb\u504f\u597d',
       skip: '跳到主要内容',
       brand: 'CircleWise',
       'nav.home': '首页',
-      'nav.learn': '学习',
+      'nav.learn': '学习内容',
       'nav.game': '游戏',
       'nav.quiz': '测验',
-      'nav.contact': '联系',
+      'nav.contact': '联系我们',
       'a11y.title': '辅助功能',
       'a11y.language': '语言',
       'a11y.font': '字号',
       'a11y.contrast': '高对比度',
       'a11y.motion': '减少动画',
       'a11y.dyslexia': '阅读友好字体',
+      'a11y.eyeCare': '护眼模式',
+      'a11y.colorBlind': '色盲模式',
       'breadcrumb.home': '首页',
       'breadcrumb.game': '游戏',
       'hero.eyebrow': '互动练习',
@@ -223,6 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function readPreference(key, fallback) {
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.readStorageValue === 'function') {
+      const value = window.CircleWiseSettings.readStorageValue(key);
+      return value === null || typeof value === 'undefined' || value === '' ? fallback : value;
+    }
     try {
       return localStorage.getItem(key) || fallback;
     } catch (error) {
@@ -239,6 +269,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function writePreference(key, value) {
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.writeStorageValue === 'function') {
+      window.CircleWiseSettings.writeStorageValue(key, value);
+      return;
+    }
     try {
       localStorage.setItem(key, value);
     } catch (error) {
@@ -247,6 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let currentGameLanguage = 'en';
+
+  function getText(key, fallback = '') {
+    return gameTranslations[currentGameLanguage]?.[key] || gameTranslations.en[key] || fallback;
+  }
 
   function applyGameTranslations(language) {
     const selected = gameTranslations[language] ? language : 'en';
@@ -260,9 +298,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (text) element.textContent = text;
     });
 
-    document.querySelectorAll('[data-language]').forEach((button) => {
+    document.querySelectorAll('#a11y-panel [data-language]').forEach((button) => {
       const active = button.getAttribute('data-language') === selected;
+      button.textContent = button.getAttribute('data-language') === 'zh' ? '\u4e2d\u6587' : 'EN';
       button.classList.toggle('active', active);
+      button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
 
@@ -270,54 +310,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function syncPreferenceLinks() {
-    const theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    const fontSize = parseFloat(root.style.fontSize);
-    const font = Number.isNaN(fontSize) ? 1 : fontSize / 16;
-
-    try {
-      const currentUrl = new URL(window.location.href);
-      currentUrl.searchParams.set('theme', theme);
-      currentUrl.searchParams.set('font', String(Number(font.toFixed(2))));
-      currentUrl.searchParams.set('lang', currentGameLanguage);
-      currentUrl.searchParams.set('contrast', root.getAttribute('data-contrast') === 'high' ? 'true' : 'false');
-      currentUrl.searchParams.set('motion', root.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false');
-      currentUrl.searchParams.set('dyslexia', root.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false');
-      window.history.replaceState(window.history.state, '', currentUrl.href);
-    } catch (error) {
-      // URL syncing is optional; storage still preserves preferences.
+    if (window.CircleWiseSettings && typeof window.CircleWiseSettings.applyMainNavigation === 'function') {
+      window.CircleWiseSettings.applyMainNavigation('game');
     }
-
-    document.querySelectorAll('a[href]').forEach((link) => {
-      const originalHref = link.getAttribute('href');
-      if (!originalHref || originalHref.startsWith('#') || /^(https?:|mailto:|tel:|javascript:)/i.test(originalHref)) {
-        return;
-      }
-
-      try {
-        const url = new URL(originalHref, window.location.href);
-        const path = url.pathname.toLowerCase();
-        if (!path.includes('.html') && !path.endsWith('/')) {
-          return;
-        }
-
-        url.searchParams.set('theme', theme);
-        url.searchParams.set('font', String(Number(font.toFixed(2))));
-        url.searchParams.set('lang', currentGameLanguage);
-        url.searchParams.set('contrast', root.getAttribute('data-contrast') === 'high' ? 'true' : 'false');
-        url.searchParams.set('motion', root.getAttribute('data-reduce-motion') === 'true' ? 'true' : 'false');
-        url.searchParams.set('dyslexia', root.getAttribute('data-dyslexia') === 'true' ? 'true' : 'false');
-        link.href = url.href;
-      } catch (error) {
-        // Leave unusual URLs unchanged.
-      }
-    });
   }
 
   // ---- Theme ----
   const root = document.documentElement;
   const savedTheme = readUrlPreference('theme') || readPreference(storageKeys.theme, readPreference('ch_theme', 'light'));
   const savedScale = Number(readUrlPreference('font') || readPreference(storageKeys.fontScale, '1')) || 1;
-  const savedFont = savedScale >= 1.14 ? 'x-large' : savedScale >= 1.07 ? 'large' : 'normal';
+  const savedFont = savedScale > 1.01 ? 'increase' : savedScale < 0.99 ? 'decrease' : 'normal';
   const urlContrast = readUrlPreference('contrast');
   const storedContrast = readPreference(storageKeys.contrast, readPreference('ch_contrast', 'normal'));
   const savedContrast = urlContrast !== null
@@ -325,14 +327,17 @@ document.addEventListener('DOMContentLoaded', () => {
     : (storedContrast === 'true' || storedContrast === 'high' ? 'high' : 'normal');
   const savedMotion = readUrlPreference('motion') || readPreference(storageKeys.motion, readPreference('ch_reduce_motion', 'false'));
   const savedDyslexia = readUrlPreference('dyslexia') || readPreference(storageKeys.dyslexia, readPreference('ch_dyslexia', 'false'));
+  const savedEyeCare = readUrlPreference('eyecare') || readPreference(storageKeys.eyeCare, 'false');
+  const savedColorBlind = readUrlPreference('colorblind') || readPreference(storageKeys.colorBlind, readPreference('circlewise-colorblind', 'false'));
   const savedLanguage = readUrlPreference('lang') || readPreference(storageKeys.language, 'en');
 
   root.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
   root.style.fontSize = `${16 * Math.min(Math.max(savedScale, 0.9), 1.15)}px`;
-  if (savedFont !== 'normal') root.setAttribute('data-font-size', savedFont);
   if (savedContrast === 'high') root.setAttribute('data-contrast', 'high');
   if (savedMotion === 'true') root.setAttribute('data-reduce-motion', 'true');
   if (savedDyslexia === 'true') root.setAttribute('data-dyslexia', 'true');
+  if (savedEyeCare === 'true') root.setAttribute('data-eye-care', 'true');
+  if (savedColorBlind === 'true') root.setAttribute('data-colorblind', 'true');
   applyGameTranslations(savedLanguage);
 
   // Theme toggle
@@ -351,10 +356,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function updateThemeIcon(theme) {
     if (!themeBtn) return;
-    themeBtn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
-    themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     themeBtn.innerHTML = theme === 'dark' ? iconMarkup.sun : iconMarkup.moon;
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? getText('theme.light') : getText('theme.dark'));
+    themeBtn.setAttribute('title', theme === 'dark' ? getText('theme.light') : getText('theme.dark'));
   }
 
   // ---- Sound Toggle ----
@@ -369,75 +374,170 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function updateSoundIcon() {
     if (!soundBtn) return;
-    soundBtn.innerHTML = SoundManager.muted ? '🔇' : '🔊';
-    soundBtn.setAttribute('aria-label', SoundManager.muted ? 'Unmute sounds' : 'Mute sounds');
     soundBtn.setAttribute('aria-pressed', SoundManager.muted ? 'false' : 'true');
     soundBtn.classList.toggle('muted', SoundManager.muted);
     soundBtn.innerHTML = SoundManager.muted ? iconMarkup.soundOff : iconMarkup.soundOn;
+    soundBtn.setAttribute('aria-label', SoundManager.muted ? getText('semantic.soundEffectsEnable') : getText('semantic.soundEffectsDisable'));
+    soundBtn.setAttribute('title', SoundManager.muted ? getText('semantic.soundEffectsEnable') : getText('semantic.soundEffectsDisable'));
   }
 
-  // ---- Hamburger Nav ----
-  const hamburger = document.getElementById('nav-hamburger');
-  const mobileNav = document.getElementById('nav-mobile');
-  if (hamburger && mobileNav) {
-    hamburger.addEventListener('click', () => {
-      SoundManager.click();
-      hamburger.classList.toggle('active');
-      mobileNav.classList.toggle('active');
-      const expanded = hamburger.classList.contains('active');
-      hamburger.setAttribute('aria-expanded', expanded);
-    });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileNav.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // ---- Accessibility Panel ----
+  // ---- Shared header + accessibility controls ----
+  const menuToggle = document.querySelector('.menu-toggle') || document.getElementById('nav-hamburger');
+  const mobileNav = document.getElementById('mobile-menu') || document.getElementById('nav-mobile');
+  const mobileNavLinks = mobileNav ? mobileNav.querySelectorAll('a') : [];
   const a11yBtn = document.getElementById('a11y-toggle');
   const a11yPanel = document.getElementById('a11y-panel');
-  if (a11yBtn && a11yPanel) {
-    a11yBtn.innerHTML = iconMarkup.accessibility;
-    a11yBtn.addEventListener('click', () => {
-      SoundManager.click();
-      a11yPanel.classList.toggle('active');
-      a11yBtn.setAttribute('aria-expanded', a11yPanel.classList.contains('active'));
+  const fontSizeButtons = a11yPanel ? a11yPanel.querySelectorAll('.a11y-font-btn[data-size]') : [];
+  const languageButtons = a11yPanel ? a11yPanel.querySelectorAll('[data-language]') : [];
+  const mobileNavBreakpoint = 1100;
+
+  function updateFontButtons(scale) {
+    const safeScale = Math.min(Math.max(Number(scale) || 1, 0.9), 1.15);
+    const currentAction = safeScale > 1.01 ? 'increase' : safeScale < 0.99 ? 'decrease' : 'normal';
+    fontSizeButtons.forEach((button) => {
+      const isActive = button.dataset.size === currentAction;
+      button.classList.toggle('active', isActive);
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
     });
-    // Close on outside click
-    document.addEventListener('click', (e) => {
-      if (!a11yPanel.contains(e.target) && e.target !== a11yBtn && !a11yBtn.contains(e.target)) {
-        a11yPanel.classList.remove('active');
+  }
+
+  function updateMenuToggleLabel() {
+    if (!menuToggle) return;
+    const key = menuToggle.getAttribute('aria-expanded') === 'true' ? 'semantic.menuClose' : 'semantic.menuOpen';
+    const label = getText(key);
+    menuToggle.setAttribute('aria-label', label);
+    menuToggle.setAttribute('title', label);
+  }
+
+  function updateA11yToggleLabel() {
+    if (!a11yBtn) return;
+    const key = a11yBtn.getAttribute('aria-expanded') === 'true' ? 'semantic.a11yClose' : 'semantic.a11yOpen';
+    const label = getText(key);
+    a11yBtn.setAttribute('aria-label', label);
+    a11yBtn.setAttribute('title', label);
+  }
+
+  function closeMobileMenu() {
+    if (!menuToggle || !mobileNav) return;
+    mobileNav.classList.remove('active');
+    if (mobileNav.id === 'mobile-menu') {
+      mobileNav.hidden = true;
+    }
+    menuToggle.classList.remove('active');
+    menuToggle.classList.remove('is-active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    updateMenuToggleLabel();
+  }
+
+  function toggleMobileMenu() {
+    if (!menuToggle || !mobileNav) return;
+    const willOpen = mobileNav.id === 'mobile-menu' ? mobileNav.hidden : !mobileNav.classList.contains('active');
+    mobileNav.classList.toggle('active', willOpen);
+    if (mobileNav.id === 'mobile-menu') {
+      mobileNav.hidden = !willOpen;
+    }
+    menuToggle.classList.toggle('active', willOpen);
+    menuToggle.classList.toggle('is-active', willOpen);
+    menuToggle.setAttribute('aria-expanded', String(willOpen));
+    updateMenuToggleLabel();
+  }
+
+  if (menuToggle && mobileNav) {
+    closeMobileMenu();
+    menuToggle.addEventListener('click', () => {
+      SoundManager.click();
+      toggleMobileMenu();
+    });
+
+    if (menuToggle.tagName !== 'BUTTON') {
+      menuToggle.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        SoundManager.click();
+        toggleMobileMenu();
+      });
+    }
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => closeMobileMenu());
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMobileMenu();
       }
     });
 
-    // Font size buttons
-    document.querySelectorAll('.a11y-font-btn').forEach(btn => {
-      if (!btn.dataset.size) return;
-      btn.classList.toggle('active', btn.dataset.size === savedFont || (btn.dataset.size === 'normal' && savedFont === 'normal'));
-      btn.addEventListener('click', () => {
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > mobileNavBreakpoint) {
+        closeMobileMenu();
+      }
+    });
+  }
+
+  function closeA11yPanel() {
+    if (!a11yBtn || !a11yPanel) return;
+    a11yPanel.classList.remove('active');
+    a11yBtn.setAttribute('aria-expanded', 'false');
+    updateA11yToggleLabel();
+  }
+
+  function toggleA11yPanel() {
+    if (!a11yBtn || !a11yPanel) return;
+    const willOpen = !a11yPanel.classList.contains('active');
+    a11yPanel.classList.toggle('active', willOpen);
+    a11yBtn.setAttribute('aria-expanded', String(willOpen));
+    updateA11yToggleLabel();
+  }
+
+  if (a11yBtn && a11yPanel) {
+    a11yBtn.innerHTML = iconMarkup.accessibility;
+    updateA11yToggleLabel();
+    a11yBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      SoundManager.click();
+      toggleA11yPanel();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!a11yPanel.contains(event.target) && event.target !== a11yBtn && !a11yBtn.contains(event.target)) {
+        closeA11yPanel();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeA11yPanel();
+      }
+    });
+
+    updateFontButtons(savedScale);
+    fontSizeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
         SoundManager.click();
-        document.querySelectorAll('.a11y-font-btn[data-size]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const size = btn.dataset.size;
-        const scale = size === 'x-large' ? 1.15 : size === 'large' ? 1.08 : 1;
-        if (size === 'normal') {
-          root.removeAttribute('data-font-size');
-        } else {
-          root.setAttribute('data-font-size', size);
+        const currentScale = Math.min(Math.max(Number(readPreference(storageKeys.fontScale, '1')) || 1, 0.9), 1.15);
+        let nextScale = 1;
+
+        if (button.dataset.size === 'increase') {
+          nextScale = currentScale + 0.1;
+        } else if (button.dataset.size === 'decrease') {
+          nextScale = currentScale - 0.1;
         }
-        root.style.fontSize = `${16 * scale}px`;
-        writePreference(storageKeys.fontScale, String(scale));
+
+        const safeScale = Math.min(Math.max(nextScale, 0.9), 1.15);
+        const roundedScale = Number(safeScale.toFixed(2));
+        root.style.fontSize = `${16 * roundedScale}px`;
+        writePreference(storageKeys.fontScale, String(roundedScale));
+        updateFontButtons(roundedScale);
         syncPreferenceLinks();
       });
     });
 
-    document.querySelectorAll('[data-language]').forEach(btn => {
-      btn.addEventListener('click', () => {
+    languageButtons.forEach((button) => {
+      button.addEventListener('click', () => {
         SoundManager.click();
-        applyGameTranslations(btn.getAttribute('data-language') || 'en');
+        applyGameTranslations(button.getAttribute('data-language') || 'en');
       });
     });
 
@@ -485,6 +585,34 @@ document.addEventListener('DOMContentLoaded', () => {
         syncPreferenceLinks();
       });
     }
+
+    const eyeCareToggle = document.getElementById('eye-care-toggle');
+    if (eyeCareToggle) {
+      eyeCareToggle.checked = savedEyeCare === 'true';
+      eyeCareToggle.addEventListener('change', () => {
+        SoundManager.click();
+        const val = eyeCareToggle.checked ? 'true' : 'false';
+        if (val === 'true') root.setAttribute('data-eye-care', 'true');
+        else root.removeAttribute('data-eye-care');
+        writePreference(storageKeys.eyeCare, val);
+        writePreference('circlewise-eyecare', val);
+        syncPreferenceLinks();
+      });
+    }
+
+    const colorBlindToggle = document.getElementById('colorblind-toggle');
+    if (colorBlindToggle) {
+      colorBlindToggle.checked = savedColorBlind === 'true';
+      colorBlindToggle.addEventListener('change', () => {
+        SoundManager.click();
+        const val = colorBlindToggle.checked ? 'true' : 'false';
+        if (val === 'true') root.setAttribute('data-colorblind', 'true');
+        else root.removeAttribute('data-colorblind');
+        writePreference(storageKeys.colorBlind, val);
+        writePreference('circlewise-colorblind', val);
+        syncPreferenceLinks();
+      });
+    }
   }
 
   window.addEventListener('storage', (event) => {
@@ -498,9 +626,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.key === storageKeys.fontScale) {
       const scale = Math.min(Math.max(Number(event.newValue) || 1, 0.9), 1.15);
       root.style.fontSize = `${16 * scale}px`;
-      root.removeAttribute('data-font-size');
-      if (scale >= 1.14) root.setAttribute('data-font-size', 'x-large');
-      else if (scale >= 1.07) root.setAttribute('data-font-size', 'large');
+      updateFontButtons(scale);
       syncPreferenceLinks();
     }
 
@@ -529,6 +655,22 @@ document.addEventListener('DOMContentLoaded', () => {
       else root.removeAttribute('data-dyslexia');
       const dyslexiaToggle = document.getElementById('dyslexia-toggle');
       if (dyslexiaToggle) dyslexiaToggle.checked = event.newValue === 'true';
+      syncPreferenceLinks();
+    }
+
+    if (event.key === storageKeys.eyeCare) {
+      if (event.newValue === 'true') root.setAttribute('data-eye-care', 'true');
+      else root.removeAttribute('data-eye-care');
+      const eyeCareToggle = document.getElementById('eye-care-toggle');
+      if (eyeCareToggle) eyeCareToggle.checked = event.newValue === 'true';
+      syncPreferenceLinks();
+    }
+
+    if (event.key === storageKeys.colorBlind) {
+      if (event.newValue === 'true') root.setAttribute('data-colorblind', 'true');
+      else root.removeAttribute('data-colorblind');
+      const colorBlindToggle = document.getElementById('colorblind-toggle');
+      if (colorBlindToggle) colorBlindToggle.checked = event.newValue === 'true';
       syncPreferenceLinks();
     }
   });
@@ -583,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Sound on interactive elements
-  document.querySelectorAll('.btn, .nav__link, .card').forEach(el => {
+  document.querySelectorAll('.btn, .site-nav__link, .mobile-nav__list a, .header-icon-button, .menu-toggle, .card').forEach(el => {
     el.addEventListener('mouseenter', () => SoundManager.hover());
   });
 });

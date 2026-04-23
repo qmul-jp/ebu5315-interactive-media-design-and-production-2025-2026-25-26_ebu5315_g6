@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-page-id="angle-lab">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,8 @@
     <title>CircleWise | Angle Lab</title>
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="style.css">
+    <script src="../settings-config.js"></script>
+    <script src="../settings-service.js"></script>
 </head>
 <body>
     <a href="#app" class="skip-link">Skip to main content</a>
@@ -85,6 +87,20 @@
                             <select id="sel-sound" class="lab-select">
                                 <option value="on" data-i18n="sound-on">On</option>
                                 <option value="off" data-i18n="sound-off">Off</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="sel-eye-care" data-i18n="opt-eye-care">Eye Care Mode</label>
+                            <select id="sel-eye-care" class="lab-select">
+                                <option value="off" data-i18n="toggle-off">Off</option>
+                                <option value="on" data-i18n="toggle-on">On</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label for="sel-colorblind" data-i18n="opt-colorblind">Colour-blind Mode</label>
+                            <select id="sel-colorblind" class="lab-select">
+                                <option value="off" data-i18n="toggle-off">Off</option>
+                                <option value="on" data-i18n="toggle-on">On</option>
                             </select>
                         </div>
                         <button id="btn-clear-records" class="btn btn--ghost control-btn btn-clear-records" data-i18n="btn-clear">CLEAR LOCAL RECORDS</button>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-page-id="explorer">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,8 @@
   <title>Arcade Atlas | Circle Theorem Explorer</title>
   <link rel="stylesheet" href="../homepage_game/css/global.css">
   <link rel="stylesheet" href="style.css">
+  <script src="../settings-config.js"></script>
+  <script src="../settings-service.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -57,6 +59,20 @@
             <select id="theme-select" class="setting-card__select">
               <option value="dark">Dark</option>
               <option value="light">Light</option>
+            </select>
+          </div>
+          <div class="setting-card">
+            <label id="eye-care-label" for="eye-care-select" class="setting-card__label">Eye Care Mode</label>
+            <select id="eye-care-select" class="setting-card__select">
+              <option value="off">Off</option>
+              <option value="on">On</option>
+            </select>
+          </div>
+          <div class="setting-card">
+            <label id="colorblind-label" for="colorblind-select" class="setting-card__label">Colour-blind Mode</label>
+            <select id="colorblind-select" class="setting-card__select">
+              <option value="off">Off</option>
+              <option value="on">On</option>
             </select>
           </div>
         </div>
