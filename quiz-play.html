@@ -1,62 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-id="quiz-play">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" data-i18n-content="play.metaDescription" content="Interactive GCSE circle geometry quiz play page with timed questions and feedback." />
   <title data-i18n="play.pageTitle">CircleWise | Quiz Play</title>
+  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="quiz-style.css" />
+  <link rel="stylesheet" href="shared-header-a11y.css" />
+  <script src="settings-config.js"></script>
+  <script src="settings-service.js"></script>
   <script src="quiz-ui.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="common.skip">Skip to main content</a>
 
-  <nav class="nav" role="navigation" aria-label="Main navigation" data-i18n-aria-label="common.navMain">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo" aria-label="CircleWise homepage" data-i18n-aria-label="common.brandAria">
-        <span class="nav__logo-icon">◯</span><span data-i18n="common.brandName">CircleWise</span>
-      </a>
-      <ul class="nav__links">
-        <li><a href="index.html" class="nav__link" data-i18n="nav.home">Home</a></li>
-        <li><a href="index.html#rules" class="nav__link" data-i18n="nav.learn">Learn</a></li>
-        <li><a href="homepage_game/game.html" class="nav__link" data-i18n="nav.game">Game</a></li>
-        <li><a href="quiz.html" class="nav__link nav__link--active" id="nav-quiz" aria-current="page" data-i18n="nav.quiz">Quiz</a></li>
-        <li><a href="index.html#contact" class="nav__link" data-i18n="nav.contact">Contact</a></li>
-      </ul>
-      <div class="nav__actions" aria-label="Accessibility tools" data-i18n-aria-label="common.a11yTools">
-        <button class="nav__btn" id="sound-toggle" aria-label="Toggle sound" data-i18n-aria-label="common.toggleSound"></button>
-        <button class="nav__btn" id="theme-toggle" data-quiz-theme-toggle aria-label="Dark Mode" data-i18n-aria-label="tools.dark"></button>
-        <button class="nav__btn" id="a11y-toggle" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings" aria-expanded="false"></button>
-        <div class="nav__hamburger" id="nav-hamburger" role="button" aria-label="Toggle menu" aria-expanded="false" tabindex="0">
-          <span></span><span></span><span></span>
+  <header class="site-header">
+    <div class="main-header">
+      <div class="container main-header__inner">
+        <a href="index.html" class="site-brand" aria-label="CircleWise home" data-i18n-aria-label="common.brandAria">
+          <span class="site-brand__mark" aria-hidden="true">&#9675;</span>
+          <span class="site-brand__text" data-i18n="common.brandName">CircleWise</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria-label="common.navMain">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a href="index.html" class="site-nav__link" data-nav-key="home" data-i18n="nav.home">Home</a>
+            </li>
+            <li class="site-nav__item">
+              <a href="index.html#rules" class="site-nav__link" data-nav-key="learn" data-i18n="nav.learn">Learn</a>
+            </li>
+            <li class="site-nav__item">
+              <a href="homepage_game/game.html" class="site-nav__link" data-nav-key="game" data-i18n="nav.game">Game</a>
+            </li>
+            <li class="site-nav__item">
+              <a href="quiz.html" class="site-nav__link is-current" aria-current="page" data-nav-key="quiz" data-i18n="nav.quiz">Quiz</a>
+            </li>
+            <li class="site-nav__item">
+              <a href="index.html#contact" class="site-nav__link" data-nav-key="contact" data-i18n="nav.contact">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="main-header__actions" aria-label="Accessibility tools" data-i18n-aria-label="common.a11yTools">
+          <button type="button" class="header-icon-button" id="sound-toggle" aria-label="Toggle sound" data-i18n-aria-label="common.toggleSound" aria-pressed="true"></button>
+          <button type="button" class="header-icon-button" id="theme-toggle" data-quiz-theme-toggle aria-label="Dark Mode" data-i18n-aria-label="tools.dark" aria-pressed="false"></button>
+          <button type="button" class="header-icon-button" id="a11y-toggle" aria-label="Accessibility and reading preferences" data-i18n-aria-label="common.a11ySettings" aria-expanded="false"></button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
-    </div>
-  </nav>
 
-  <div class="nav__mobile" id="nav-mobile" role="navigation" aria-label="Mobile navigation" data-i18n-aria-label="common.navMain">
-    <a href="index.html" data-i18n="nav.home">Home</a>
-    <a href="index.html#rules" data-i18n="nav.learn">Learn</a>
-    <a href="homepage_game/game.html" data-i18n="nav.game">Game</a>
-    <a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Quiz</a>
-    <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+      <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation menu" hidden>
+        <div class="container">
+          <ul class="mobile-nav__list">
+            <li><a href="index.html" data-nav-key="home" data-i18n="nav.home">Home</a></li>
+            <li><a href="index.html#rules" data-nav-key="learn" data-i18n="nav.learn">Learn</a></li>
+            <li><a href="homepage_game/game.html" data-nav-key="game" data-i18n="nav.game">Game</a></li>
+            <li><a href="quiz.html" aria-current="page" data-nav-key="quiz" data-i18n="nav.quiz">Quiz</a></li>
+            <li><a href="index.html#contact" data-nav-key="contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="quiz-play-topbar container">
+    <a href="quiz.html" class="btn-outline quiz-play-back">Back to Quiz Home</a>
   </div>
 
-  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility settings" data-i18n-aria-label="common.a11ySettings">
+  <aside class="a11y-panel" id="a11y-panel" role="complementary" aria-label="Accessibility and reading preferences" data-i18n-aria-label="common.a11ySettings">
     <h2 class="a11y-panel__title" data-i18n="a11y.title">Accessibility</h2>
     <div class="a11y-panel__group">
       <span class="a11y-panel__label" data-i18n="tools.language">Language</span>
       <div class="a11y-font-btns">
-        <button class="a11y-font-btn active" data-language="en" aria-pressed="true">EN</button>
-        <button class="a11y-font-btn" data-language="zh" aria-pressed="false">中文</button>
+        <button type="button" class="a11y-font-btn is-active" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" class="a11y-font-btn" data-language="zh" aria-pressed="false">中文</button>
       </div>
     </div>
     <div class="a11y-panel__group">
       <span class="a11y-panel__label" data-i18n="tools.text">Text</span>
       <div class="a11y-font-btns">
-        <button class="a11y-font-btn active" data-size="normal" aria-pressed="true">A</button>
-        <button class="a11y-font-btn" data-size="large" style="font-size:1.15em" aria-pressed="false">A</button>
-        <button class="a11y-font-btn" data-size="x-large" style="font-size:1.3em" aria-pressed="false">A</button>
+        <button type="button" class="a11y-font-btn" id="font-decrease" data-size="decrease" aria-label="Decrease text size" data-i18n-aria-label="common.decreaseText">A</button>
+        <button type="button" class="a11y-font-btn is-active" id="font-reset" data-size="normal" aria-label="Reset text size" data-i18n-aria-label="common.resetText" aria-pressed="true">A</button>
+        <button type="button" class="a11y-font-btn" id="font-increase" data-size="increase" aria-label="Increase text size" data-i18n-aria-label="common.increaseText">A</button>
       </div>
     </div>
     <div class="a11y-panel__group">
@@ -77,17 +113,19 @@
         <label class="toggle"><input type="checkbox" id="dyslexia-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
       </div>
     </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.eyeCare">Eye Care Mode</span>
+        <label class="toggle"><input type="checkbox" id="eye-care-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
+      </div>
+    </div>
+    <div class="a11y-panel__group">
+      <div class="a11y-panel__toggle">
+        <span class="a11y-panel__label" data-i18n="a11y.colorBlind">Colour-blind Mode</span>
+        <label class="toggle"><input type="checkbox" id="colorblind-toggle"><span class="toggle__track"></span><span class="toggle__thumb"></span></label>
+      </div>
+    </div>
   </aside>
-
-  <div class="quiz-breadcrumb-wrapper">
-    <nav class="quiz-breadcrumb" aria-label="Breadcrumb" data-i18n-aria-label="common.breadcrumbAria">
-      <a href="index.html" data-i18n="breadcrumb.home">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="quiz.html" data-i18n="breadcrumb.quiz">Quiz</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page" data-i18n="breadcrumb.playing">Playing</span>
-    </nav>
-  </div>
 
   <main class="main quiz-play-layout" id="main-content">
 
@@ -188,8 +226,11 @@
 
     function getCurrentLanguage() {
       try {
+        const sharedLanguage = window.CircleWiseSettings && typeof window.CircleWiseSettings.getSetting === 'function'
+          ? window.CircleWiseSettings.getSetting('language')
+          : null;
         const lang = new URLSearchParams(window.location.search).get('lang')
-          || localStorage.getItem('circlewise-language')
+          || sharedLanguage
           || 'en';
         return String(lang).toLowerCase().startsWith('zh') ? 'zh' : 'en';
       } catch (error) {
@@ -231,7 +272,7 @@
     let selectedAnswers = [];
     let practiceSubmissionResults = [];
     let testQuestionSubmitted = [];
-    let testQuestionCorrect = [];   // 记录测试模式每题是否正确
+    let testQuestionCorrect = [];   // 记录测试模式每题是否答对
     const PRACTICE_TIME_LIMIT = 60;
     let TEST_TIME_LIMIT = 0;
     let practiceTimerStates = [];
@@ -241,7 +282,7 @@
     let testRemainingTime = TEST_TIME_LIMIT;
     let testQuizCompleted = false;
     
-    // 记录开始答题的时间戳 (用于评估速度)
+    // 记录开始答题的时间戳（用于评估速度）
     let quizStartTimestamp = Date.now();
 
     function resetQuizProgressState() {
@@ -256,7 +297,7 @@
       testRemainingTime = TEST_TIME_LIMIT;
       testQuizCompleted = false;
       clearCountdown();
-      quizStartTimestamp = Date.now();   // 重置计时起点
+      quizStartTimestamp = Date.now();   // 閲嶇疆璁℃椂璧风偣
     }
 
     function regenerateQuizQuestions() {
@@ -450,7 +491,7 @@
       }
     }
 
-    // 生成评估报告 (准确率、速度、未掌握知识点)
+    // Build the end-of-quiz assessment summary.
     function generateAssessmentHTML() {
       if (!quizQuestions.length) {
         return '<p>No data available.</p>';
@@ -458,41 +499,36 @@
 
       const lang = getCurrentLanguage();
       const isZh = lang === 'zh';
-      
-      // 计算正确数
+
       let correctCount = 0;
       const wrongKnowledgePoints = [];
-      
+
       for (let i = 0; i < quizQuestions.length; i++) {
         const question = quizQuestions[i];
         const selected = selectedAnswers[i];
         let isCorrect = false;
-        
+
         if (quizMode === 'practice') {
           isCorrect = practiceSubmissionResults[i] === 'correct';
         } else {
-          // 测试模式
           isCorrect = testQuestionCorrect[i] === true;
         }
-        
+
         if (isCorrect) {
-          correctCount++;
+          correctCount += 1;
         } else if (selected !== null) {
-          // 答错了 (或者未选但提交了？实际必须选才能提交，所以一定有selected)
           const kp = getLocalizedQuestionContent(question).knowledgePoint;
-          if (kp) wrongKnowledgePoints.push(kp);
+          if (kp) {
+            wrongKnowledgePoints.push(kp);
+          }
         }
       }
-      
+
       const accuracy = quizQuestions.length ? ((correctCount / quizQuestions.length) * 100).toFixed(1) : '0.0';
-      
-      // 计算耗时 (秒)
       const elapsedSeconds = Math.max(0, Math.floor((Date.now() - quizStartTimestamp) / 1000));
       const avgSecondsPerQuestion = quizQuestions.length ? (elapsedSeconds / quizQuestions.length).toFixed(1) : '0.0';
-      
-      // 未掌握知识点 (去重)
       const uniqueWrongKPs = [...new Set(wrongKnowledgePoints)];
-      
+
       let html = `
         <div class="assessment-summary-card">
           <div>
@@ -501,37 +537,36 @@
           </div>
           <div class="assessment-summary-percent">${accuracy}%</div>
         </div>
-        
+
         <div style="margin: 16px 0;">
           <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-            <span>⏱️ ${isZh ? '答题速度' : 'Speed'}</span>
-            <span><strong>${avgSecondsPerQuestion} ${isZh ? '秒/题' : 'sec/question'}</strong>  (${isZh ? '总耗时' : 'total'} ${elapsedSeconds}s)</span>
+            <span>${isZh ? '答题速度' : 'Speed'}</span>
+            <span><strong>${avgSecondsPerQuestion} ${isZh ? '秒/题' : 'sec/question'}</strong> (${isZh ? '总用时' : 'total'} ${elapsedSeconds}s)</span>
           </div>
         </div>
       `;
-      
-      // 知识点掌握情况
+
       if (uniqueWrongKPs.length > 0) {
-        html += `<div style="margin-top:12px;"><strong>${isZh ? '📚 未掌握知识点' : '📚 Knowledge points to review'}:</strong></div>`;
+        html += `<div style="margin-top:12px;"><strong>${isZh ? '需要复习的知识点' : 'Knowledge points to review'}:</strong></div>`;
         html += `<ul style="margin-top:8px; padding-left:20px; color: var(--quiz-text-muted);">`;
-        uniqueWrongKPs.forEach(kp => {
+        uniqueWrongKPs.forEach((kp) => {
           html += `<li>${kp}</li>`;
         });
         html += `</ul>`;
       } else {
         const allCorrect = correctCount === quizQuestions.length;
         html += `<p style="margin-top:16px; color: var(--quiz-primary);">`;
-        html += allCorrect 
-          ? (isZh ? '🎉 太棒了！所有知识点都已掌握！' : '🎉 Great! You mastered all knowledge points!')
-          : (isZh ? '暂无未掌握知识点记录。' : 'No unmastered knowledge points recorded.');
+        html += allCorrect
+          ? (isZh ? '太棒了，你已经掌握了所有知识点！' : 'Great! You mastered all knowledge points!')
+          : (isZh ? '当前没有需要额外复习的知识点。' : 'No unmastered knowledge points recorded.');
         html += `</p>`;
       }
-      
+
       html += `<div class="assessment-meta" style="margin-top:16px;">`;
       html += `<span>${isZh ? '模式' : 'Mode'}: ${quizMode === 'practice' ? (isZh ? '练习' : 'Practice') : (isZh ? '测试' : 'Test')}</span>`;
       html += `<span>${isZh ? '级别' : 'Level'}: ${selectedLevel}</span>`;
       html += `</div>`;
-      
+
       return html;
     }
 
@@ -698,7 +733,7 @@
         if (isCorrect) {
           feedbackBox.textContent = `✓ ${quizCopy('play.correct', 'Correct!')}`;
         } else {
-          feedbackBox.textContent = `× ${quizCopy('play.incorrect', 'Incorrect.')}`;
+          feedbackBox.textContent = `✗ ${quizCopy('play.incorrect', 'Incorrect.')}`;
         }
         analysisContent.textContent = `${quizCopy('play.correctAnswer', 'Correct answer')}: ${currentQuestion.answer}\n\n${localizedContent.explanationText}`;
       } else {
@@ -761,7 +796,7 @@
         feedbackBox.textContent = `✓ ${quizCopy('play.correct', 'Correct!')}`;
         playQuizSound('success');
       } else {
-        feedbackBox.textContent = `× ${quizCopy('play.incorrect', 'Incorrect.')}`;
+        feedbackBox.textContent = `✗ ${quizCopy('play.incorrect', 'Incorrect.')}`;
         playQuizSound('error');
       }
       analysisContent.textContent = `${quizCopy('play.correctAnswer', 'Correct answer')}: ${currentQuestion.answer}\n\n${localizedContent.explanationText}`;
@@ -807,3 +842,4 @@
 
 </body>
 </html>
+
