@@ -746,15 +746,12 @@ document.addEventListener('DOMContentLoaded', () => {
   fontButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const action = button.dataset.quizFont || button.dataset.size;
-      const current = Number(getComputedStyle(root).getPropertyValue('--quiz-font-scale')) || 1;
-
-      if (action === 'increase') {
-        applyFontScale(current + 0.1);
-      } else if (action === 'decrease') {
-        applyFontScale(current - 0.1);
-      } else {
-        applyFontScale(1);
-      }
+      const targetScale = action === 'increase'
+        ? 1.15
+        : action === 'decrease'
+          ? 0.9
+          : 1;
+      applyFontScale(targetScale);
     });
   });
 
