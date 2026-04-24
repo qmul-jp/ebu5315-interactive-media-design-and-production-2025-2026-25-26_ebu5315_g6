@@ -516,16 +516,11 @@ document.addEventListener('DOMContentLoaded', () => {
     fontSizeButtons.forEach((button) => {
       button.addEventListener('click', () => {
         SoundManager.click();
-        const currentScale = Math.min(Math.max(Number(readPreference(storageKeys.fontScale, '1')) || 1, 0.9), 1.15);
-        let nextScale = 1;
-
-        if (button.dataset.size === 'increase') {
-          nextScale = currentScale + 0.1;
-        } else if (button.dataset.size === 'decrease') {
-          nextScale = currentScale - 0.1;
-        }
-
-        const safeScale = Math.min(Math.max(nextScale, 0.9), 1.15);
+        const safeScale = button.dataset.size === 'increase'
+          ? 1.15
+          : button.dataset.size === 'decrease'
+            ? 0.9
+            : 1;
         const roundedScale = Number(safeScale.toFixed(2));
         root.style.fontSize = `${16 * roundedScale}px`;
         writePreference(storageKeys.fontScale, String(roundedScale));
@@ -709,20 +704,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Chatbot ----
   initChatbot();
-
-  // ---- Cookie Banner ----
-  const cookieBanner = document.getElementById('cookie-banner');
-  const cookieAccept = document.getElementById('cookie-accept');
-  if (cookieBanner && !localStorage.getItem('ch_cookie_accepted')) {
-    setTimeout(() => cookieBanner.classList.add('active'), 1500);
-  }
-  if (cookieAccept) {
-    cookieAccept.addEventListener('click', () => {
-      SoundManager.click();
-      localStorage.setItem('ch_cookie_accepted', 'true');
-      cookieBanner.classList.remove('active');
-    });
-  }
 
   // Sound on interactive elements
   document.querySelectorAll('.btn, .site-nav__link, .mobile-nav__list a, .header-icon-button, .menu-toggle, .card').forEach(el => {
