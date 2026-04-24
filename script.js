@@ -1691,7 +1691,7 @@ bindBinaryPreference(colorBlindToggle, storageKeys.colorBlind, "colorblind", "da
 
 if (fontDecreaseButton) {
   fontDecreaseButton.addEventListener("click", function () {
-    applyFontScale(getStoredFontScale() - fontScaleConfig.step);
+    applyFontScale(fontScaleConfig.min);
   });
 }
 
@@ -1703,7 +1703,7 @@ if (fontResetButton) {
 
 if (fontIncreaseButton) {
   fontIncreaseButton.addEventListener("click", function () {
-    applyFontScale(getStoredFontScale() + fontScaleConfig.step);
+    applyFontScale(fontScaleConfig.max);
   });
 }
 
